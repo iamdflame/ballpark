@@ -1,6 +1,7 @@
 // Create a Ballpark market from one catalogue definition, with B1's program client (packages/sdk/src/program).
 //   npx tsx scripts/create-market.ts --event POLY-1471365 [--cluster localnet|devnet|mainnet|<rpc url>] [--cap 100]
 //        [--settle-days 14] [--quote-age 30] [--dry-run] [--admin <keypair path>] [--program <id>] [--resume <market id>]
+//        [--rpc <url>]   (an RPC for the cluster, e.g. Helius; the registry still records the cluster name)
 // --quote-age is how many seconds a signed price stays valid on this market (5..60; the program allows up to 60).
 //   30 leaves a wallet time to approve; the price service's last look still refuses a price that moved meanwhile.
 // The definition comes from data/catalogue.json (npm run discover). Bucket i on chain is bucket i of the definition
@@ -49,6 +50,7 @@ const { values: args } = parseArgs({
   options: {
     event: { type: 'string' },
     cluster: { type: 'string', default: 'devnet' },
+    rpc: { type: 'string' },
     cap: { type: 'string', default: '100' },
     'settle-days': { type: 'string', default: '14' },
     'quote-age': { type: 'string', default: '30' },
@@ -110,7 +112,7 @@ async function main(): Promise<number> {
 
   // ---------------------------------------------------------------- cluster state
   const programId = new PublicKey(args.program ?? BALLPARK_PROGRAM_ID);
-  const connection = new Connection(rpcUrl(cluster), 'confirmed');
+  const connection = new Connection(args.rpc ?? rpcUrl(cluster), 'confirmed');
   let config: ConfigAccount | null = null;
   try {
     const info = await connection.getAccountInfo(configPda(programId));
