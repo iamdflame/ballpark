@@ -30,7 +30,7 @@ Prediction markets split every numeric question into separate yes/no brackets ("
 
 Range buyers were not the informed traders. Single-bracket buyers trading against a 60-second-old price were: against them the same pool loses 5.6%. This is why Ballpark's fee rises as a range narrows.
 
-**The result is already on Solana.** For resolved Polymarket markets, Jupiter Prediction writes a result account on Solana mainnet, and a program can read it. One example is `GmM6ontD2wET7i5BehRbEHpDVoZBX7i78haN9nV84yt5`, the 240–259 bracket of "Elon Musk # tweets August 14 – 21, 2026": it is owned by `3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp`, records YES, and is dated 2026-08-21.
+**The result is already on Solana.** For Polymarket markets it lists, Jupiter Prediction writes result accounts on Solana mainnet, and a program can read them. One example is `GmM6ontD2wET7i5BehRbEHpDVoZBX7i78haN9nV84yt5`, the 240–259 bracket of "Elon Musk # tweets August 14 – 21, 2026": it is owned by `3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp`, records YES, and is dated 2026-08-21. Jupiter does not write one for every bracket. In 49 finished number markets it listed, the winner had a result account in 39, and every one of those agreed with Polymarket's winner ([evidence/SETTLEMENT.md](evidence/SETTLEMENT.md)).
 
 ## Check it yourself
 
