@@ -1,0 +1,13 @@
+node_modules/
+target/
+.anchor/
+.env
+.env.*
+*.keypair.json
+**/keys/
+evidence/data/
+evidence/reveal.json
+.DS_Store
+.vercel/
+dist/
+.next/

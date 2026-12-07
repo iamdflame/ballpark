@@ -1,0 +1,396 @@
+[
+ {
+  "event": "Elon Musk # tweets December 1 - December 8, 2026?",
+  "width": 2,
+  "range": [
+   "320-339",
+   "340-359"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 105.51,
+  "extra_pct": 5.51
+ },
+ {
+  "event": "Elon Musk # tweets December 1 - December 8, 2026?",
+  "width": 3,
+  "range": [
+   "320-339",
+   "340-359",
+   "360-379"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 103.64,
+  "extra_pct": 3.64
+ },
+ {
+  "event": "Elon Musk # tweets December 1 - December 8, 2026?",
+  "width": 4,
+  "range": [
+   "300-319",
+   "320-339",
+   "340-359",
+   "360-379"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 104.85,
+  "extra_pct": 4.85
+ },
+ {
+  "event": "OpenAI IPO Closing Market Cap",
+  "width": 2,
+  "range": [
+   "1.5T+",
+   "No IPO by December 31, 2027"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.52,
+  "extra_pct": 1.52
+ },
+ {
+  "event": "OpenAI IPO Closing Market Cap",
+  "width": 3,
+  "range": [
+   "1.5T+",
+   "No IPO by December 31, 2027",
+   "<500B"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.91,
+  "extra_pct": 1.91
+ },
+ {
+  "event": "OpenAI IPO Closing Market Cap",
+  "width": 4,
+  "range": [
+   "1.25T\u20131.5T",
+   "1.5T+",
+   "No IPO by December 31, 2027",
+   "<500B"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 102.03,
+  "extra_pct": 2.03
+ },
+ {
+  "event": "What will OpenAI's IPO valuation be?",
+  "width": 2,
+  "range": [
+   "<$1T",
+   "$1.0T\u2013$1.25T"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 103.33,
+  "extra_pct": 3.33
+ },
+ {
+  "event": "What will OpenAI's IPO valuation be?",
+  "width": 3,
+  "range": [
+   "<$1T",
+   "$1.0T\u2013$1.25T",
+   "$1.25T\u2013$1.5T"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 104.68,
+  "extra_pct": 4.68
+ },
+ {
+  "event": "What will OpenAI's IPO valuation be?",
+  "width": 4,
+  "range": [
+   "<$1T",
+   "$1.0T\u2013$1.25T",
+   "$1.25T\u2013$1.5T",
+   "$1.5T\u2013$1.75T"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 104.95,
+  "extra_pct": 4.95
+ },
+ {
+  "event": "China Annual GDP Growth 2026",
+  "width": 2,
+  "range": [
+   "3.0\u20134.0%",
+   "4.0\u20135.0%"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.25,
+  "extra_pct": 1.25
+ },
+ {
+  "event": "China Annual GDP Growth 2026",
+  "width": 3,
+  "range": [
+   "3.0\u20134.0%",
+   "4.0\u20135.0%",
+   "5.0\u20136.0%"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 102.3,
+  "extra_pct": 2.3
+ },
+ {
+  "event": "Nvidia\u2019s Market Cap end of 2026?",
+  "width": 2,
+  "range": [
+   "<$4.00T",
+   "$4.00-$4.50T"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 100.42,
+  "extra_pct": 0.42
+ },
+ {
+  "event": "Nvidia\u2019s Market Cap end of 2026?",
+  "width": 3,
+  "range": [
+   "<$4.00T",
+   "$4.00-$4.50T",
+   "$4.50-$5.00T"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.09,
+  "extra_pct": 1.09
+ },
+ {
+  "event": "Nvidia\u2019s Market Cap end of 2026?",
+  "width": 4,
+  "range": [
+   "<$4.00T",
+   "$4.00-$4.50T",
+   "$4.50-$5.00T",
+   "$5.00-$5.50T"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.21,
+  "extra_pct": 1.21
+ },
+ {
+  "event": "Oura IPO Closing Market Cap",
+  "width": 2,
+  "range": [
+   "$20B+",
+   "No IPO before January 2027"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 100.86,
+  "extra_pct": 0.86
+ },
+ {
+  "event": "Oura IPO Closing Market Cap",
+  "width": 3,
+  "range": [
+   "$17.5B\u2013$20B",
+   "$20B+",
+   "No IPO before January 2027"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.0,
+  "extra_pct": 1.0
+ },
+ {
+  "event": "Oura IPO Closing Market Cap",
+  "width": 4,
+  "range": [
+   "$15B\u2013$17.5B",
+   "$17.5B\u2013$20B",
+   "$20B+",
+   "No IPO before January 2027"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.05,
+  "extra_pct": 1.05
+ },
+ {
+  "event": "2026 Midterms: House Popular Vote Margin of Victory",
+  "width": 2,
+  "range": [
+   "Democrats 12-14%",
+   "Democrats 14-16%"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.22,
+  "extra_pct": 1.22
+ },
+ {
+  "event": "Elon Musk # tweets December 4 - December 11, 2026?",
+  "width": 2,
+  "range": [
+   "340-359",
+   "360-379"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 109.0,
+  "extra_pct": 9.0
+ },
+ {
+  "event": "Elon Musk # tweets December 4 - December 11, 2026?",
+  "width": 3,
+  "range": [
+   "340-359",
+   "360-379",
+   "380-399"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 107.47,
+  "extra_pct": 7.47
+ },
+ {
+  "event": "Elon Musk # tweets December 4 - December 11, 2026?",
+  "width": 4,
+  "range": [
+   "320-339",
+   "340-359",
+   "360-379",
+   "380-399"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 107.82,
+  "extra_pct": 7.82
+ },
+ {
+  "event": "How many GTA VI units sold reported before 2027?",
+  "width": 2,
+  "range": [
+   "27M to 30M",
+   "30M to 33M"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 101.67,
+  "extra_pct": 1.67
+ },
+ {
+  "event": "How many GTA VI units sold reported before 2027?",
+  "width": 3,
+  "range": [
+   "27M to 30M",
+   "30M to 33M",
+   "33M to 36M"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 103.23,
+  "extra_pct": 3.23
+ },
+ {
+  "event": "How many GTA VI units sold reported before 2027?",
+  "width": 4,
+  "range": [
+   "24M to 27M",
+   "27M to 30M",
+   "30M to 33M",
+   "33M to 36M"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 103.29,
+  "extra_pct": 3.29
+ },
+ {
+  "event": "Elon Musk # tweets December 5 - December 7, 2026?",
+  "width": 2,
+  "range": [
+   "90-114",
+   "115-139"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 105.84,
+  "extra_pct": 5.84
+ },
+ {
+  "event": "Elon Musk # tweets December 5 - December 7, 2026?",
+  "width": 3,
+  "range": [
+   "90-114",
+   "115-139",
+   "140-164"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 105.49,
+  "extra_pct": 5.49
+ },
+ {
+  "event": "Elon Musk # tweets December 5 - December 7, 2026?",
+  "width": 4,
+  "range": [
+   "65-89",
+   "90-114",
+   "115-139",
+   "140-164"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 105.53,
+  "extra_pct": 5.53
+ },
+ {
+  "event": "\"Avengers: Doomsday\" Opening Weekend Box Office",
+  "width": 2,
+  "range": [
+   "360m-400m",
+   "400m+"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 102.08,
+  "extra_pct": 2.08
+ },
+ {
+  "event": "\"Avengers: Doomsday\" Opening Weekend Box Office",
+  "width": 3,
+  "range": [
+   "340m-360m",
+   "360m-400m",
+   "400m+"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 102.14,
+  "extra_pct": 2.14
+ },
+ {
+  "event": "\"Avengers: Doomsday\" Opening Weekend Box Office",
+  "width": 4,
+  "range": [
+   "300m-340m",
+   "340m-360m",
+   "360m-400m",
+   "400m+"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 102.26,
+  "extra_pct": 2.26
+ },
+ {
+  "event": "Canadian unwrought aluminum duty rate on December 31, 2027?",
+  "width": 2,
+  "range": [
+   ">20-40%",
+   ">40-50%"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 103.45,
+  "extra_pct": 3.45
+ },
+ {
+  "event": "Canadian unwrought aluminum duty rate on December 31, 2027?",
+  "width": 3,
+  "range": [
+   ">20-40%",
+   ">40-50%",
+   ">50%"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 108.92,
+  "extra_pct": 8.92
+ },
+ {
+  "event": "Canadian unwrought aluminum duty rate on December 31, 2027?",
+  "width": 4,
+  "range": [
+   ">0-20%",
+   ">20-40%",
+   ">40-50%",
+   ">50%"
+  ],
+  "mid_cost": 100.0,
+  "book_cost": 109.87,
+  "extra_pct": 9.87
+ }
+]
