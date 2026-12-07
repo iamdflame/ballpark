@@ -22,27 +22,26 @@ export type ArtId =
 
 /** Each picture's file in /public/art, and what it shows. A picture that has no file yet falls back to the floodlights. */
 export const ART: Partial<Record<ArtId, { src: string; hero?: string; alt: string }>> = {
-  posts: { src: '/art/art-posts.webp', hero: '/art/art-posts-hero.webp', alt: 'A phone glowing with notifications on an empty bleacher at night' },
-  board: { src: '/art/art-elon-dec4-11.webp', alt: 'A bulb scoreboard glowing through the haze above a dark stand' },
+  posts: { src: '/art/art-elon-dec8-15.webp', hero: '/art/art-elon-dec8-15-hero.webp', alt: 'A phone at night, its screen full of posts from one account' },
+  board: { src: '/art/art-elon-dec4-11.webp', alt: 'An old stadium scoreboard at night, its bulbs lit in the shape of a curve' },
   stands: { src: '/art/art-trump-dec8-15.webp', alt: 'A dark stand at night, dotted with the light of hundreds of phones' },
   boxoffice: { src: '/art/art-boxoffice.webp', alt: 'A striped popcorn bucket and two ticket stubs on a stadium seat at night' },
   dune: { src: '/art/art-dune.webp', alt: 'A moonlit sand dune ridge at night' },
   launch: { src: '/art/art-launch.webp', alt: 'A steel rocket on a floodlit launch pad at night' },
-  lights: { src: '/art/art-lights.webp', alt: 'Floodlights glowing through night haze' },
-  runway: { src: '/art/art-deportations-2026.webp', alt: 'Distant lights over wet ground at night' },
+  runway: { src: '/art/art-deportations-2026.webp', alt: 'Runway lights running into fog at an empty airfield at night' },
 };
 export type Art = { src: string; hero?: string; alt: string };
-export const artFor = (id: ArtId): Art => ART[id] ?? ART.lights!;
+export const artFor = (id: ArtId): Art => ART[id] ?? ART.runway!;
 
 /** Pictures for a page of markets: each its own when it has one, and never the same picture twice. */
 export function artForPage(ids: readonly ArtId[], used: readonly string[] = []): Art[] {
   const taken = new Set(used);
   const own = ids.map((id) => ART[id]);
   for (const a of own) if (a) taken.add(a.src);
-  const spare = (['board', 'stands', 'runway', 'lights'] as const).map((id) => ART[id]!);
+  const spare = (['board', 'stands', 'runway', 'dune', 'launch'] as const).map((id) => ART[id]!);
   const seen = new Set(used);
   return own.map((a) => {
-    const pick = a && !seen.has(a.src) ? a : (spare.find((s) => !taken.has(s.src) && !seen.has(s.src)) ?? a ?? ART.lights!);
+    const pick = a && !seen.has(a.src) ? a : (spare.find((s) => !taken.has(s.src) && !seen.has(s.src)) ?? a ?? ART.runway!);
     seen.add(pick.src);
     return pick;
   });

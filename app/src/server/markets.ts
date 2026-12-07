@@ -4,7 +4,7 @@
 import { type ApiMarket, type UiMarket, toUiMarket, withUniqueSlugs } from '../ui/model.ts';
 import { priceApi } from './service.ts';
 
-/** The ladders Ballpark lists first, in the order the home page shows them (.apex/build/LAUNCH-MARKETS.md). */
+/** The ladders Ballpark lists first, in the order the home page shows them. */
 export const FEATURED = [
   'POLY-1509647', // Elon Musk posts, Dec 8–15
   'POLY-1512237', // Bitcoin, Dec 12
@@ -18,7 +18,7 @@ export const FEATURED = [
   'POLY-1194192', // Micron gross margin, Q1
 ] as const;
 
-/** Shown only when every bracket's chance is within 1.5 points of the source's own price (ACCEPTANCE T1 allows 2). */
+/** Shown only when every bracket's chance is within 1.5 points of the source's own price. */
 const GAP_LIMIT = 0.015;
 /** A question whose answer is already all but known is not worth a place on the page. */
 const DECIDED = 0.95;

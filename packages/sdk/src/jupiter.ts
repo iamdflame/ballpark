@@ -1,5 +1,5 @@
 // Typed client for Jupiter Prediction (https://lite-api.jup.ag/prediction/v1) and its on-chain MarketResult accounts.
-// Facts this relies on are in .apex/research/jupiter/SETTLEMENT.md and the program's published IDL (prediction_market 0.10.0).
+// The facts this relies on are in the program's published IDL (prediction_market 0.10.0); evidence/SETTLEMENT.md checks them.
 
 import { type Connection, PublicKey } from '@solana/web3.js';
 import { RateLimiter, requestJson } from './http.ts';

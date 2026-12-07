@@ -1,9 +1,6 @@
-// Generated from the chosen design's js/bp-core.js. Do not edit here: change the design and copy it again. 
 /* eslint-disable */
 const out = {};
-/* Ballpark core for the design directions: real data helpers, the pricing rule, formatting,
-   rolling figures and the range gesture. Every direction uses this file so its numbers are right
-   and its drag feels the same; each direction draws everything else its own way.
+/* Ballpark's chart helpers: labels, figures that roll like a counter, small curves and the range gesture.
    Pricing rule (matches the program spec): price = chance x (1 + 1% + 2%/width), clamped to 1c..99c.
    A $1 share pays $1 if the number lands in the range. */
 (function () {

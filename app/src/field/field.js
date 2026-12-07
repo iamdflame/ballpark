@@ -1,4 +1,3 @@
-// Generated from the chosen design's js/field.js. Do not edit here: change the design and copy it again. 
 /* eslint-disable */
 import { BP } from './bp-core.js';
 const out = {};

@@ -1,5 +1,5 @@
 'use client';
-// React glue between the engine (src/core) and whichever screens the design direction builds. No markup here.
+// React glue between the engine (src/core) and the screens (src/ui). No markup here.
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import { WalletReadyState, type WalletName } from '@solana/wallet-adapter-base';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
