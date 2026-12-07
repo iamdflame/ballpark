@@ -1,5 +1,8 @@
 //! Permissionless settlement from Jupiter Prediction's on-chain `MarketResult` accounts, and the
-//! void that frees everyone's money if no result arrives before the deadline.
+//! void that frees everyone's money if no result arrives before the deadline. Order of checks in
+//! `settle`: market open, bucket in range, owner, recorded address, data at its own PDA, final,
+//! not NO, created no earlier than the market, (Split/Refund only) 72 h past its settlement time,
+//! market closed.
 
 use anchor_lang::prelude::*;
 
@@ -66,6 +69,19 @@ pub fn handle_settle(ctx: Context<Settle>, bucket: u8) -> Result<()> {
         BallparkError::ResultNotFinal
     );
     require!(r.outcome != OUTCOME_NO, BallparkError::ResultIsNo);
+    // A result that already existed when the market was created cannot settle it: the mapping
+    // recorded at creation must point at results still to come.
+    require!(
+        r.created_at >= market.created_ts,
+        BallparkError::ResultPredatesMarket
+    );
+    // Split or Refund voids the market only once a YES on another bucket has had
+    // SPLIT_VOID_DELAY_SECS to settle it first. A YES settles at once.
+    require!(
+        r.outcome == OUTCOME_YES
+            || now >= r.settlement_time.saturating_add(SPLIT_VOID_DELAY_SECS),
+        BallparkError::ResultNotFinal
+    );
     require!(now >= market.close_ts, BallparkError::NotClosedYet);
 
     let config = &mut ctx.accounts.config;

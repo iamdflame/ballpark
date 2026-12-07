@@ -26,7 +26,9 @@ export type BallparkEvent =
   | { name: 'Voided'; data: { market: PublicKey; reason: number; owed: bigint; ts: bigint } }
   | { name: 'Redeemed'; data: { market: PublicKey; owner: PublicKey; lo: number; hi: number; shares: bigint; amount: bigint; ts: bigint } }
   | { name: 'PoolDeposit'; data: { amount: bigint; vaultBalance: bigint; locked: bigint; ts: bigint } }
-  | { name: 'PoolWithdraw'; data: { amount: bigint; vaultBalance: bigint; locked: bigint; ts: bigint } };
+  | { name: 'PoolWithdraw'; data: { amount: bigint; vaultBalance: bigint; locked: bigint; ts: bigint } }
+  | { name: 'MarketToppedUp'; data: { market: PublicKey; amount: bigint; cap: bigint; locked: bigint; ts: bigint } }
+  | { name: 'MarketClosed'; data: { market: PublicKey; id: bigint; rent: bigint; ts: bigint } };
 
 type EventName = BallparkEvent['name'];
 
@@ -63,6 +65,8 @@ const DECODERS: Record<EventName, (r: BorshReader) => BallparkEvent['data']> = {
   Redeemed: (r) => ({ market: r.pubkey(), owner: r.pubkey(), lo: r.u8(), hi: r.u8(), shares: r.u64(), amount: r.u64(), ts: r.i64() }),
   PoolDeposit: pool,
   PoolWithdraw: pool,
+  MarketToppedUp: (r) => ({ market: r.pubkey(), amount: r.u64(), cap: r.u64(), locked: r.u64(), ts: r.i64() }),
+  MarketClosed: (r) => ({ market: r.pubkey(), id: r.u64(), rent: r.u64(), ts: r.i64() }),
 };
 
 const EVENT_DISCRIMINATORS = (BALLPARK_IDL.events as unknown as readonly { name: EventName; discriminator: readonly number[] }[]).map((e) => ({

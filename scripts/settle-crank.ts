@@ -2,7 +2,7 @@
 // planSettlement (packages/sdk/src/settlement.ts, a mirror of the program's settle / void_expired checks) says the
 // program will accept, and a market already settled or voided is skipped.
 //   npx tsx scripts/settle-crank.ts [--cluster localnet|devnet|mainnet|<rpc url>] [--program <id>] [--market <pubkey> ...]
-//        [--dry-run] [--keypair <fee payer path>] [--result-rpc <url>]
+//        [--dry-run] [--payer <fee payer keypair path>] [--result-rpc <url>]
 //   npx tsx scripts/settle-crank.ts --check-event POLY-831375
 //        read-only: what the crank would do for one Jupiter event, using its real result accounts on mainnet, as if a
 //        Ballpark market followed it (no Ballpark market or key needed).
@@ -16,7 +16,9 @@
 //   3. Still open past settle_deadline with no final YES -> void_expired.
 // Jupiter writes results on mainnet only: for a market on devnet or localnet the result accounts must be cloned from
 // mainnet first. The crank then says so (it reads them from --result-rpc to show their state) and sends nothing.
-// The fee payer (default ../.keys/keeper.json) signs only these permissionless instructions; only its public key is printed.
+// The fee payer (--payer <path>, else CRANK_KEYPAIR, else ../.keys/deployer.json; --keypair is an alias of --payer) signs
+// only these permissionless instructions; only its public key is printed. It must not be the price signer: that key
+// stays on the price server alone, so the crank refuses to send with config.price_signer as its fee payer.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -24,7 +26,7 @@ import { parseArgs } from 'node:util';
 import { type AccountInfo, Connection, type Keypair, PublicKey } from '@solana/web3.js';
 import bs58 from 'bs58';
 import { buildLadder, deriveMarketResultAddress, type JupEvent, JupiterClient, planSettlement, readRegistry, type ResultRead, type SettlementPlan } from '@ballpark/sdk';
-import { BALLPARK_PROGRAM_ID, decodeMarket, MARKET_DISCRIMINATOR, MARKET_OFFSETS, type MarketAccount, settleIx, STATUS_OPEN, voidExpiredIx } from '@ballpark/sdk/program/index';
+import { BALLPARK_PROGRAM_ID, configPda, decodeConfig, decodeMarket, MARKET_DISCRIMINATOR, MARKET_OFFSETS, type MarketAccount, settleIx, STATUS_OPEN, voidExpiredIx } from '@ballpark/sdk/program/index';
 import { CLUSTERS, KEYS_DIR, readKeypair, rpcUrl, sendIxs } from './lib/solana.ts';
 
 const { values: args } = parseArgs({
@@ -33,6 +35,7 @@ const { values: args } = parseArgs({
     program: { type: 'string' },
     market: { type: 'string', multiple: true },
     'dry-run': { type: 'boolean', default: false },
+    payer: { type: 'string' },
     keypair: { type: 'string' },
     'result-rpc': { type: 'string', default: CLUSTERS.mainnet },
     registry: { type: 'string', default: 'data/markets.json' },
@@ -105,7 +108,7 @@ async function crank(): Promise<number> {
   const dry = args['dry-run']!;
   let payer: Keypair | null = null;
   if (!dry) {
-    const path = resolve(args.keypair ?? process.env.CRANK_KEYPAIR ?? resolve(KEYS_DIR, 'keeper.json'));
+    const path = resolve(args.payer ?? args.keypair ?? process.env.CRANK_KEYPAIR ?? resolve(KEYS_DIR, 'deployer.json'));
     payer = readKeypair(path);
     console.log(`fee payer ${payer.publicKey.toBase58()} (keypair read from ${path}; only the public key is printed)`);
   }
@@ -137,6 +140,11 @@ async function crank(): Promise<number> {
   if (!programInfo) {
     console.log(`program ${programId.toBase58()} is not deployed on ${cluster}: nothing to settle`);
     return 0;
+  }
+  const configInfo = await connection.getAccountInfo(configPda(programId));
+  if (payer && configInfo && decodeConfig(configInfo.data).priceSigner.equals(payer.publicKey)) {
+    console.log(`the fee payer ${payer.publicKey.toBase58()} is the price signer (config.price_signer): give the crank its own key with --payer`);
+    return 1;
   }
   const markets = await openMarkets();
   console.log(`${markets.length} market(s) to look at on ${cluster} (program ${programId.toBase58()}), now ${fmtTs(now)} UTC${dry ? ', dry run' : ''}`);

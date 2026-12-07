@@ -1,4 +1,5 @@
 import { decodeConfig, previewBuy, previewSell, DEFAULT_FEES, configPda } from '@ballpark/sdk/program/index';
+import { cosignMessage, CosignError, lastLook, readTradeForCosign } from '@ballpark/sdk/server/cosign';
 import { ComputeBudgetProgram, type Connection, PublicKey, type VersionedTransaction } from '@solana/web3.js';
 import bs58 from 'bs58';
 import { describe, expect, it } from 'vitest';
@@ -15,6 +16,27 @@ function clock() {
   return () => (t += 5);
 }
 
+/**
+ * The server's last look, run for real (packages/sdk/src/server/cosign.ts) against the world's price key: it reads the
+ * wallet-signed transaction exactly as /api/cosign does, checks the price against `live` (default: the quoted curve),
+ * and signs. A refusal is turned into the same TradeError the browser client makes.
+ */
+function serverCosign(w: ReturnType<typeof world>, opts: { live?: () => number[]; calls?: VersionedTransaction[] } = {}) {
+  return async (tx: VersionedTransaction, expected: PublicKey) => {
+    opts.calls?.push(tx);
+    expect(expected.equals(w.priceSigner.publicKey)).toBe(true);
+    const { cosignRefusal } = await import('../src/core/cosign.ts');
+    try {
+      const t = readTradeForCosign(tx.serialize(), { priceSigner: w.priceSigner.publicKey, programId: PROGRAM_ID });
+      lastLook(t, { liveProbs: opts.live?.() ?? w.probs, fees: DEFAULT_FEES, nowSecs: Math.floor(NOW_MS / 1000) + 2, maxAgeSecs: DEFAULT_FEES.quoteMaxAgeSecs });
+      return { signer: w.priceSigner.publicKey, signature: cosignMessage(t.message, w.priceSigner.secretKey) };
+    } catch (e) {
+      if (e instanceof CosignError) throw cosignRefusal(e.status, e.code);
+      throw e;
+    }
+  };
+}
+
 function engineFor(w: ReturnType<typeof world>, extra: Partial<ConstructorParameters<typeof TradeEngine>[0]> = {}) {
   const store = memoryStore();
   let quotes = 0;
@@ -27,6 +49,7 @@ function engineFor(w: ReturnType<typeof world>, extra: Partial<ConstructorParame
       expect(expected.signer).toBe(w.priceSigner.publicKey.toBase58());
       return w.quote();
     },
+    cosign: serverCosign(w),
     store,
     now: clock(),
     sleep: async () => {},
@@ -54,7 +77,7 @@ describe('buy', () => {
     const stages: Stage[] = [];
     const r = await engine.execute({ kind: 'buy', market: w.market, lo: 1, hi: 3, shares, expectedCost: preview.amount }, wallet, (s) => stages.push(s));
 
-    expect(stages).toEqual(['checking', 'quoting', 'simulating', 'signing', 'sending', 'confirming', 'confirmed']);
+    expect(stages).toEqual(['checking', 'quoting', 'simulating', 'signing', 'countersigning', 'sending', 'confirming', 'confirmed']);
     expect(wallet.prompts).toBe(1);
     expect(r.amount).toBe(preview.amount);
     expect(r.shares).toBe(shares);
@@ -75,9 +98,86 @@ describe('buy', () => {
     expect(buyData.readBigUInt64LE(18)).toBe((preview.amount * 10_100n + 9_999n) / 10_000n); // ceil(cost x 1.01)
     expect(buyData.readBigUInt64LE(18) > preview.amount).toBe(true);
     expect(buyData[26]).toBe(2); // quote_ix_index
-    // the compute limit was tightened from what the simulation used (61,000 -> 75,150)
+    // the compute limit is set from what the simulation used (61,000), with 20 % and 20,000 CU of headroom for wallet
+    // guard instructions: 93,200 (changed on purpose from 1.15 x + 5,000 when the last look arrived)
     const cuData = Buffer.from(tx.message.compiledInstructions[0].data);
-    expect(cuData.readUInt32LE(1)).toBe(Math.ceil(61_000 * 1.15) + 5_000);
+    expect(cuData.readUInt32LE(1)).toBe(Math.ceil(61_000 * 1.2) + 20_000);
+    // two signatures, both valid: the trader's and the price signer's countersignature
+    expect(tx.message.header.numRequiredSignatures).toBe(2);
+    expect(tx.message.staticAccountKeys[1]!.equals(w.priceSigner.publicKey)).toBe(true);
+    expect(w.chain.rejected).toHaveLength(0);
+  });
+
+  it('the last look: a price that moved past the fee while the wallet was open is refused, and nothing is sent', async () => {
+    const w = world({ usdc: 100_000_000n });
+    const calls: VersionedTransaction[] = [];
+    // the live curve now puts 8 points more on bucket 2 than the quote did (taken from the last bucket)
+    const live = () => w.probs.map((p, i, a) => (i === 2 ? p + 80_000 : i === a.length - 1 ? p - 80_000 : p));
+    const { engine, store } = engineFor(w, { cosign: serverCosign(w, { live, calls }) });
+    const wallet = walletFor(w.trader);
+    const stages: Stage[] = [];
+    const e = await engine.execute({ kind: 'buy', market: w.market, lo: 1, hi: 3, shares: 5_000_000n }, wallet, (s) => stages.push(s)).catch((x) => x);
+    expect(e).toMatchObject({ code: 'PriceMoved', nothingCharged: true, retryable: true });
+    expect(e.title).toBe('The price moved while your wallet was open.');
+    expect(stages.at(-1)).toBe('countersigning');
+    expect(calls).toHaveLength(1);
+    expect(wallet.prompts).toBe(1);
+    expect(w.chain.sent).toHaveLength(0);
+    expect(w.chain.calls).not.toContain('sendRawTransaction');
+    expect(store.get(w.trader.publicKey.toBase58())).toBeNull();
+    // a move inside the fee goes through
+    const w2 = world({ usdc: 100_000_000n });
+    const small = () => w2.probs.map((p, i, a) => (i === 2 ? p + 1_000 : i === a.length - 1 ? p - 1_000 : p));
+    w2.chain.script = { landAfterPolls: 1 };
+    await expect(engineFor(w2, { cosign: serverCosign(w2, { live: small }) }).engine.execute({ kind: 'buy', market: w2.market, lo: 1, hi: 3, shares: 5_000_000n }, walletFor(w2.trader))).resolves.toMatchObject({ kind: 'buy' });
+  });
+
+  it('when the price check cannot be reached, nothing is sent, and the next tap works', async () => {
+    const w = world({ usdc: 100_000_000n });
+    let down = true;
+    const real = serverCosign(w);
+    const cosign = async (tx: VersionedTransaction, s: PublicKey) => {
+      if (down) {
+        const { TradeError: TE } = await import('../src/core/errors.ts');
+        throw new TE('NetworkDown', { title: "Couldn't reach Ballpark to check the price.", detail: 'Nothing was sent or charged.', retryable: true, nothingCharged: true });
+      }
+      return real(tx, s);
+    };
+    w.chain.script = { landAfterPolls: 1 };
+    const { engine } = engineFor(w, { cosign });
+    const wallet = walletFor(w.trader);
+    await expect(engine.execute({ kind: 'buy', market: w.market, lo: 1, hi: 3, shares: 5_000_000n }, wallet)).rejects.toMatchObject({ code: 'NetworkDown', nothingCharged: true });
+    expect(w.chain.sent).toHaveLength(0);
+    down = false;
+    await expect(engine.execute({ kind: 'buy', market: w.market, lo: 1, hi: 3, shares: 5_000_000n }, wallet)).resolves.toMatchObject({ kind: 'buy' });
+    expect(w.chain.sent.length).toBeGreaterThanOrEqual(1);
+    expect(wallet.prompts).toBe(2);
+  });
+
+  it('a countersignature that does not verify stops the trade before it is sent', async () => {
+    const w = world({ usdc: 100_000_000n });
+    const forged = async () => ({ signer: w.priceSigner.publicKey, signature: new Uint8Array(64).fill(3) });
+    const { engine, store } = engineFor(w, { cosign: forged });
+    await expect(engine.execute({ kind: 'buy', market: w.market, lo: 1, hi: 3, shares: 5_000_000n }, walletFor(w.trader))).rejects.toMatchObject({ code: 'QuoteRefused', nothingCharged: true });
+    expect(w.chain.calls).not.toContain('sendRawTransaction');
+    expect(store.get(w.trader.publicKey.toBase58())).toBeNull();
+    // and the stand-in network, like the real one, drops a trade that carries only the wallet's signature
+    const { engine: e2 } = engineFor(w);
+    let walletOnly: VersionedTransaction | null = null;
+    const wallet = { ...walletFor(w.trader), async signTransaction<T extends VersionedTransaction>(tx: T): Promise<T> { tx.sign([w.trader]); walletOnly = tx; throw new Error('User rejected the request.'); } };
+    await e2.execute({ kind: 'buy', market: w.market, lo: 1, hi: 3, shares: 5_000_000n }, wallet).catch(() => null);
+    await expect(w.chain.connection().sendRawTransaction(walletOnly!.serialize())).rejects.toThrow(/signature verification failure/);
+    expect(w.chain.rejected).toHaveLength(1);
+  });
+
+  it('a wallet that can only send (not sign) is told so before any prompt', async () => {
+    const w = world({ usdc: 100_000_000n });
+    const { engine } = engineFor(w);
+    let prompts = 0;
+    const sendOnly = { publicKey: w.trader.publicKey, sendTransaction: async () => (prompts++, 'x') };
+    await expect(engine.execute({ kind: 'buy', market: w.market, lo: 1, hi: 3, shares: 5_000_000n }, sendOnly)).rejects.toMatchObject({ code: 'WalletCannotSign', nothingCharged: true });
+    expect(prompts).toBe(0);
+    expect(w.chain.calls).toHaveLength(0);
   });
 
   it('a second tap while the first is in flight is refused, and the wallet is asked once', async () => {
@@ -269,6 +369,7 @@ describe('resume after a reload', () => {
       programId: PROGRAM_ID,
       usdcMint: USDC,
       getQuote: async () => w.quote(),
+      cosign: serverCosign(w),
       store: first.store,
       now: clock(),
       sleep: async () => {},

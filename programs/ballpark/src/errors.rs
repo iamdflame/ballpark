@@ -36,7 +36,7 @@ pub enum BallparkError {
     MarketNotOpen, // 6014
     #[msg("Trading is paused")]
     Paused, // 6015
-    #[msg("The trade would let the market's worst case exceed its cap")]
+    #[msg("The trade would let the market's worst case exceed its cap (a buy must also leave the sell reserve)")]
     CapExceeded, // 6016
     #[msg("The trade is below the minimum size")]
     TradeTooSmall, // 6017
@@ -73,4 +73,10 @@ pub enum BallparkError {
     InsufficientShares, // 6032
     #[msg("Token account has the wrong mint")]
     WrongMint, // 6033
+    #[msg("The transaction carries more than one Ed25519 instruction; a trade takes exactly one quote")]
+    QuoteNotUnique, // 6034
+    #[msg("The result account was created before this market")]
+    ResultPredatesMarket, // 6035
+    #[msg("The market still owes positions money; it can close once every payout is redeemed")]
+    OwedOutstanding, // 6036
 }

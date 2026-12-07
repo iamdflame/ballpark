@@ -4,7 +4,7 @@
 // bucket. That pins quote bucket i to the Jupiter bracket whose result can settle bucket i.
 
 import { Connection, PublicKey } from '@solana/web3.js';
-import { decodeMarket, type MarketAccount } from '../program/index.ts';
+import { type FeeParams, decodeMarket, type MarketAccount } from '../program/index.ts';
 import type { ChainVerifier } from './price-service.ts';
 import type { ListedMarket } from './registry.ts';
 
@@ -82,6 +82,15 @@ export class OnchainMarkets implements ChainVerifier {
     }
     this.cache.set(market, entry);
     return entry;
+  }
+
+  /** The market's fee parameters as stored on chain (what the program prices with), or null when unreadable. */
+  async fees(market: string): Promise<FeeParams | null> {
+    try {
+      return (await this.read(market)).account?.fees ?? null;
+    } catch {
+      return null;
+    }
   }
 
   async verify(m: ListedMarket): Promise<{ ok: boolean; reason?: string }> {

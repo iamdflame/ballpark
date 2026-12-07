@@ -51,7 +51,16 @@ function build(): State {
   const chain = rpc ? new OnchainMarkets({ rpcUrl: rpc, programId: PROGRAM_ID }) : undefined;
   const curves = new CurveService({ jupiter: new JupiterClient() });
   const markets = listedForDeployment((registryJson as { markets?: ListedMarket[] }).markets ?? []);
-  const service = new PriceService({ markets, curves, signer, chain, allowPlanned: process.env.ALLOW_PLANNED === '1' });
+  const service = new PriceService({
+    markets,
+    curves,
+    signer,
+    chain,
+    // the last look prices with each market's on-chain fees; without an RPC it prices with none (stricter)
+    marketFees: chain ? (m) => chain.fees(m) : undefined,
+    programId: PROGRAM_ID,
+    allowPlanned: process.env.ALLOW_PLANNED === '1',
+  });
   const catalogue = catalogueJson as unknown as CatalogueSnapshot;
   const api = createApi({ service, catalogue: () => catalogue, programId: PROGRAM_ID, cluster: CLUSTER });
   return { api, service, signerError };

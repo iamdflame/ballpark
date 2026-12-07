@@ -3,6 +3,8 @@
 //   GET /api/markets[?scope=listed|catalogue&kind=&limit=]  definitions + live curves (+ registry status)
 //   GET /api/quote?market=<Market pubkey>                    a signed fair curve for that market
 //   GET /api/health[?refresh=1]                              per market: last quote age, source freshness
+//   POST /api/cosign {transaction: base64}                   the last look: the price signer's signature on a
+//                                                            wallet-signed trade, or a refusal (cosign.ts)
 
 import type { MarketDefinition } from '../catalogue.ts';
 import { type FairCurve } from '../curve.ts';
@@ -150,17 +152,30 @@ export function createApi(deps: ApiDeps) {
     }
   }
 
+  async function cosign(body: unknown): Promise<ApiResponse> {
+    const tx = (body as { transaction?: unknown } | null)?.transaction;
+    if (typeof tx !== 'string' || tx.length === 0 || tx.length > 2_000) return json(400, { error: 'BadTransaction', message: 'POST {"transaction": "<base64 of the wallet-signed transaction>"}' });
+    try {
+      return json(200, await service.cosign(tx));
+    } catch (e) {
+      const err = e instanceof ServiceError ? e : new ServiceError(500, 'Internal', (e as Error).message);
+      return json(err.status, { error: err.code, message: err.message });
+    }
+  }
+
   async function health(q: URLSearchParams): Promise<ApiResponse> {
     if (q.get('refresh') === '1') await service.refreshAll();
     const h = service.health();
     return json(h.ok ? 200 : 503, h);
   }
 
-  async function handle(method: string, rawUrl: string): Promise<ApiResponse> {
+  async function handle(method: string, rawUrl: string, body?: unknown): Promise<ApiResponse> {
     const url = new URL(rawUrl, 'http://localhost');
-    if (method === 'OPTIONS') return { status: 204, headers: { ...JSON_HEADERS, 'access-control-allow-methods': 'GET, OPTIONS' }, body: null };
+    const path = url.pathname.replace(/\/$/, '');
+    if (method === 'OPTIONS') return { status: 204, headers: { ...JSON_HEADERS, 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type' }, body: null };
+    if (path === '/api/cosign') return method === 'POST' ? cosign(body) : json(405, { error: 'MethodNotAllowed' });
     if (method !== 'GET') return json(405, { error: 'MethodNotAllowed' });
-    switch (url.pathname.replace(/\/$/, '')) {
+    switch (path) {
       case '/api/markets':
         return markets(url.searchParams);
       case '/api/quote':
@@ -168,9 +183,9 @@ export function createApi(deps: ApiDeps) {
       case '/api/health':
         return health(url.searchParams);
       default:
-        return json(404, { error: 'NotFound', routes: ['/api/markets', '/api/quote?market=', '/api/health'] });
+        return json(404, { error: 'NotFound', routes: ['/api/markets', '/api/quote?market=', '/api/health', 'POST /api/cosign'] });
     }
   }
 
-  return { markets, quote, health, handle };
+  return { markets, quote, health, cosign, handle };
 }

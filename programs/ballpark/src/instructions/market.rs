@@ -6,7 +6,7 @@ use anchor_spl::token::TokenAccount;
 use crate::{
     constants::*,
     errors::BallparkError,
-    events::{BucketsAdded, MarketCreated},
+    events::{BucketsAdded, MarketClosed, MarketCreated, MarketToppedUp},
     state::{Config, CreateMarketParams, FeeParams, Market},
 };
 
@@ -174,5 +174,79 @@ pub fn handle_set_market_fees(ctx: Context<AdminMarket>, fees: FeeParams) -> Res
     );
     fees.validate()?;
     ctx.accounts.market.fees = fees;
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct TopUpMarket<'info> {
+    pub admin: Signer<'info>,
+    #[account(mut, seeds = [CONFIG_SEED], bump = config.bump, has_one = admin @ BallparkError::Unauthorized, has_one = vault)]
+    pub config: Account<'info, Config>,
+    #[account(mut, seeds = [MARKET_SEED, &market.id.to_le_bytes()], bump = market.bump)]
+    pub market: Account<'info, Market>,
+    pub vault: Account<'info, TokenAccount>,
+}
+
+/// Moves free vault funds into an open market's cap (and so into config.locked). A market whose
+/// worst case has grown to its backing can take buys again, and its holders can sell.
+pub fn handle_top_up_market(ctx: Context<TopUpMarket>, amount: u64) -> Result<()> {
+    require!(amount > 0, BallparkError::InvalidParams);
+    let config = &mut ctx.accounts.config;
+    let market = &mut ctx.accounts.market;
+    require!(market.status == STATUS_OPEN, BallparkError::MarketNotOpen);
+    let free = ctx
+        .accounts
+        .vault
+        .amount
+        .checked_sub(config.locked)
+        .ok_or(BallparkError::InsufficientFreeFunds)?;
+    require!(amount <= free, BallparkError::InsufficientFreeFunds);
+    let cap = market
+        .cap
+        .checked_add(amount)
+        .ok_or(BallparkError::MathOverflow)?;
+    require!(cap <= i64::MAX as u64, BallparkError::InvalidParams);
+    market.cap = cap;
+    config.locked = config
+        .locked
+        .checked_add(amount)
+        .ok_or(BallparkError::MathOverflow)?;
+    emit!(MarketToppedUp {
+        market: market.key(),
+        amount,
+        cap,
+        locked: config.locked,
+        ts: Clock::get()?.unix_timestamp,
+    });
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct CloseMarket<'info> {
+    #[account(mut)]
+    pub admin: Signer<'info>,
+    #[account(seeds = [CONFIG_SEED], bump = config.bump, has_one = admin @ BallparkError::Unauthorized)]
+    pub config: Account<'info, Config>,
+    #[account(mut, close = admin, seeds = [MARKET_SEED, &market.id.to_le_bytes()], bump = market.bump)]
+    pub market: Account<'info, Market>,
+}
+
+/// Closes a settled or voided market that owes nothing more (every payout redeemed); its rent
+/// goes to the admin. A losing position not yet redeemed can no longer be (its payout is 0, and
+/// only the position's rent stays locked), so close a market only after its holders have had
+/// time to redeem.
+pub fn handle_close_market(ctx: Context<CloseMarket>) -> Result<()> {
+    let market = &ctx.accounts.market;
+    require!(
+        market.status == STATUS_SETTLED || market.status == STATUS_VOIDED,
+        BallparkError::NotSettled
+    );
+    require!(market.owed == 0, BallparkError::OwedOutstanding);
+    emit!(MarketClosed {
+        market: market.key(),
+        id: market.id,
+        rent: market.to_account_info().lamports(),
+        ts: Clock::get()?.unix_timestamp,
+    });
     Ok(())
 }

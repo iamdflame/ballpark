@@ -106,12 +106,17 @@ describe('plain words', () => {
 });
 
 describe('pool capacity', () => {
-  it('is the tightest bucket in the range at this price', () => {
-    const m = { cap: 100_000_000n, netPremium: 0n, costBasisOpen: 0n, liab: [0n, 90_000_000n, 50_000_000n, 0n] };
-    // bucket 1 has 10 of room; at 50¢ each share adds 1 of liability and 0.5 of backing, so 20 shares fit
+  it('is the tightest bucket in the range at this price, leaving the sell reserve (10 % of the cap) unused', () => {
+    // cap $100, so a buy must leave $10 of backing free for other holders' sells (SECURITY-READ.md M1)
+    const m = { cap: 100_000_000n, netPremium: 0n, costBasisOpen: 0n, liab: [0n, 80_000_000n, 50_000_000n, 0n] };
+    // bucket 1: 100 - 10 reserve - 80 owed = 10 of room; at 50¢ each share adds 1 of liability and 0.5 of backing: 20 fit
     expect(rangeCapacity(m, 1, 2, 500_000n)).toBe(20_000_000n);
-    expect(rangeCapacity(m, 2, 3, 500_000n)).toBe(100_000_000n);
-    expect(rangeCapacity({ ...m, liab: [0n, 100_000_000n, 0n, 0n] }, 0, 1, 500_000n)).toBe(0n);
+    // bucket 2: 100 - 10 - 50 = 40 of room, so 80 shares; bucket 3 would take 180
+    expect(rangeCapacity(m, 2, 3, 500_000n)).toBe(80_000_000n);
+    // a bucket already owing 90 has no room once the reserve is kept, though the old rule saw 10
+    expect(rangeCapacity({ ...m, liab: [0n, 90_000_000n, 0n, 0n] }, 0, 1, 500_000n)).toBe(0n);
+    // refunds at cost already near the backing leave nothing either
+    expect(rangeCapacity({ ...m, costBasisOpen: 95_000_000n }, 3, 3, 500_000n)).toBe(0n);
     expect(rangeCapacity(m, 0, 0, 1_000_000n)).toBe(0n);
   });
 });

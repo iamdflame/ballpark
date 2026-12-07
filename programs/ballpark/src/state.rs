@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 
-use crate::{constants::*, errors::BallparkError};
+use crate::{constants::*, errors::BallparkError, pricing::fee_bps};
 
 /// PDA ["config"]. One per program.
 #[account]
@@ -50,6 +50,13 @@ impl FeeParams {
         );
         require!(
             self.quote_max_age_secs >= 1 && self.quote_max_age_secs <= MAX_QUOTE_MAX_AGE_SECS,
+            BallparkError::InvalidParams
+        );
+        // The widest range pays the lowest fee; it must still cover the 1 % the quote sum may
+        // fall short of 1,000,000 ppm.
+        require!(
+            fee_bps(self.base_fee_bps, self.narrow_fee_bps, MAX_BUCKETS as u8)
+                >= MIN_WIDEST_RANGE_FEE_BPS,
             BallparkError::InvalidParams
         );
         Ok(())
@@ -168,13 +175,31 @@ impl Market {
         u64::try_from(b).map_err(|_| error!(BallparkError::MathOverflow))
     }
 
-    /// The solvency invariant, checked after every buy and sell:
+    /// cap * SELL_RESERVE_BPS / 10_000 (rounded down): backing a buy may not use.
+    pub fn sell_reserve(&self) -> u64 {
+        // cap <= i64::MAX, so the product fits u128 and the quotient fits u64.
+        ((self.cap as u128) * (SELL_RESERVE_BPS as u128) / (BPS as u128)) as u64
+    }
+
+    /// The solvency invariant, checked after every sell (and, with the reserve, every buy):
     /// max(max_i liab[i], cost_basis_open) <= cap + net_premium.
     /// The left side covers both paying the winner and refunding everyone on a void.
     pub fn assert_solvent(&self) -> Result<()> {
+        self.assert_backing_covers(0)
+    }
+
+    /// Checked after every buy: the invariant with the sell reserve kept free,
+    /// max(max_i liab[i], cost_basis_open) + sell_reserve <= cap + net_premium. A sell pays out of
+    /// the backing that covers every bucket, so without this a buyer could fill the market and
+    /// leave every other holder's sell refused.
+    pub fn assert_solvent_after_buy(&self) -> Result<()> {
+        self.assert_backing_covers(self.sell_reserve())
+    }
+
+    fn assert_backing_covers(&self, reserve: u64) -> Result<()> {
         let worst = self.max_liab().max(self.cost_basis_open) as i128;
         let backing = (self.cap as i128) + (self.net_premium as i128);
-        require!(worst <= backing, BallparkError::CapExceeded);
+        require!(worst + reserve as i128 <= backing, BallparkError::CapExceeded);
         Ok(())
     }
 
@@ -249,7 +274,7 @@ mod tests {
                 min_price_ppm: 10_000,
                 min_trade_shares: 1,
                 max_trade_shares: 10,
-                quote_max_age_secs: 30,
+                quote_max_age_secs: 20,
             },
             title: String::new(),
             unit: String::new(),
@@ -286,6 +311,56 @@ mod tests {
         assert!(m.assert_solvent().is_ok());
         m.cost_basis_open = 991;
         assert!(m.assert_solvent().is_err());
+    }
+
+    #[test]
+    fn buys_must_leave_the_sell_reserve_and_sells_need_not() {
+        let mut m = market(3); // cap 1_000: reserve 100
+        assert_eq!(m.sell_reserve(), 100);
+        m.liab = vec![900, 0, 0];
+        assert!(m.assert_solvent_after_buy().is_ok());
+        assert!(m.assert_solvent().is_ok());
+        m.liab = vec![901, 0, 0];
+        assert!(m.assert_solvent_after_buy().is_err());
+        assert!(m.assert_solvent().is_ok());
+        m.liab = vec![0, 0, 0];
+        m.cost_basis_open = 901;
+        assert!(m.assert_solvent_after_buy().is_err());
+        m.net_premium = 1;
+        assert!(m.assert_solvent_after_buy().is_ok());
+        m.cap = 9; // reserve rounds down to 0
+        assert_eq!(m.sell_reserve(), 0);
+        m.cap = i64::MAX as u64;
+        assert_eq!(m.sell_reserve(), (i64::MAX as u64) / 10);
+    }
+
+    #[test]
+    fn fee_floor_ties_the_widest_range_fee_to_the_quote_sum_band() {
+        let f = market(2).fees; // base 100 + 200 / 64 = 103 bps
+        assert!(f.validate().is_ok());
+        let with = |base: u16, narrow: u16| FeeParams {
+            base_fee_bps: base,
+            narrow_fee_bps: narrow,
+            ..f
+        };
+        assert!(with(102, 0).validate().is_ok());
+        assert!(with(101, 63).validate().is_err()); // 101 + 0
+        assert!(with(101, 64).validate().is_ok()); // 101 + 1
+        assert!(with(70, 2_000).validate().is_err()); // 70 + 31
+        assert!(with(71, 2_000).validate().is_ok()); // 71 + 31
+        assert!(with(0, 2_000).validate().is_err());
+        // The cheapest cover of a full 64-bucket ladder at the lowest accepted quote sum costs more
+        // than the $1 it pays.
+        let cost = (PROB_SUM_MIN as u128) * (BPS as u128 + MIN_WIDEST_RANGE_FEE_BPS as u128);
+        assert!(cost > (PPM as u128) * (BPS as u128));
+    }
+
+    #[test]
+    fn quote_age_is_bounded_at_sixty_seconds() {
+        let f = market(2).fees;
+        assert!(FeeParams { quote_max_age_secs: 60, ..f }.validate().is_ok());
+        assert!(FeeParams { quote_max_age_secs: 61, ..f }.validate().is_err());
+        assert!(FeeParams { quote_max_age_secs: 0, ..f }.validate().is_err());
     }
 
     #[test]

@@ -1,6 +1,8 @@
 // Create a Ballpark market from one catalogue definition, with B1's program client (packages/sdk/src/program).
 //   npx tsx scripts/create-market.ts --event POLY-1471365 [--cluster localnet|devnet|mainnet|<rpc url>] [--cap 100]
-//        [--settle-days 14] [--dry-run] [--admin <keypair path>] [--program <id>] [--resume <market id>]
+//        [--settle-days 14] [--quote-age 30] [--dry-run] [--admin <keypair path>] [--program <id>] [--resume <market id>]
+// --quote-age is how many seconds a signed price stays valid on this market (5..60; the program allows up to 60).
+//   30 leaves a wallet time to approve; the price service's last look still refuses a price that moved meanwhile.
 // The definition comes from data/catalogue.json (npm run discover). Bucket i on chain is bucket i of the definition
 // (ascending lower edge, at `decimals`) with the result account Jupiter will write for that bracket. An open-below
 // first bucket is stored as lower = i64::MIN (SPEC: the first bucket reads "below lower[1]").
@@ -26,6 +28,7 @@ import {
   decodeTokenAmount,
   MAX_BUCKETS,
   MAX_DECIMALS,
+  MAX_QUOTE_MAX_AGE_SECS,
   MAX_SETTLE_WINDOW_SECS,
   MAX_SOURCE_EVENT_LEN,
   MAX_TITLE_LEN,
@@ -48,6 +51,7 @@ const { values: args } = parseArgs({
     cluster: { type: 'string', default: 'devnet' },
     cap: { type: 'string', default: '100' },
     'settle-days': { type: 'string', default: '14' },
+    'quote-age': { type: 'string', default: '30' },
     'dry-run': { type: 'boolean', default: false },
     admin: { type: 'string' },
     program: { type: 'string' },
@@ -98,6 +102,8 @@ async function main(): Promise<number> {
   if (def.closeTs - now < MIN_LEAD_SEC) problems.push(`closes ${def.closeTime}: less than ${MIN_LEAD_SEC / 60} minutes from now`);
   const settleWindow = Math.round(Number(args['settle-days']) * 86_400);
   if (!(settleWindow >= MIN_SETTLE_WINDOW_SECS && settleWindow <= MAX_SETTLE_WINDOW_SECS)) problems.push(`--settle-days must be within ${MIN_SETTLE_WINDOW_SECS / 86_400}..${MAX_SETTLE_WINDOW_SECS / 86_400}`);
+  const quoteAge = Number(args['quote-age']);
+  if (!(Number.isInteger(quoteAge) && quoteAge >= 5 && quoteAge <= MAX_QUOTE_MAX_AGE_SECS)) problems.push(`--quote-age must be a whole number of seconds within 5..${MAX_QUOTE_MAX_AGE_SECS}`);
   const cap = BigInt(Math.round(Number(args.cap) * 1e6));
   if (!(cap > 0n)) problems.push('--cap must be a positive USDC amount');
   if (problems.length) fail(`refusing ${def.eventId}:\n  ${problems.join('\n  ')}`);
@@ -173,6 +179,7 @@ async function main(): Promise<number> {
         cap,
         closeTs: BigInt(def.closeTs),
         settleDeadline: BigInt(def.closeTs + settleWindow),
+        fees: { quoteMaxAgeSecs: quoteAge },
       },
     });
     names = txs.map((_, i) => (i === 0 ? 'create_market' : 'add_buckets'));
@@ -182,7 +189,7 @@ async function main(): Promise<number> {
   console.log(`${def.eventId} "${def.chainTitle}" (${def.kind})`);
   console.log(`  -> market id ${marketId} = ${market.toBase58()} on ${cluster}, program ${programId.toBase58()}`);
   console.log(`  ${n} buckets "${def.buckets[0]!.label}" .. "${def.buckets.at(-1)!.label}", lower edges ${edge(def.buckets[0]!, 0)}, ${lower.slice(1, 4).join(', ')}, ... ${lower.at(-1)} (x10^-${def.decimals} ${def.unit || 'units'})`);
-  console.log(`  cap ${args.cap} USDC, close ${def.closeTime}, settle deadline close + ${settleWindow / 86_400} days, admin ${admin.toBase58()}`);
+  console.log(`  cap ${args.cap} USDC, close ${def.closeTime}, settle deadline close + ${settleWindow / 86_400} days, prices valid ${quoteAge} s, admin ${admin.toBase58()}`);
   for (const [i, ixs] of txs.entries()) {
     const size = new Transaction({ feePayer: admin, recentBlockhash: PublicKey.default.toBase58() }).add(...ixs).serialize({ requireAllSignatures: false, verifySignatures: false }).length;
     console.log(`  tx ${i + 1}/${txs.length} ${names[i]}: ${size} bytes${size > TX_LIMIT ? `  > ${TX_LIMIT}: TOO LARGE` : ''}`);

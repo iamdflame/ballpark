@@ -48,8 +48,15 @@ export const MAX_UNIT_LEN = 16;
 export const MAX_SOURCE_EVENT_LEN = 32;
 export const MAX_DECIMALS = 18;
 export const DEFAULT_SETTLE_WINDOW_SECS = 14 * 24 * 60 * 60;
-export const MIN_SETTLE_WINDOW_SECS = 24 * 60 * 60;
+/** A market's void deadline is at least a week after close. */
+export const MIN_SETTLE_WINDOW_SECS = 7 * 24 * 60 * 60;
 export const MAX_SETTLE_WINDOW_SECS = 60 * 24 * 60 * 60;
+/** Buys must leave cap * SELL_RESERVE_BPS / 10_000 of a market's backing unused, so other holders can sell. */
+export const SELL_RESERVE_BPS = 1_000n;
+/** A Split or Refund result voids a market only this long after its settlement time (a YES settles at once). */
+export const SPLIT_VOID_DELAY_SECS = 72 * 60 * 60;
+/** The longest a market may let a signed price live (constants.rs MAX_QUOTE_MAX_AGE_SECS). */
+export const MAX_QUOTE_MAX_AGE_SECS = 60;
 export const QUOTE_FUTURE_TOLERANCE_SECS = 5;
 export const QUOTE_REORDER_TOLERANCE_SECS = 10;
 export const PROB_SUM_MIN = 990_000;
@@ -61,7 +68,9 @@ export const FEE_LIMITS = {
   maxNarrowFeeBps: 2_000,
   maxImpactBpsPerK: 1_000,
   maxMinPricePpm: 100_000,
-  maxQuoteMaxAgeSecs: 300,
+  maxQuoteMaxAgeSecs: 60,
+  /** baseFeeBps + floor(narrowFeeBps / 64) must be at least this (the widest range's fee covers a 0.99 quote sum). */
+  minWidestRangeFeeBps: 102,
 } as const;
 
 export interface FeeParams {
@@ -83,7 +92,7 @@ export const DEFAULT_FEES: Readonly<FeeParams> = Object.freeze({
   minPricePpm: 10_000,
   minTradeShares: 1_000_000n,
   maxTradeShares: 100_000_000n,
-  quoteMaxAgeSecs: 30,
+  quoteMaxAgeSecs: 20,
 });
 
 /** Byte offsets of Market's fixed-size fields (after the 8-byte discriminator), for getProgramAccounts filters. */

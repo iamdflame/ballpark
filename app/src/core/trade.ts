@@ -4,8 +4,11 @@
 //  - the user's limit (max cost / min proceeds) taken from the price they saw, plus their slippage;
 //  - balances, pool capacity and market state checked, then the whole transaction simulated, before the wallet is
 //    asked: anything the program would refuse is explained with no signature requested;
-//  - the trade recorded in session storage before the wallet prompt and again with its signature and signed bytes,
-//    so a reload resumes watching it (and rebroadcasting it) instead of offering a second buy;
+//  - the last look: after the wallet signs a buy or sell, the price service checks the live price once more and
+//    countersigns (the program requires its signature), so a price that moved while the wallet was open is refused
+//    before anything is sent;
+//  - the trade recorded in session storage before the wallet prompt and again with both signatures and the signed
+//    bytes, so a reload resumes watching it (and rebroadcasting it) instead of offering a second buy;
 //  - sent with our own rebroadcast loop until it confirms or its blockhash expires ("Nothing was charged");
 //  - the receipt read from the program's own event in the transaction's logs.
 import {
@@ -40,6 +43,7 @@ import {
   TransactionMessage,
   VersionedTransaction,
 } from '@solana/web3.js';
+import { verifyQuoteSignature as verifyEd25519 } from '@ballpark/sdk/quote';
 import bs58 from 'bs58';
 import { rangeCapacity } from './chain.ts';
 import { TradeError, fromRpcError, fromTransactionError, fromWalletError, sol, usd } from './errors.ts';
@@ -49,10 +53,15 @@ import type { QuoteResponse } from './quotes.ts';
 export type Intent =
   | { kind: 'buy'; market: PublicKey; lo: number; hi: number; shares: bigint; expectedCost?: bigint; slippageBps?: number; label?: string }
   | { kind: 'sell'; market: PublicKey; lo: number; hi: number; shares: bigint; expectedProceeds?: bigint; slippageBps?: number; label?: string }
-  | { kind: 'redeem'; market: PublicKey; lo: number; hi: number }
+  /**
+   * Collect a position after settlement. While the market is still open past its close, `settleFirst` names the
+   * bucket whose Jupiter result is final: settle and redeem then go in one transaction, so a winner needs one tap even
+   * when nobody has settled yet. The program does every settlement check itself.
+   */
+  | { kind: 'redeem'; market: PublicKey; lo: number; hi: number; settleFirst?: { bucket: number; result: PublicKey } }
   | { kind: 'settle'; market: PublicKey; bucket: number; result: PublicKey };
 
-export type Stage = 'checking' | 'quoting' | 'simulating' | 'signing' | 'sending' | 'confirming' | 'confirmed';
+export type Stage = 'checking' | 'quoting' | 'simulating' | 'signing' | 'countersigning' | 'sending' | 'confirming' | 'confirmed';
 export type StageListener = (stage: Stage, info?: { signature?: string }) => void;
 
 /** The wallet as the engine needs it (wallet-adapter's useWallet() satisfies this). */
@@ -90,6 +99,8 @@ export interface EngineDeps {
   programId: PublicKey;
   usdcMint: PublicKey;
   getQuote: (market: PublicKey, expected: { signer: string; buckets: number }) => Promise<QuoteResponse>;
+  /** The last look (core/cosign.ts requestCosign): the price signer's signature on a wallet-signed buy or sell. */
+  cosign: (tx: VersionedTransaction, expectedSigner: PublicKey) => Promise<{ signer: PublicKey; signature: Uint8Array }>;
   store: PendingStore;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
@@ -149,7 +160,7 @@ function rangeText(intent: Intent): string | undefined {
 }
 
 export class TradeEngine {
-  private readonly d: Required<Omit<EngineDeps, 'getQuote' | 'store' | 'connection' | 'programId' | 'usdcMint'>> & EngineDeps;
+  private readonly d: Required<Omit<EngineDeps, 'getQuote' | 'cosign' | 'store' | 'connection' | 'programId' | 'usdcMint'>> & EngineDeps;
   private readonly inflight = new Set<string>();
 
   constructor(deps: EngineDeps) {
@@ -202,6 +213,13 @@ export class TradeEngine {
     if (!signer.signTransaction && !signer.sendTransaction) {
       throw new TradeError('WalletCannotSign', { title: "This wallet can't sign transactions here.", detail: 'Try Solflare, Phantom or Backpack.', nothingCharged: true });
     }
+    if ((intent.kind === 'buy' || intent.kind === 'sell') && !signer.signTransaction) {
+      throw new TradeError('WalletCannotSign', {
+        title: "This wallet can send but not sign, and a trade needs both.",
+        detail: 'Ballpark checks the price once more after you sign. Solflare, Phantom and Backpack all support it.',
+        nothingCharged: true,
+      });
+    }
     const key = owner.toBase58();
     if (this.inflight.has(key)) throw new TradeError('Busy', { title: 'Your trade is already on its way.', nothingCharged: true });
     this.inflight.add(key);
@@ -232,8 +250,9 @@ export class TradeEngine {
         if (m.status !== STATUS_OPEN || !isMarketComplete(m)) throw new TradeError('MarketNotOpen', { title: 'This market is no longer open.', detail: 'If it has settled, you can collect from your positions.', nothingCharged: true });
         if (BigInt(Math.floor(this.d.now() / 1000)) >= m.closeTs) throw new TradeError('MarketClosed', { title: 'Trading on this market has closed.', detail: 'It settles when the result is in.', nothingCharged: true });
         if (intent.lo < 0 || intent.hi >= m.numBuckets || intent.lo > intent.hi) throw new TradeError('ProgramError', { title: "That range isn't on this market.", nothingCharged: true });
-        if (intent.kind === 'buy' && (s.config.paused || m.paused)) throw new TradeError('MarketPaused', { title: 'Buying is paused on this market for now.', detail: 'Selling still works.', nothingCharged: true });
-        if (intent.kind === 'sell' && m.paused) throw new TradeError('MarketPaused', { title: 'Trading is paused on this market for now.', nothingCharged: true });
+        // A market pause stops buys and sells there; the global pause stops buys only (programs/ballpark/src).
+        if (m.paused) throw new TradeError('MarketPaused', { title: 'Trading is paused on this market for now.', detail: 'Nothing was charged. Collecting winnings is never paused.', nothingCharged: true });
+        if (intent.kind === 'buy' && s.config.paused) throw new TradeError('MarketPaused', { title: 'Buying is paused for now.', detail: 'Nothing was charged. Selling still works.', nothingCharged: true });
         shares = intent.shares;
         if (intent.kind === 'sell' && shares > s.positionShares) {
           throw new TradeError('NotEnoughShares', { title: `You hold ${usd(s.positionShares)} of payout in this range.`, detail: 'Sell that much or less.', nothingCharged: true });
@@ -295,15 +314,23 @@ export class TradeEngine {
           intent.kind === 'buy'
             ? [{ side: 'buy' as const, lo: intent.lo, hi: intent.hi, shares, maxCost: limit }]
             : [{ side: 'sell' as const, lo: intent.lo, hi: intent.hi, shares, minProceeds: limit }];
-        ixs = tradeInstructions({ trader: owner, market: intent.market, traderUsdc: s.usdcAta, quote, legs, preInstructions: pre, programId: this.d.programId });
+        ixs = tradeInstructions({ trader: owner, priceSigner: s.config.priceSigner, market: intent.market, traderUsdc: s.usdcAta, quote, legs, preInstructions: pre, programId: this.d.programId });
       } else if (intent.kind === 'redeem') {
-        if (m.status === STATUS_OPEN) throw new TradeError('NotSettled', { title: "This market hasn't settled yet.", nothingCharged: true });
+        const settleNow = m.status === STATUS_OPEN ? intent.settleFirst : undefined;
+        if (m.status === STATUS_OPEN && !settleNow) throw new TradeError('NotSettled', { title: "This market hasn't settled yet.", nothingCharged: true });
+        if (settleNow && BigInt(Math.floor(this.d.now() / 1000)) < m.closeTs) {
+          throw new TradeError('NotSettled', { title: "This market hasn't closed yet.", detail: 'You can collect once it closes and the result is in.', nothingCharged: true });
+        }
         if (!s.positionExists) throw new TradeError('ProgramError', { title: 'This position was already collected.', nothingCharged: true });
         if (!s.usdcAtaExists) {
           pre.push(createAtaIdempotentIx(owner, s.usdcAta, owner, this.d.usdcMint));
           neededLamports += ATA_RENT_LAMPORTS;
         }
-        ixs = [...pre, redeemIx({ owner, market: intent.market, lo: intent.lo, hi: intent.hi, ownerUsdc: s.usdcAta, programId: this.d.programId })];
+        ixs = [
+          ...pre,
+          ...(settleNow ? [settleIx({ market: intent.market, bucket: settleNow.bucket, result: settleNow.result, programId: this.d.programId })] : []),
+          redeemIx({ owner, market: intent.market, lo: intent.lo, hi: intent.hi, ownerUsdc: s.usdcAta, programId: this.d.programId }),
+        ];
       } else {
         if (m.status !== STATUS_OPEN) throw new TradeError('MarketNotOpen', { title: 'This market has already settled.', nothingCharged: true });
         ixs = [...pre, settleIx({ market: intent.market, bucket: intent.bucket, result: intent.result, programId: this.d.programId })];
@@ -334,7 +361,8 @@ export class TradeEngine {
       }
       if (sim.value.err) throw fromTransactionError(sim.value.err, sim.value.logs, { range });
       const units = sim.value.unitsConsumed ?? 200_000;
-      ixs[0] = ComputeBudgetProgram.setComputeUnitLimit({ units: Math.min(MAX_CU, Math.ceil(units * 1.15) + 5_000) });
+      // headroom for what the program uses on a busier slot and for guard instructions some wallets append
+      ixs[0] = ComputeBudgetProgram.setComputeUnitLimit({ units: Math.min(MAX_CU, Math.ceil(units * 1.2) + 20_000) });
       tx = this.compile(ixs, owner, bh.blockhash);
 
       const record: PendingTrade = {
@@ -354,15 +382,16 @@ export class TradeEngine {
       this.d.store.set(record);
 
       onStage('signing');
+      const isTrade = intent.kind === 'buy' || intent.kind === 'sell';
       let signature: string;
       let raw: Uint8Array | undefined;
+      let signed: VersionedTransaction | null = null;
       try {
         if (signer.signTransaction) {
-          const signed = await signer.signTransaction(tx);
+          signed = await signer.signTransaction(tx);
           const sig = signed.signatures[0];
           if (!sig || sig.every((b) => b === 0)) throw new Error('wallet returned an unsigned transaction');
           signature = bs58.encode(sig);
-          raw = signed.serialize();
         } else {
           signature = await signer.sendTransaction!(tx, this.conn);
         }
@@ -370,6 +399,21 @@ export class TradeEngine {
         this.d.store.clear(key);
         throw fromWalletError(e);
       }
+      if (signed && isTrade) {
+        // Without this signature the transaction cannot land, so every refusal here means nothing was sent.
+        onStage('countersigning', { signature });
+        try {
+          const co = await this.d.cosign(signed, s.config.priceSigner);
+          if (!co.signer.equals(s.config.priceSigner) || !verifyEd25519(signed.message.serialize(), co.signature, co.signer)) {
+            throw new TradeError('QuoteRefused', { title: "The price check came back with a signature that didn't match, so we didn't send your trade.", detail: 'Nothing was sent or charged. Try again.', retryable: true, nothingCharged: true });
+          }
+          signed.addSignature(co.signer, co.signature);
+        } catch (e) {
+          this.d.store.clear(key);
+          throw e instanceof TradeError ? e : new TradeError('Unknown', { title: "We couldn't confirm the price, so we didn't send your trade.", detail: 'Nothing was sent or charged. Try again.', retryable: true, nothingCharged: true, cause: e });
+        }
+      }
+      if (signed) raw = signed.serialize();
       this.d.store.set({ ...record, signature, raw: raw ? Buffer.from(raw).toString('base64') : undefined });
 
       onStage('sending', { signature });

@@ -23,6 +23,8 @@ export type BallparkInstructionName =
   | 'add_buckets'
   | 'set_market_paused'
   | 'set_market_fees'
+  | 'top_up_market'
+  | 'close_market'
   | 'buy'
   | 'sell'
   | 'settle'
@@ -223,10 +225,27 @@ export function setMarketFeesIx(a: { admin: PublicKey; market: PublicKey; fees: 
   return buildInstruction('set_market_fees', { admin: a.admin, config: configPda(pid), market: a.market }, (w) => writeFees(w, a.fees), pid);
 }
 
+/** Moves `amount` of free vault funds into an open market's cap (config.locked rises by the same). */
+export function topUpMarketIx(a: { admin: PublicKey; market: PublicKey; amount: bigint; programId?: PublicKey }): TransactionInstruction {
+  const pid = a.programId ?? BALLPARK_PROGRAM_ID;
+  return buildInstruction('top_up_market', { admin: a.admin, config: configPda(pid), market: a.market, vault: vaultPda(pid) }, (w) => w.u64(a.amount), pid);
+}
+
+/** Closes a settled or voided market that owes nothing more; the account's rent goes to the admin. */
+export function closeMarketIx(a: { admin: PublicKey; market: PublicKey; programId?: PublicKey }): TransactionInstruction {
+  const pid = a.programId ?? BALLPARK_PROGRAM_ID;
+  return buildInstruction('close_market', { admin: a.admin, config: configPda(pid), market: a.market }, undefined, pid);
+}
+
 // ------------------------------------------------------------------------ trader
 
 export interface TradeArgs {
   trader: PublicKey;
+  /**
+   * The price signer (config.price_signer). It co-signs every buy and sell: a read-only signer,
+   * never the fee payer. Its server adds that signature after the trader's, once it has re-checked the live price.
+   */
+  priceSigner: PublicKey;
   market: PublicKey;
   /** The trader's USDC token account (usually its associated token account). */
   traderUsdc: PublicKey;
@@ -250,6 +269,7 @@ export function buyIx(a: TradeArgs & { maxCost: bigint }): TransactionInstructio
       position: positionPda(a.market, a.trader, a.lo, a.hi, pid),
       trader_usdc: a.traderUsdc,
       vault: vaultPda(pid),
+      price_signer: a.priceSigner,
     },
     (w) => w.u8(a.lo).u8(a.hi).u64(a.shares).u64(a.maxCost).u8(a.quoteIxIndex),
     pid,
@@ -268,6 +288,7 @@ export function sellIx(a: TradeArgs & { minProceeds: bigint }): TransactionInstr
       position: positionPda(a.market, a.trader, a.lo, a.hi, pid),
       trader_usdc: a.traderUsdc,
       vault: vaultPda(pid),
+      price_signer: a.priceSigner,
     },
     (w) => w.u8(a.lo).u8(a.hi).u64(a.shares).u64(a.minProceeds).u8(a.quoteIxIndex),
     pid,
@@ -284,10 +305,14 @@ export type TradeLeg = { side: 'buy'; lo: number; hi: number; shares: bigint; ma
 /**
  * One transaction's instructions for one or more trades priced by one signed quote:
  * [...preInstructions, Ed25519(quote), leg 1, leg 2, ...]. quote_ix_index is set to the
- * Ed25519 instruction's position, so stacked ranges share one quote.
+ * Ed25519 instruction's position, so stacked ranges share one quote (the program refuses a
+ * transaction with more than one Ed25519 instruction). Every leg names `priceSigner` as a
+ * read-only signer: the transaction needs the trader's signature (fee payer) and the price
+ * signer's co-signature.
  */
 export function tradeInstructions(a: {
   trader: PublicKey;
+  priceSigner: PublicKey;
   market: PublicKey;
   traderUsdc: PublicKey;
   quote: SignedQuote;
@@ -298,7 +323,7 @@ export function tradeInstructions(a: {
   if (a.quote.market !== a.market.toBase58()) throw new Error(`quote is for market ${a.quote.market}, not ${a.market.toBase58()}`);
   const pre = a.preInstructions ?? [];
   const quoteIxIndex = pre.length;
-  const base = { trader: a.trader, market: a.market, traderUsdc: a.traderUsdc, quoteIxIndex, programId: a.programId };
+  const base = { trader: a.trader, priceSigner: a.priceSigner, market: a.market, traderUsdc: a.traderUsdc, quoteIxIndex, programId: a.programId };
   return [
     ...pre,
     quoteInstruction(a.quote),

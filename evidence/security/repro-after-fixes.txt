@@ -1,0 +1,126 @@
+setup: runtime litesvm, clock 1786320000, pool $10,000, price signer 4pMZ4Ah21romsnNPL8orxQc7E81gYcqenBV6wLEmjZiT (co-signs every trade here)
+
+[A: a whale fills the market; can Bob still sell? (run A replayed)]
+   bob buys 10 shares of bucket 1 at p=0.20: OK (cu 26083)
+   whale buys 26.091534 shares of bucket 4 for $4.031534 (the old rule's maximum, slack 0): REFUSED CapExceeded (cu 29933)
+   whale buys 23.726028 shares of bucket 4 for $3.666028 (the most the new rule allows): OK (cu 33583)
+   after: backing $25.726028, liab[4] $23.726028, slack $2.000000, sell reserve $2.000000
+   curve moves (bucket 1 -> 0.30): bob sells all 10 shares for $2.910000 (a profit): REFUSED CapExceeded (cu 18661)
+   bob sells all 10 shares at the old curve for $1.940000 (a loss): OK (cu 22094)
+   the whale sells half of bucket 4 (its own bucket): OK (cu 22457)
+
+[A+: the sell larger than the reserve, after top_up_market]
+   bob buys 10 shares of bucket 1 at p=0.20: OK (cu 27692)
+   whale buys 26.091534 shares of bucket 4 for $4.031534 (the old rule's maximum, slack 0): REFUSED CapExceeded (cu 22542)
+   whale buys 23.726028 shares of bucket 4 for $3.666028 (the most the new rule allows): OK (cu 26192)
+   after: backing $25.726028, liab[4] $23.726028, slack $2.000000, sell reserve $2.000000
+   bob sells all 10 shares for $2.910000: REFUSED CapExceeded (cu 18770)
+   admin: top_up_market($1): OK (cu 11802)
+   bob sells all 10 shares for $2.910000 again: OK (cu 22203)
+
+[B: the admin sets max_trade_shares = 1; can carol still sell out?]
+   carol buys 10 shares of bucket 2: OK (cu 26085)
+   admin: set_market_fees(min_trade_shares = max_trade_shares = 1): OK (cu 9578)
+   carol sells 1 share-unit (1e-6 of a share): OK (cu 20679)
+   proceeds of that sale: $0.000000
+   carol sells all she has left (closes the position): OK (cu 22096)
+   proceeds: $2.909999; position closed
+   admin: set_market_fees(base 1000 bps, narrow 2000 bps, impact 1000): OK (cu 9578)
+   10 shares of bucket 2 now sell for $2.097000 (fair $3.000000; at the default fees $2.910000)
+
+[C: the settlement window; a final YES nobody settled before the deadline vs void_expired]
+   create a market with settle_deadline = close + 1 day: REFUSED InvalidParams (cu 19627)
+   alice buys 10 shares of bucket 2 (the eventual winner): OK (cu 26165)
+   bob buys 10 shares of bucket 0: OK (cu 27664)
+   deadline + 1 s: bob (losing) calls void_expired: OK (cu 10716)
+   alice then settles bucket 2 from the final YES: REFUSED MarketNotOpen (cu 9665)
+   alice redeems: OK (cu 19686)
+   bob redeems: OK (cu 19686)
+   void first: alice (holder of the YES bucket) receives $3.090000, bob (holder of a NO bucket) receives $1.030000
+   alice buys 10 shares of bucket 2 (the eventual winner): OK (cu 29050)
+   bob buys 10 shares of bucket 0: OK (cu 26049)
+   deadline + 1 s: alice settles bucket 2 from the final YES: OK (cu 12679)
+   bob then calls void_expired: REFUSED MarketNotOpen (cu 9254)
+   alice redeems: OK (cu 19576)
+   bob redeems: OK (cu 17777)
+   settle first: alice (holder of the YES bucket) receives $10.000000, bob (holder of a NO bucket) receives $0.000000
+
+[D: a Refund on bucket 5 and a YES on bucket 2; two YES]
+   alice buys 10 shares of bucket 2: OK (cu 26085)
+   bob buys 10 shares of bucket 0: OK (cu 27605)
+   bob (losing) settles bucket 5 from its Refund result: REFUSED ResultNotFinal (cu 11289)
+   alice settles bucket 2 from its YES result: OK (cu 12714)
+   alice redeems: OK (cu 19611)
+   status 1 (1 = settled, 2 = voided); alice receives $10.000000
+   alice buys bucket 1, bob buys bucket 3: OK (cu 55295)
+   bob settles bucket 3 first: OK (cu 12754)
+   alice settles bucket 1: REFUSED MarketNotOpen (cu 9625)
+   alice buys bucket 2: OK (cu 26125)
+   72 h - 1 s after the settlement time: bob settles bucket 5 from its Refund: REFUSED ResultNotFinal (cu 11329)
+   72 h after: bob settles bucket 5 from its Refund (nobody settled the YES): OK (cu 12710)
+
+[E: a result account that existed before the market was created]
+   sock buys 20 shares of bucket 3 at p=0.20: OK (cu 26038)
+   carol buys 10 shares of bucket 2 (the real-world winner): OK (cu 26051)
+   at close, anyone settles bucket 3 from the month-old YES: REFUSED ResultPredatesMarket (cu 11207)
+   market created_ts 1787807102, result created_at 1785215101: status 0 (0 = open), winner 255
+
+[F1: two honest quotes 8 s apart, in one transaction and then in two]
+   carol buys 50 shares of bucket 0: OK (cu 27619)
+   erin buys 10 shares of bucket 5: OK (cu 32122)
+   one round trip of 100 shares of 2..3: buy at old quote $40.820000, sell at new quote $43.098000, profit $2.278000
+   [Ed25519(old), Ed25519(new), buy at old, sell at new] in one transaction (1039 B): REFUSED QuoteNotUnique (cu 22846)
+   the same with 3 round trips (the most that fit 1,232 bytes with the co-signature): REFUSED QuoteNotUnique (cu 22938)
+   [Ed25519(old), buy, Ed25519(new), sell]: each trade points at its own quote: REFUSED QuoteNotUnique (cu 22673)
+   atomic forms gained $0.000000
+   two-transaction form: 69 transactions; mallory gained $55.807400 and still holds 3.125 shares of 2..3; backing $50.373600, max liab $50.000000, slack $0.373600, reserve $10.000000
+   erin (bucket 5) sells her 10 shares: REFUSED CapExceeded (cu 18692)
+   settle bucket 0 (YES): OK (cu 12753)
+   carol redeems: OK (cu 19651)
+
+[F2: a compromised price-signer key (it quotes and co-signs)]
+   carol buys 30 shares of bucket 2: OK (cu 26123)
+   [Ed25519(LO), Ed25519(HI), buy 100 at LO, sell 100 at HI] in one transaction: REFUSED QuoteNotUnique (cu 21194)
+   two-transaction form: 5 txs, mallory gained $79.164125 and still holds 15.625 shares; backing left $30.106775, carol's liability $30.000000
+
+[G: the fee floor (base + narrow/64 >= 102 bps) against a quote summing to 0.99]
+   create a market with all fees 0: REFUSED InvalidParams (cu 15153)
+   create a market with base 101 bps, narrow 63 (101 bps at 64 buckets): REFUSED InvalidParams (cu 15119)
+   SDK preview of the full ladder: PriceTooHigh: 1000098 ppm is above 990000; the pool does not sell this range
+   at the floor (base 102, narrow 0, impact 0): buy all 6 buckets, 100 shares, quote sum 990,000, max cost $100: REFUSED PriceTooHigh (cu 27977)
+   the two halves 0..2 and 3..5 under one quote: $60.005900 + $40.004000 = $100.009900 for a sure $100: OK (cu 55272)
+   settle bucket 4 (YES): OK (cu 12714)
+   redeem both halves: OK (cu 37423)
+   net result of the two-half cover: $-0.009900
+   64 buckets, sum 990000: two halves cost $100.049500 at default fees, $100.009900 at base 102 / narrow 0, $100.316800 at base 71 / narrow 2000, per $100 sure payout
+
+[H: 64 buckets (account size, tx size with the co-signature, compute); I: sell to zero then buy again]
+   market account: 3372 bytes, rent 17780000 lamports
+   one buy with a 64-bucket quote: 1007 bytes, 2 signatures
+   one buy (position init): OK (cu 40950)
+   1 stacked buy(s), one 64-bucket quote: 1007 bytes
+   2 stacked buy(s), one 64-bucket quote: 1079 bytes
+   3 stacked buy(s), one 64-bucket quote: 1151 bytes
+   4 stacked buy(s), one 64-bucket quote: 1223 bytes
+   three stacked buys (three position inits), default compute limit, 1151 B: OK (cu 128488)
+   sell part of 10..20: OK (cu 37239)
+   sell the rest of 10..20 (closes the position): OK (cu 36961)
+   buy 10..20 again (position re-created): OK (cu 40951)
+   after selling out the position account is closed; re-bought: shares 4000000, cost basis 695616, owner ok true
+   settle bucket 63: OK (cu 25822)
+   redeem 4 positions in one tx: OK (cu 125479)
+   admin closes the settled market once nothing is owed (close_market): OK (cu 13092)
+
+invariant checks run: 174 (every one passed, or this script would have stopped)
+
+SUMMARY
+ - A: whale at the old maximum -> CapExceeded, at the new maximum -> OK; bob's $2.91 sell -> CapExceeded; bob's $1.94 sell -> OK; whale sells -> OK
+ - A+: bob's $2.91 sell -> CapExceeded; top_up_market($1) -> OK; the same sell -> OK
+ - B: after max_trade_shares=1 a 1-unit sell -> OK paying $0.000000; carol's closing sell -> OK; max fees still settable -> OK (a 10-share exit then pays $2.097000 of $3.00 fair)
+ - C: a 1-day window -> InvalidParams; with the 7-day minimum, at deadline + 1 s: void first: OK/MarketNotOpen, alice $3.090000, bob $1.030000; settle first: OK/MarketNotOpen, alice $10.000000, bob $0.000000
+ - D: Refund-on-5 settle at close + 2 min -> ResultNotFinal, YES-on-2 settle -> OK, alice paid $10.000000; two YES: first -> OK, second -> MarketNotOpen; D3 (YES never submitted): Refund at 72 h - 1 s -> ResultNotFinal, at 72 h -> OK (voided)
+ - E: settle from a result created 30 days before the market -> ResultPredatesMarket; market status 0 (open)
+ - F1: one transaction, 1 round trip -> QuoteNotUnique; 3 round trips -> QuoteNotUnique; quote-buy-quote-sell -> QuoteNotUnique; two transactions (harness co-signs both) -> took $55.807400 in 69 txs, 3.125 shares left held; erin's sell after -> CapExceeded; carol paid $50.000000 of $50 (m.netPremium $-49.626400)
+ - F2: one transaction -> QuoteNotUnique; two transactions per round trip -> took $79.164125 of a $100.000000 cap in 5 txs (15.625 shares left held); carol's $30 stays covered (backing $30.106775)
+ - G: zero fees -> InvalidParams; 101 bps at 64 buckets -> InvalidParams; at the floor (102 bps): full ladder at sum 0.99 -> PriceTooHigh, two halves -> OK costing $100.009900, net $-0.009900; 64-bucket halves: default $100.049500, 102/0 $100.009900, 71/2000 $100.316800
+ - H: 64-bucket market 3372 B; one buy 1007 B (2 signatures) cu 40950; 3 stacked buys 1151 B cu 128488; sell cu 37239; settle cu 25822; 4 redeems cu 125479; close_market -> OK. I: re-buy after close -> OK

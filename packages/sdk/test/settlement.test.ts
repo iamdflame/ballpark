@@ -1,6 +1,7 @@
 import { Keypair, PublicKey } from '@solana/web3.js';
 import { describe, expect, it } from 'vitest';
 import { JUPITER_PREDICTION_PROGRAM_ID } from '../src/jupiter.ts';
+import { SPLIT_VOID_DELAY_SECS } from '../src/program/constants.ts';
 import { planSettlement, type ResultRead, type SettlementMarket } from '../src/settlement.ts';
 
 // Real MarketResult accounts read from mainnet on 2026-12-07 (POLY-831375, Elon tweets Aug 2026):
@@ -56,9 +57,27 @@ describe('planSettlement (mirrors settle / void_expired)', () => {
     const p = planSettlement(market({ resultAccounts: [YES.address, YES.address, other] }), [jup(YES.data), jup(YES.data), absent], after);
     expect(p.action).toBe('alert');
   });
-  it('Split or Refund voids through settle', () => {
+  it('Split or Refund voids through settle, but only 72 h after its settlement time', () => {
     const split = Buffer.from(YES.data);
     split[8 + 4 + 32] = 2;
-    expect(planSettlement(market(), [jup(NO.data), jup(split), absent], after)).toMatchObject({ action: 'settle', bucket: 1, outcome: 'split' });
+    const final = SETTLEMENT_TIME + SPLIT_VOID_DELAY_SECS;
+    const early = planSettlement(market(), [jup(NO.data), jup(split), absent], final - 1);
+    expect(early.action).toBe('none');
+    expect(early.buckets[1]).toMatchObject({ state: 'pending', detail: expect.stringMatching(/^split: voids from/) });
+    expect(planSettlement(market(), [jup(NO.data), jup(split), absent], final)).toMatchObject({ action: 'settle', bucket: 1, outcome: 'split' });
+  });
+  it('inside the 72 h a YES on another bucket settles; once both are final, nothing is sent', () => {
+    const refund = Buffer.from(YES.data);
+    refund[8 + 4 + 32] = 3;
+    const both = market({ resultAccounts: [YES.address, YES.address, other] });
+    expect(planSettlement(both, [jup(refund), jup(YES.data), absent], after)).toMatchObject({ action: 'settle', bucket: 1, outcome: 'yes' });
+    expect(planSettlement(both, [jup(refund), jup(YES.data), absent], SETTLEMENT_TIME + SPLIT_VOID_DELAY_SECS).action).toBe('alert');
+  });
+  it('a result created before the market is never used (the program refuses it)', () => {
+    const created = BigInt(SETTLEMENT_TIME); // the real YES was created one second before its settlement time
+    const p = planSettlement(market({ createdTs: created }), [jup(NO.data), jup(YES.data), absent], after);
+    expect(p.action).toBe('none');
+    expect(p.buckets[1]).toMatchObject({ state: 'invalid', detail: expect.stringMatching(/before the market/) });
+    expect(planSettlement(market({ createdTs: created - 1n }), [jup(NO.data), jup(YES.data), absent], after)).toMatchObject({ action: 'settle', bucket: 1 });
   });
 });

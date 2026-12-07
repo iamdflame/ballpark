@@ -4,7 +4,8 @@
 //! Each market's worst case is capped on-chain, and markets settle permissionlessly from
 //! Jupiter Prediction's on-chain `MarketResult` accounts, whose addresses are fixed per bucket
 //! when the market is created. There is no admin void and no admin path to a trader's position
-//! or to money a settled market owes.
+//! or to money a settled market owes. Every trade is also co-signed by the price signer, whose
+//! server re-checks the live price before it signs.
 
 use anchor_lang::prelude::*;
 
@@ -72,6 +73,14 @@ pub mod ballpark {
 
     pub fn set_market_fees(ctx: Context<AdminMarket>, fees: FeeParams) -> Result<()> {
         instructions::market::handle_set_market_fees(ctx, fees)
+    }
+
+    pub fn top_up_market(ctx: Context<TopUpMarket>, amount: u64) -> Result<()> {
+        instructions::market::handle_top_up_market(ctx, amount)
+    }
+
+    pub fn close_market(ctx: Context<CloseMarket>) -> Result<()> {
+        instructions::market::handle_close_market(ctx)
     }
 
     // ----------------------------------------------------------------- trader

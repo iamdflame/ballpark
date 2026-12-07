@@ -182,6 +182,14 @@ export type Ballpark = {
         {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "priceSigner",
+          "docs": [
+            "Co-signs the transaction (read-only, never the fee payer). Must be config.price_signer:",
+            "checked in the handler after the quote and price checks, with QuoteWrongSigner."
+          ],
+          "signer": true
         }
       ],
       "args": [
@@ -206,6 +214,72 @@ export type Ballpark = {
           "type": "u8"
         }
       ]
+    },
+    {
+      "name": "closeMarket",
+      "discriminator": [
+        88,
+        154,
+        248,
+        186,
+        48,
+        14,
+        123,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.id",
+                "account": "market"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
     },
     {
       "name": "createMarket",
@@ -607,6 +681,14 @@ export type Ballpark = {
         {
           "name": "tokenProgram",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "priceSigner",
+          "docs": [
+            "Co-signs the transaction (read-only, never the fee payer). Must be config.price_signer:",
+            "checked in the handler after the quote and price checks, with QuoteWrongSigner."
+          ],
+          "signer": true
         }
       ],
       "args": [
@@ -987,6 +1069,83 @@ export type Ballpark = {
       ]
     },
     {
+      "name": "topUpMarket",
+      "discriminator": [
+        33,
+        52,
+        136,
+        80,
+        65,
+        27,
+        97,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.id",
+                "account": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "relations": [
+            "config"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
       "name": "voidExpired",
       "discriminator": [
         179,
@@ -1176,6 +1335,19 @@ export type Ballpark = {
       ]
     },
     {
+      "name": "marketClosed",
+      "discriminator": [
+        86,
+        91,
+        119,
+        43,
+        94,
+        0,
+        217,
+        113
+      ]
+    },
+    {
       "name": "marketCreated",
       "discriminator": [
         88,
@@ -1186,6 +1358,19 @@ export type Ballpark = {
         84,
         6,
         58
+      ]
+    },
+    {
+      "name": "marketToppedUp",
+      "discriminator": [
+        69,
+        38,
+        5,
+        240,
+        132,
+        122,
+        255,
+        203
       ]
     },
     {
@@ -1351,7 +1536,7 @@ export type Ballpark = {
     {
       "code": 6016,
       "name": "capExceeded",
-      "msg": "The trade would let the market's worst case exceed its cap"
+      "msg": "The trade would let the market's worst case exceed its cap (a buy must also leave the sell reserve)"
     },
     {
       "code": 6017,
@@ -1437,6 +1622,21 @@ export type Ballpark = {
       "code": 6033,
       "name": "wrongMint",
       "msg": "Token account has the wrong mint"
+    },
+    {
+      "code": 6034,
+      "name": "quoteNotUnique",
+      "msg": "The transaction carries more than one Ed25519 instruction; a trade takes exactly one quote"
+    },
+    {
+      "code": 6035,
+      "name": "resultPredatesMarket",
+      "msg": "The result account was created before this market"
+    },
+    {
+      "code": 6036,
+      "name": "owedOutstanding",
+      "msg": "The market still owes positions money; it can close once every payout is redeemed"
     }
   ],
   "types": [
@@ -1843,6 +2043,33 @@ export type Ballpark = {
       }
     },
     {
+      "name": "marketClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "rent",
+            "docs": [
+              "Lamports of rent returned to the admin."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
       "name": "marketCreated",
       "type": {
         "kind": "struct",
@@ -1874,6 +2101,43 @@ export type Ballpark = {
           {
             "name": "settleDeadline",
             "type": "i64"
+          },
+          {
+            "name": "ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "marketToppedUp",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "USDC base units moved from free vault funds into the market's cap."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "cap",
+            "docs": [
+              "The market's cap after the top-up."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "locked",
+            "docs": [
+              "config.locked after the top-up."
+            ],
+            "type": "u64"
           },
           {
             "name": "ts",

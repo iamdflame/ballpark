@@ -1,0 +1,2105 @@
+{
+ "checked_at": "2026-12-07T09:51:29Z",
+ "events": [
+  {
+   "id": "708604",
+   "title": "Spain vs. Argentina - Exact Score",
+   "brackets": 17,
+   "volume": 66407594.53729374,
+   "polymarket_winners": [
+    {
+     "id": "2942009",
+     "question": "Spain 0 - 0 Argentina"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "220474",
+   "title": "Elon Musk # tweets February 24 - March 3, 2026?",
+   "brackets": 30,
+   "volume": 46476194.322481,
+   "polymarket_winners": [
+    {
+     "id": "1405344",
+     "question": "200-219"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 5,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1405344",
+     "title": "200-219",
+     "result_account": "6qgTqGkm53chzPUncANwmfJ95N6mCtiVceJVxBtN3DWa",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1772567355,
+      "claims_enabled": true,
+      "created_at": 1772567354
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "694609",
+   "title": "England vs. Argentina - Exact Score",
+   "brackets": 17,
+   "volume": 32066891.01265586,
+   "polymarket_winners": [
+    {
+     "id": "2891230",
+     "question": "England 1 - 2 Argentina"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "194167",
+   "title": "Elon Musk # tweets February 3 - February 10, 2026?",
+   "brackets": 38,
+   "volume": 30207146.519795,
+   "polymarket_winners": [
+    {
+     "id": "1304224",
+     "question": "360-379"
+    }
+   ],
+   "jupiter_brackets": 38,
+   "jupiter_with_result_account": 2,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1304224",
+     "title": "360-379",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "226986",
+   "title": "Elon Musk # tweets February 27 - March 6, 2026?",
+   "brackets": 30,
+   "volume": 29155527.270554,
+   "polymarket_winners": [
+    {
+     "id": "1423624",
+     "question": "200-219"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 11,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1423624",
+     "title": "200-219",
+     "result_account": "Gsq4JRb8zHQD5VgLSv4AQhrwZ3TbT2KfHmkcphoKdY7K",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1772825064,
+      "claims_enabled": true,
+      "created_at": 1772825064
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "691056",
+   "title": "France vs. Spain - Exact Score",
+   "brackets": 17,
+   "volume": 28919144.73231573,
+   "polymarket_winners": [
+    {
+     "id": "2880019",
+     "question": "France 0 - 2 Spain"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "669246",
+   "title": "France vs. Morocco - Exact Score",
+   "brackets": 17,
+   "volume": 27568650.124142896,
+   "polymarket_winners": [
+    {
+     "id": "2804882",
+     "question": "France 2 - 0 Morocco"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "154572",
+   "title": "Elon Musk # tweets January 13 - January 20, 2026?",
+   "brackets": 38,
+   "volume": 26913682.888735,
+   "polymarket_winners": [
+    {
+     "id": "1148937",
+     "question": "520-539"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "672644",
+   "title": "Norway vs. England - Exact Score",
+   "brackets": 17,
+   "volume": 26639105.190756887,
+   "polymarket_winners": [
+    {
+     "id": "2815475",
+     "question": "Norway 1 - 1 England"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "169441",
+   "title": "Elon Musk # tweets January 20 - January 27, 2026?",
+   "brackets": 38,
+   "volume": 26326822.248792,
+   "polymarket_winners": [
+    {
+     "id": "1203759",
+     "question": "380-399"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "160906",
+   "title": "Elon Musk # tweets January 16 - January 23, 2026?",
+   "brackets": 38,
+   "volume": 25105372.654615,
+   "polymarket_winners": [
+    {
+     "id": "1172396",
+     "question": "460-479"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "301949",
+   "title": "Elon Musk # tweets March 27 - April 3, 2026?",
+   "brackets": 30,
+   "volume": 25093491.193388987,
+   "polymarket_winners": [
+    {
+     "id": "1698842",
+     "question": "260-279"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 5,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1698842",
+     "title": "260-279",
+     "result_account": "7gvG3hnfJ9qPJoiCBTQnGQXTiZ66oWRxmxSf8UMACxi2",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1775252602,
+      "claims_enabled": true,
+      "created_at": 1775252602
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "200970",
+   "title": "Elon Musk # tweets February 10 - February 17, 2026?",
+   "brackets": 30,
+   "volume": 23970691.191498,
+   "polymarket_winners": [
+    {
+     "id": "1350000",
+     "question": "240-259"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1350000",
+     "title": "240-259",
+     "result_account": "7Achzo8V3wBN44QBX3JUuB8ZPNgPEwkUiQGRWvFYhy6j",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1771366470,
+      "claims_enabled": true,
+      "created_at": 1771366470
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "175976",
+   "title": "Elon Musk # tweets January 23 - January 30, 2026?",
+   "brackets": 38,
+   "volume": 20733066.158174,
+   "polymarket_winners": [
+    {
+     "id": "1225161",
+     "question": "380-399"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "197206",
+   "title": "Elon Musk # tweets February 6 - February 13, 2026?",
+   "brackets": 30,
+   "volume": 19994306.086277,
+   "polymarket_winners": [
+    {
+     "id": "1324211",
+     "question": "360-379"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 2,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1324211",
+     "title": "360-379",
+     "result_account": "9m1i3GmhB6YVDmrPj6Ge7D4vRxQBXtbXUsvZ8rRtaXNL",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1771022801,
+      "claims_enabled": true,
+      "created_at": 1771022801
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "548858",
+   "title": "Anthropic IPO Closing Market Cap",
+   "brackets": 10,
+   "volume": 19770717.53936,
+   "polymarket_winners": [
+    {
+     "id": "2412745",
+     "question": "$1.25\u2013$1.5T"
+    }
+   ],
+   "jupiter_brackets": 10,
+   "jupiter_with_result_account": 8,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2412745",
+     "title": "$1.25\u2013$1.5T",
+     "result_account": "BxpjmWtADVxvxkJx2m88QnqHN7Uc6T6hE2esPKvMM7t9",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1795135497,
+      "claims_enabled": true,
+      "created_at": 1795135496
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "665669",
+   "title": "Argentina vs. Egypt - Exact Score",
+   "brackets": 17,
+   "volume": 19571172.895165004,
+   "polymarket_winners": [
+    {
+     "id": "2793786",
+     "question": "Argentina 3 - 2 Egypt"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "146416",
+   "title": "Elon Musk # tweets January 9 - January 16, 2026?",
+   "brackets": 30,
+   "volume": 19108077.441294,
+   "polymarket_winners": [
+    {
+     "id": "1119414",
+     "question": "540-559"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "203944",
+   "title": "Elon Musk # tweets February 13 - February 20, 2026?",
+   "brackets": 30,
+   "volume": 19022804.560076,
+   "polymarket_winners": [
+    {
+     "id": "1362049",
+     "question": "300-319"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 5,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1362049",
+     "title": "300-319",
+     "result_account": "5Eb8B8qJbVop4QpoMfiF3Vz4nk6PWJk5ZFtB76y833Mu",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1771623785,
+      "claims_enabled": true,
+      "created_at": 1771623785
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "708600",
+   "title": "France vs. England - Exact Score",
+   "brackets": 17,
+   "volume": 18316810.617418967,
+   "polymarket_winners": [
+    {
+     "id": "2941999",
+     "question": "Any Other Score"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "189994",
+   "title": "Elon Musk # tweets January 30 - February 6, 2026?",
+   "brackets": 38,
+   "volume": 18060344.704532,
+   "polymarket_winners": [
+    {
+     "id": "1275211",
+     "question": "280-299"
+    }
+   ],
+   "jupiter_brackets": 38,
+   "jupiter_with_result_account": 0,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1275211",
+     "title": "280-299",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "184874",
+   "title": "Elon Musk # tweets January 27 - February 3, 2026?",
+   "brackets": 38,
+   "volume": 17590443.484554,
+   "polymarket_winners": [
+    {
+     "id": "1255834",
+     "question": "340-359"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "208544",
+   "title": "Elon Musk # tweets February 17 - February 24, 2026?",
+   "brackets": 30,
+   "volume": 17177917.998401,
+   "polymarket_winners": [
+    {
+     "id": "1375498",
+     "question": "360-379"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 14,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1375498",
+     "title": "360-379",
+     "result_account": "7NxeedXzQVuyFxSyshsuZF9Ea794PCnUVouPEbxBu4YD",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1771973737,
+      "claims_enabled": true,
+      "created_at": 1771973737
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "140069",
+   "title": "Elon Musk # tweets January 6 - January 13, 2026?",
+   "brackets": 30,
+   "volume": 17126779.318076,
+   "polymarket_winners": [
+    {
+     "id": "1093288",
+     "question": "540-559"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "680002",
+   "title": "Argentina vs. Switzerland - Exact Score",
+   "brackets": 17,
+   "volume": 16901793.561427057,
+   "polymarket_winners": [
+    {
+     "id": "2844081",
+     "question": "Argentina 1 - 1 Switzerland"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "476064",
+   "title": "Elon Musk # tweets May 15 - May 22, 2026?",
+   "brackets": 26,
+   "volume": 16231782.719192997,
+   "polymarket_winners": [
+    {
+     "id": "2237157",
+     "question": "280-299"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 7,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2237157",
+     "title": "280-299",
+     "result_account": "51YYzpR7k7CCwGQ1eXRzj5tLtAiCM5goqoQe7pnCUBn6",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1779475424,
+      "claims_enabled": true,
+      "created_at": 1779475425
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "676300",
+   "title": "Spain vs. Belgium - Exact Score",
+   "brackets": 17,
+   "volume": 16156824.377511028,
+   "polymarket_winners": [
+    {
+     "id": "2829196",
+     "question": "Spain 2 - 1 Belgium"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "640384",
+   "title": "Argentina vs. Cabo Verde - Exact Score",
+   "brackets": 17,
+   "volume": 15208959.24966899,
+   "polymarket_winners": [
+    {
+     "id": "2707776",
+     "question": "Argentina 1 - 1 Cabo Verde"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "662081",
+   "title": "Portugal vs. Spain - Exact Score",
+   "brackets": 17,
+   "volume": 15050063.937183926,
+   "polymarket_winners": [
+    {
+     "id": "2782014",
+     "question": "Portugal 0 - 1 Spain"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "658265",
+   "title": "Mexico vs. England - Exact Score",
+   "brackets": 17,
+   "volume": 14941959.991497993,
+   "polymarket_winners": [
+    {
+     "id": "2766812",
+     "question": "Mexico 2 - 3 England"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "654635",
+   "title": "Brazil vs. Norway - Exact Score",
+   "brackets": 17,
+   "volume": 14715380.294802034,
+   "polymarket_winners": [
+    {
+     "id": "2754714",
+     "question": "Brazil 1 - 2 Norway"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "465139",
+   "title": "Elon Musk # tweets May 12 - May 19, 2026?",
+   "brackets": 26,
+   "volume": 14539851.687551007,
+   "polymarket_winners": [
+    {
+     "id": "2205022",
+     "question": "220-239"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 7,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2205022",
+     "title": "220-239",
+     "result_account": "HgUZ3uw12Ufcqcr4qyfLZqimSJZe2NoHNcY8HtQjrnWN",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1779214462,
+      "claims_enabled": true,
+      "created_at": 1779214462
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "341756",
+   "title": "Elon Musk # tweets April 7 - April 14, 2026?",
+   "brackets": 30,
+   "volume": 14414519.554283997,
+   "polymarket_winners": [
+    {
+     "id": "1854215",
+     "question": "280-299"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 7,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1854215",
+     "title": "280-299",
+     "result_account": "CFKAbEho6tkkPBY31ZDXhpV7gtx2Z7dz5BuXNRe4ubqq",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1776197415,
+      "claims_enabled": true,
+      "created_at": 1776197416
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "212454",
+   "title": "Elon Musk # tweets February 20 - February 27, 2026?",
+   "brackets": 30,
+   "volume": 14239946.531375,
+   "polymarket_winners": [
+    {
+     "id": "1387675",
+     "question": "300-319"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1387675",
+     "title": "300-319",
+     "result_account": "4gXQfWbPKWVRmqhLDFKiuAwqnxKmgUpqdLqSeJu1wkiZ",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1772228030,
+      "claims_enabled": true,
+      "created_at": 1772228032
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "352573",
+   "title": "Elon Musk # tweets April 10 - April 17, 2026?",
+   "brackets": 30,
+   "volume": 13942624.052834999,
+   "polymarket_winners": [
+    {
+     "id": "1901442",
+     "question": "300-319"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1901442",
+     "title": "300-319",
+     "result_account": "Gao9bmReqbaiEtVPAzzufMDu7enWMiKjaJZKXcjKukuR",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1776453246,
+      "claims_enabled": true,
+      "created_at": 1776453246
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "665674",
+   "title": "Switzerland vs. Colombia - Exact Score",
+   "brackets": 17,
+   "volume": 13801964.104054026,
+   "polymarket_winners": [
+    {
+     "id": "2793798",
+     "question": "Switzerland 0 - 0 Colombia"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "316317",
+   "title": "Elon Musk # tweets March 31 - April 7, 2026?",
+   "brackets": 30,
+   "volume": 13770111.414770998,
+   "polymarket_winners": [
+    {
+     "id": "1752810",
+     "question": "260-279"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1752810",
+     "title": "260-279",
+     "result_account": "27VATuYkV9Ffv2oBau6EeNuj4XXgt8yknEM2hbwEHYiS",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1775591976,
+      "claims_enabled": true,
+      "created_at": 1775591977
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "450140",
+   "title": "Elon Musk # tweets May 8 - May 15, 2026?",
+   "brackets": 26,
+   "volume": 13408024.056671998,
+   "polymarket_winners": [
+    {
+     "id": "2161625",
+     "question": "140-159"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 8,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2161625",
+     "title": "140-159",
+     "result_account": "BAq9vjtujSb2eJ52F8ufG6n8XTj7ZMDwuYBi7rABJWr3",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1778872738,
+      "claims_enabled": true,
+      "created_at": 1778872739
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "291733",
+   "title": "Elon Musk # tweets March 24 - March 31, 2026?",
+   "brackets": 30,
+   "volume": 13226988.892312987,
+   "polymarket_winners": [
+    {
+     "id": "1668613",
+     "question": "220-239"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 2,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1668613",
+     "title": "220-239",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "226988",
+   "title": "Elon Musk musk # tweets in April 2026?",
+   "brackets": 66,
+   "volume": 12931800.434648003,
+   "polymarket_winners": [
+    {
+     "id": "1423717",
+     "question": "1040-1079"
+    }
+   ],
+   "jupiter_brackets": 66,
+   "jupiter_with_result_account": 9,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1423717",
+     "title": "1040-1079",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "658273",
+   "title": "United States vs. Belgium - Exact Score",
+   "brackets": 17,
+   "volume": 12293204.542904017,
+   "polymarket_winners": [
+    {
+     "id": "2766850",
+     "question": "Any Other Score"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "366428",
+   "title": "Elon Musk # tweets April 14 - April 21, 2026?",
+   "brackets": 30,
+   "volume": 12227325.291893,
+   "polymarket_winners": [
+    {
+     "id": "1943732",
+     "question": "220-239"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 7,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1943732",
+     "title": "220-239",
+     "result_account": "EQVujJr1aiQM95xYdyKcuuTQyk6skgVvTe2wddfQiaBE",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1776798478,
+      "claims_enabled": true,
+      "created_at": 1776798479
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "377129",
+   "title": "Elon Musk # tweets April 17 - April 24, 2026?",
+   "brackets": 30,
+   "volume": 11686871.105627999,
+   "polymarket_winners": [
+    {
+     "id": "1976997",
+     "question": "200-219"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1976997",
+     "title": "200-219",
+     "result_account": "4m15AV8QgmWJKVz67LJuHPEwW2EQ1JNJDH1PguppYvtt",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1777059635,
+      "claims_enabled": true,
+      "created_at": 1777059635
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "654628",
+   "title": "Paraguay vs. France - Exact Score",
+   "brackets": 17,
+   "volume": 11223451.669737956,
+   "polymarket_winners": [
+    {
+     "id": "2754672",
+     "question": "Paraguay 0 - 1 France"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "327486",
+   "title": "Elon Musk # tweets April 3 - April 10, 2026?",
+   "brackets": 30,
+   "volume": 11134329.010096991,
+   "polymarket_winners": [
+    {
+     "id": "1800077",
+     "question": "240-259"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 5,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1800077",
+     "title": "240-259",
+     "result_account": "6nxy36fjYy1MVXbe6hmNFCNjVKrnxJNHf58szexp7Sgb",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1775849102,
+      "claims_enabled": true,
+      "created_at": 1775849101
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "278377",
+   "title": "Elon Musk # tweets March 20 - March 27, 2026?",
+   "brackets": 30,
+   "volume": 11067939.212909002,
+   "polymarket_winners": [
+    {
+     "id": "1623277",
+     "question": "260-279"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 0,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1623277",
+     "title": "260-279",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "439910",
+   "title": "Elon Musk # tweets May 5 - May 12, 2026?",
+   "brackets": 26,
+   "volume": 10850289.857878996,
+   "polymarket_winners": [
+    {
+     "id": "2136974",
+     "question": "100-119"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2136974",
+     "title": "100-119",
+     "result_account": "HSUbBvUCEWxdiRGmHtPHKsmoph3CXurHdkKjZf4ysrnc",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1778613732,
+      "claims_enabled": true,
+      "created_at": 1778613733
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "415391",
+   "title": "Elon Musk # tweets April 28 - May 5, 2026?",
+   "brackets": 26,
+   "volume": 10842854.820453992,
+   "polymarket_winners": [
+    {
+     "id": "2073824",
+     "question": "140-159"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 9,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2073824",
+     "title": "140-159",
+     "result_account": "E8soouMd8mpPgv89edT546i1oDTn6gJZsyWdPHzKLzPa",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1778014263,
+      "claims_enabled": true,
+      "created_at": 1778014263
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "506536",
+   "title": "Elon Musk # tweets May 19 - May 26, 2026?",
+   "brackets": 26,
+   "volume": 10705911.87657,
+   "polymarket_winners": [
+    {
+     "id": "2313548",
+     "question": "260-279"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 3,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2313548",
+     "title": "260-279",
+     "result_account": "C6HbAuuJsvDDeGHqex4FZxTLbgpHiVm995HegFcLRHFj",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1779837769,
+      "claims_enabled": true,
+      "created_at": 1779837770
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "390784",
+   "title": "Elon Musk # tweets April 21 - April 28, 2026?",
+   "brackets": 30,
+   "volume": 9748236.30893,
+   "polymarket_winners": [
+    {
+     "id": "2010975",
+     "question": "220-239"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 7,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2010975",
+     "title": "220-239",
+     "result_account": "BEELbrb5ZWPST7bY4oQmoHhzv5ab2QZ8qnyZZVr2L1UB",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1777405333,
+      "claims_enabled": true,
+      "created_at": 1777405332
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "636337",
+   "title": "Brazil vs. Japan - Exact Score",
+   "brackets": 17,
+   "volume": 9595627.351807993,
+   "polymarket_winners": [
+    {
+     "id": "2691025",
+     "question": "Brazil 2 - 1 Japan"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "401636",
+   "title": "Elon Musk # tweets April 24 - May 1, 2026?",
+   "brackets": 30,
+   "volume": 9508256.341182001,
+   "polymarket_winners": [
+    {
+     "id": "2040036",
+     "question": "180-199"
+    }
+   ],
+   "jupiter_brackets": 30,
+   "jupiter_with_result_account": 3,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2040036",
+     "title": "180-199",
+     "result_account": "99mdzm5CyvFWgVazjho4XvCgajpT2JRjCp4nNZFisXmp",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1777667707,
+      "claims_enabled": true,
+      "created_at": 1777667706
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "426166",
+   "title": "Elon Musk # tweets May 1 - May 8, 2026?",
+   "brackets": 26,
+   "volume": 9406774.54351001,
+   "polymarket_winners": [
+    {
+     "id": "2101897",
+     "question": "160-179"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2101897",
+     "title": "160-179",
+     "result_account": "8wFm4twknmm6GGxQky12QfM4QykgLDUjkYY71dxETUZL",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1778269699,
+      "claims_enabled": true,
+      "created_at": 1778269699
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "643908",
+   "title": "Portugal vs. Croatia - Exact Score",
+   "brackets": 17,
+   "volume": 9369922.803713039,
+   "polymarket_winners": [
+    {
+     "id": "2719053",
+     "question": "Portugal 2 - 1 Croatia"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "650891",
+   "title": "Canada vs. Morocco - Exact Score",
+   "brackets": 17,
+   "volume": 8954716.640678026,
+   "polymarket_winners": [
+    {
+     "id": "2740966",
+     "question": "Canada 0 - 3 Morocco"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "643916",
+   "title": "Colombia vs. Ghana - Exact Score",
+   "brackets": 17,
+   "volume": 8293607.91746502,
+   "polymarket_winners": [
+    {
+     "id": "2719099",
+     "question": "Colombia 1 - 0 Ghana"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "643904",
+   "title": "Spain vs. Austria - Exact Score",
+   "brackets": 17,
+   "volume": 8217141.505598057,
+   "polymarket_winners": [
+    {
+     "id": "2719028",
+     "question": "Spain 3 - 0 Austria"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "514882",
+   "title": "Elon Musk # tweets May 22 - May 29, 2026?",
+   "brackets": 26,
+   "volume": 7856897.679132998,
+   "polymarket_winners": [
+    {
+     "id": "2335038",
+     "question": "180-199"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 6,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2335038",
+     "title": "180-199",
+     "result_account": "5XQsHMTFm5P8JnBRb45pgm3Dmt37E8sJQYSxGdm5LfhT",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1780084001,
+      "claims_enabled": true,
+      "created_at": 1780084001
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "515567",
+   "title": "Elon Musk # tweets May 26 - June 2, 2026?",
+   "brackets": 26,
+   "volume": 7661156.322376003,
+   "polymarket_winners": [
+    {
+     "id": "2336458",
+     "question": "160-179"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 3,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2336458",
+     "title": "160-179",
+     "result_account": "3eDd8mrYdzyXZhMBv4V3oayKzei4QhkFCtumhrRBKc22",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1780431300,
+      "claims_enabled": true,
+      "created_at": 1780431301
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "640380",
+   "title": "Australia vs. Egypt - Exact Score",
+   "brackets": 17,
+   "volume": 7656898.535947005,
+   "polymarket_winners": [
+    {
+     "id": "2707750",
+     "question": "Australia 1 - 1 Egypt"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "550185",
+   "title": "Elon Musk # tweets June 5 - June 12, 2026?",
+   "brackets": 26,
+   "volume": 7079891.146572003,
+   "polymarket_winners": [
+    {
+     "id": "2415829",
+     "question": "220-239"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 2,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2415829",
+     "title": "220-239",
+     "result_account": "G8UG4hCjwRewYobSLMD6sgA72RCcALEgDnEtPRQn6tv",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1781299002,
+      "claims_enabled": true,
+      "created_at": 1781299002
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "643912",
+   "title": "Switzerland vs. Algeria - Exact Score",
+   "brackets": 17,
+   "volume": 6649979.297108998,
+   "polymarket_winners": [
+    {
+     "id": "2719076",
+     "question": "Switzerland 2 - 0 Algeria"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "540037",
+   "title": "Elon Musk # tweets June 2 - June 9, 2026?",
+   "brackets": 26,
+   "volume": 6476007.941456001,
+   "polymarket_winners": [
+    {
+     "id": "2391078",
+     "question": "220-239"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 1,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2391078",
+     "title": "220-239",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "564322",
+   "title": "Elon Musk # tweets June 9 - June 16, 2026?",
+   "brackets": 26,
+   "volume": 6371243.837676001,
+   "polymarket_winners": [
+    {
+     "id": "2449823",
+     "question": "200-219"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 5,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2449823",
+     "title": "200-219",
+     "result_account": "7Eysibv1ZynyD6fwBw5bFYvq7Z5inKomgvvueFrK2rAN",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1781642031,
+      "claims_enabled": true,
+      "created_at": 1781642031
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "636345",
+   "title": "United States vs. Bosnia and Herzegovina - Exact Score",
+   "brackets": 17,
+   "volume": 6243600.844130994,
+   "polymarket_winners": [
+    {
+     "id": "2691074",
+     "question": "United States 2 - 0 Bosnia and Herzegovina"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "574934",
+   "title": "Elon Musk # tweets June 12 - June 19, 2026?",
+   "brackets": 26,
+   "volume": 6239477.802714,
+   "polymarket_winners": [
+    {
+     "id": "2475930",
+     "question": "180-199"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2475930",
+     "title": "180-199",
+     "result_account": "EZTce3F84aDEyXXB32Ba6hQKRUrFrBL1CnZLjru3JhPz",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1781894398,
+      "claims_enabled": true,
+      "created_at": 1781894398
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "643900",
+   "title": "Belgium vs. Senegal - Exact Score",
+   "brackets": 17,
+   "volume": 6238549.174660007,
+   "polymarket_winners": [
+    {
+     "id": "2719004",
+     "question": "Belgium 2 - 2 Senegal"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "1101580",
+   "title": "Elon Musk # tweets October 2 - October 9, 2026?",
+   "brackets": 26,
+   "volume": 6147623.532050999,
+   "polymarket_winners": [
+    {
+     "id": "5114492",
+     "question": "320-339"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 6,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-5114492",
+     "title": "320-339",
+     "result_account": "A3eFRB4HneSVuyFUWPt5pPA2ECnNfemrxLCHyDWhBXXn",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1791569095,
+      "claims_enabled": true,
+      "created_at": 1791569094
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "643896",
+   "title": "England vs. DR Congo - Exact Score",
+   "brackets": 17,
+   "volume": 6056255.700602002,
+   "polymarket_winners": [
+    {
+     "id": "2718975",
+     "question": "England 2 - 1 DR Congo"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "301948",
+   "title": "Elon Musk musk # tweets in May 2026?",
+   "brackets": 66,
+   "volume": 6029816.597580999,
+   "polymarket_winners": [
+    {
+     "id": "1698908",
+     "question": "800-839"
+    }
+   ],
+   "jupiter_brackets": 66,
+   "jupiter_with_result_account": 3,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1698908",
+     "title": "800-839",
+     "result_account": "65SH6nMXCouTvtbRHh3cwxCjNREHDFw1SPhbTxCkH43f",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1780316330,
+      "claims_enabled": true,
+      "created_at": 1780316330
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "1330621",
+   "title": "Red Star FC vs. Pau FC - Exact Score",
+   "brackets": 37,
+   "volume": 5996933.742948,
+   "polymarket_winners": [
+    {
+     "id": "6775573",
+     "question": "Red Star FC 2 - 1 Pau FC"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "643892",
+   "title": "Mexico vs. Ecuador - Exact Score",
+   "brackets": 17,
+   "volume": 5984393.542520002,
+   "polymarket_winners": [
+    {
+     "id": "2718946",
+     "question": "Mexico 2 - 0 Ecuador"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "599761",
+   "title": "Elon Musk # tweets June 19 - June 26, 2026?",
+   "brackets": 26,
+   "volume": 5917474.656906,
+   "polymarket_winners": [
+    {
+     "id": "2560254",
+     "question": "240-259"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2560254",
+     "title": "240-259",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "525678",
+   "title": "Elon Musk # tweets May 29 - June 5, 2026?",
+   "brackets": 26,
+   "volume": 5870899.956385001,
+   "polymarket_winners": [
+    {
+     "id": "2358278",
+     "question": "180-199"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2358278",
+     "title": "180-199",
+     "result_account": "CDVBRJ6uK2TBw77ERHP5jYnjoVuPY5ZZyWXQFMGPQTaQ",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1780683039,
+      "claims_enabled": true,
+      "created_at": 1780683040
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "614048",
+   "title": "Elon Musk # tweets June 23 - June 30, 2026?",
+   "brackets": 26,
+   "volume": 5824393.892607,
+   "polymarket_winners": [
+    {
+     "id": "2615042",
+     "question": "240-259"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2615042",
+     "title": "240-259",
+     "result_account": "5eFmHoL1QwVyA5YFfPsNjxNqxgN7yrCHW9DjmUfT5j4R",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1782845929,
+      "claims_enabled": true,
+      "created_at": 1782845929
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "194649",
+   "title": "Elon Musk # tweets February 2 - February 4, 2026?",
+   "brackets": 10,
+   "volume": 5804188.796969,
+   "polymarket_winners": [
+    {
+     "id": "1308360",
+     "question": "90-114"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "640376",
+   "title": "France vs. Sweden - Exact Score",
+   "brackets": 17,
+   "volume": 5730854.157445014,
+   "polymarket_winners": [
+    {
+     "id": "2707729",
+     "question": "France 3 - 0 Sweden"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "831375",
+   "title": "Elon Musk # tweets August 14 - August 21, 2026?",
+   "brackets": 26,
+   "volume": 5584551.898011001,
+   "polymarket_winners": [
+    {
+     "id": "3506020",
+     "question": "240-259"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 11,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-3506020",
+     "title": "240-259",
+     "result_account": "GmM6ontD2wET7i5BehRbEHpDVoZBX7i78haN9nV84yt5",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1787335535,
+      "claims_enabled": true,
+      "created_at": 1787335534
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "199485",
+   "title": "Elon Musk # tweets February 7 - February 9, 2026?",
+   "brackets": 10,
+   "volume": 5560179.191317,
+   "polymarket_winners": [
+    {
+     "id": "1340487",
+     "question": "115-139"
+    }
+   ],
+   "jupiter_brackets": 10,
+   "jupiter_with_result_account": 1,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1340487",
+     "title": "115-139",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "589435",
+   "title": "Elon Musk # tweets June 16 - June 23, 2026?",
+   "brackets": 26,
+   "volume": 5348664.434569,
+   "polymarket_winners": [
+    {
+     "id": "2528022",
+     "question": "200-219"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 3,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2528022",
+     "title": "200-219",
+     "result_account": "CTjHRyYsp3N7N7S5VpomSE3zbA5Vg5uWArQTARDXBqhv",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1782240847,
+      "claims_enabled": true,
+      "created_at": 1782240847
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "510349",
+   "title": "Norway vs. France - Exact Score",
+   "brackets": 17,
+   "volume": 5035273.316532996,
+   "polymarket_winners": [
+    {
+     "id": "2323487",
+     "question": "Exact Score: Any Other Score"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "640372",
+   "title": "C\u00f4te d'Ivoire vs. Norway - Exact Score",
+   "brackets": 17,
+   "volume": 4994549.099968003,
+   "polymarket_winners": [
+    {
+     "id": "2707701",
+     "question": "C\u00f4te d'Ivoire 1 - 2 Norway"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "636341",
+   "title": "Netherlands vs. Morocco - Exact Score",
+   "brackets": 17,
+   "volume": 4924612.541019003,
+   "polymarket_winners": [
+    {
+     "id": "2691047",
+     "question": "Netherlands 1 - 1 Morocco"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "199542",
+   "title": "SOLV Energy IPO Closing Market Cap",
+   "brackets": 7,
+   "volume": 4871492.862656,
+   "polymarket_winners": [
+    {
+     "id": "1340808",
+     "question": "5.4B+"
+    }
+   ],
+   "jupiter_brackets": 7,
+   "jupiter_with_result_account": 0,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1340808",
+     "title": "5.4B+",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "189701",
+   "title": "# of views on Bad Bunny halftime show (YouTube) in week 1?",
+   "brackets": 7,
+   "volume": 4844956.121337,
+   "polymarket_winners": [
+    {
+     "id": "1272565",
+     "question": "75-100M"
+    }
+   ],
+   "jupiter_brackets": 7,
+   "jupiter_with_result_account": 4,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-1272565",
+     "title": "75-100M",
+     "result_account": "8btMCMGbhdrvTheygLH5cy1LvNCvQ7o5PWKmmDvXWakp",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1771234717,
+      "claims_enabled": true,
+      "created_at": 1771234716
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "640368",
+   "title": "Germany vs. Paraguay - Exact Score",
+   "brackets": 17,
+   "volume": 4771880.104746982,
+   "polymarket_winners": [
+    {
+     "id": "2707672",
+     "question": "Germany 1 - 1 Paraguay"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "649968",
+   "title": "Elon Musk # tweets July 3 - July 10, 2026?",
+   "brackets": 26,
+   "volume": 4715669.388892001,
+   "polymarket_winners": [
+    {
+     "id": "2738409",
+     "question": "180-199"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 3,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2738409",
+     "title": "180-199",
+     "result_account": "C6Drv1F7SYgvN1EqbncSFVAkGjAEjVriXWY6cds18MLb",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1783707986,
+      "claims_enabled": true,
+      "created_at": 1783707985
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "639340",
+   "title": "Elon Musk # tweets June 30 - July 7, 2026?",
+   "brackets": 26,
+   "volume": 4666992.944933998,
+   "polymarket_winners": [
+    {
+     "id": "2701850",
+     "question": "120-139"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 7,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2701850",
+     "title": "120-139",
+     "result_account": "",
+     "onchain": null
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": false,
+   "settles_on_chain": false
+  },
+  {
+   "id": "510254",
+   "title": "France vs. Senegal - Exact Score",
+   "brackets": 17,
+   "volume": 4600983.898273005,
+   "polymarket_winners": [
+    {
+     "id": "2322596",
+     "question": "France 3 - 1 Senegal"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "851800",
+   "title": "Elon Musk # tweets August 18 - August 25, 2026?",
+   "brackets": 26,
+   "volume": 4450964.573643,
+   "polymarket_winners": [
+    {
+     "id": "3595818",
+     "question": "320-339"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 9,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-3595818",
+     "title": "320-339",
+     "result_account": "7kv9NGode2DGDfqfSJpHewTXqStZQExe7KJ3puUm2w11",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1787681079,
+      "claims_enabled": true,
+      "created_at": 1787681078
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  },
+  {
+   "id": "510262",
+   "title": "Portugal vs. DR Congo - Exact Score",
+   "brackets": 17,
+   "volume": 4389217.478716,
+   "polymarket_winners": [
+    {
+     "id": "2322668",
+     "question": "Portugal 1 - 1 DR Congo"
+    }
+   ],
+   "jupiter": "not mirrored",
+   "settles_on_chain": false
+  },
+  {
+   "id": "624403",
+   "title": "Elon Musk # tweets June 26 - July 3, 2026?",
+   "brackets": 26,
+   "volume": 4344752.680167,
+   "polymarket_winners": [
+    {
+     "id": "2647244",
+     "question": "180-199"
+    }
+   ],
+   "jupiter_brackets": 26,
+   "jupiter_with_result_account": 1,
+   "jupiter_yes": [
+    {
+     "marketId": "POLY-2647244",
+     "title": "180-199",
+     "result_account": "J2Wws4dgUZs4H4pqcixuJ9kPLmYhsdkNcn5PfWFqgYN2",
+     "onchain": {
+      "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+      "valid": true,
+      "outcome": 1,
+      "settlement_time": 1783102727,
+      "claims_enabled": true,
+      "created_at": 1783102727
+     }
+    }
+   ],
+   "jupiter_yes_matches_polymarket": true,
+   "winner_has_result_account": true,
+   "settles_on_chain": true
+  }
+ ]
+}

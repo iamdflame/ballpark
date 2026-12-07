@@ -2,10 +2,12 @@
 // step runs: after EVERY transaction, success or failure, the solvency invariant is asserted for
 // every market (max(max liab, cost_basis_open) <= cap + net_premium), the vault must hold at least
 // config.locked, and config.locked must equal the sum of what each market requires.
+// The price signer co-signs every transaction that names it as a signer, as the price service
+// does once it has re-checked the price (tests that leave the co-signature off say so).
 import assert from 'node:assert/strict';
 import { Keypair, type PublicKey, type TransactionInstruction } from '@solana/web3.js';
 import * as bp from '../../packages/sdk/src/program/index.ts';
-import { JUP_NO_280_299, JUP_YES_240_259, loadMainnetAccount, syntheticMarketIdHash, type LoadedAccount } from './jupiter.ts';
+import { JUP_NO_280_299, JUP_YES_240_259, loadMainnetAccount, resultCreatedAt, sameExceptCreatedAt, syntheticMarketIdHash, withCreatedAt, type LoadedAccount } from './jupiter.ts';
 import { quoteIx } from './quote.ts';
 import type { Runtime, SendResult } from './runtime.ts';
 import { createMint, fundUsdc, tokenBalance } from './token.ts';
@@ -29,15 +31,19 @@ export class TestEnv {
   /** Highest compute units seen per instruction kind. */
   readonly cu = new Map<string, bigint>();
   readonly jupiter: LoadedAccount[] = [];
+  /** Markets closed with close_market: their accounts are gone and they hold nothing. */
+  readonly closed = new Set<string>();
 
   constructor(rt: Runtime) {
     this.rt = rt;
     this.admin = rt.admin;
   }
 
-  /** Sends, then asserts every invariant. */
+  /** Sends (adding the price signer's co-signature when an instruction asks for it), then asserts every invariant. */
   async send(label: string, ixs: TransactionInstruction[], signers: Keypair[]): Promise<SendResult> {
-    const res = await this.rt.send(ixs, signers);
+    const ps = this.priceSigner.publicKey;
+    const cosign = !signers.some((s) => s.publicKey.equals(ps)) && ixs.some((ix) => ix.keys.some((k) => k.isSigner && k.pubkey.equals(ps)));
+    const res = await this.rt.send(ixs, cosign ? [...signers, this.priceSigner] : signers);
     if (res.ok && res.computeUnits !== undefined) {
       const kind = label.split(':')[0];
       const prev = this.cu.get(kind) ?? 0n;
@@ -97,7 +103,12 @@ export class TestEnv {
     const vault = await tokenBalance(this.rt, bp.vaultPda());
     let required = 0n;
     for (let id = 0n; id < config.marketCount; id++) {
-      const m = await this.market(bp.marketPda(id));
+      const pda = bp.marketPda(id);
+      if (this.closed.has(pda.toBase58())) {
+        assert.equal(await this.rt.getAccount(pda), null, `[${label}] closed market ${id} still exists`);
+        continue;
+      }
+      const m = await this.market(pda);
       const s = bp.marketSolvency(m);
       assert.ok(s.ok, `[${label}] market ${id} breaks the invariant: max(max liab ${s.maxLiab}, cost_basis_open ${m.costBasisOpen}) = ${s.worstCase} > cap + net_premium = ${s.backing}`);
       if (m.status !== bp.STATUS_OPEN) assert.ok(m.owed <= s.backing, `[${label}] market ${id} owes ${m.owed} > backing ${s.backing}`);
@@ -173,15 +184,42 @@ export class TestEnv {
     await this.ok('deposit', [bp.depositIx({ admin: this.admin.publicKey, adminUsdc: this.adminUsdc, amount: USDC(poolDollars) })], [this.admin]);
     assert.equal(await this.usdc(bp.vaultPda()), USDC(poolDollars));
 
-    // The two real Jupiter results, fetched from mainnet and set with their real owner.
+    // The two real Jupiter results, fetched from mainnet and set with their real owner. LiteSVM holds their exact
+    // bytes. The validator (tests/run-validator.sh) holds the YES with only created_at moved forward, because a
+    // market created today cannot settle from a result written in August; the NO is exact on both.
     for (const pk of [JUP_YES_240_259, JUP_NO_280_299]) {
       const acc = await loadMainnetAccount(pk);
       assert.ok(acc.owner.equals(bp.JUPITER_PREDICTION_PROGRAM_ID), `${pk.toBase58()} is not owned by Jupiter`);
       if (this.rt.setAccount) this.rt.setAccount(pk, acc);
       const live = await this.rt.getAccount(pk);
       assert.ok(live && live.owner.equals(bp.JUPITER_PREDICTION_PROGRAM_ID), `${pk.toBase58()} is not loaded in the runtime with Jupiter's owner`);
-      assert.deepEqual(Buffer.from(live.data), Buffer.from(acc.data), `${pk.toBase58()} in the runtime differs from mainnet`);
+      if (this.rt.kind === 'validator' && pk.equals(JUP_YES_240_259)) {
+        assert.ok(sameExceptCreatedAt(live.data, acc.data), `${pk.toBase58()} in the validator differs from mainnet in more than created_at`);
+        assert.ok(resultCreatedAt(live.data) > (await this.rt.now()), `${pk.toBase58()} in the validator is not re-timed past now`);
+      } else {
+        assert.deepEqual(Buffer.from(live.data), Buffer.from(acc.data), `${pk.toBase58()} in the runtime differs from mainnet`);
+      }
       this.jupiter.push(acc);
     }
+  }
+
+  /**
+   * Makes the real YES account usable by a market created at `notBefore`: on LiteSVM, replaces it with a copy whose
+   * created_at is exactly `notBefore` (everything else mainnet's); the validator already holds a copy created later.
+   */
+  async retimeRealYes(notBefore: bigint): Promise<void> {
+    const real = this.jupiter.find((j) => j.address.equals(JUP_YES_240_259));
+    assert.ok(real, 'real YES account not loaded');
+    if (this.rt.setAccount) this.rt.setAccount(JUP_YES_240_259, { ...real, data: withCreatedAt(real.data, notBefore) });
+    const live = await this.rt.getAccount(JUP_YES_240_259);
+    assert.ok(live && sameExceptCreatedAt(live.data, real.data), 'the YES copy differs from mainnet in more than created_at');
+    assert.ok(resultCreatedAt(live.data) >= notBefore, `the YES copy was created ${resultCreatedAt(live.data)}, before ${notBefore}`);
+  }
+
+  /** LiteSVM only: puts the real YES account's exact mainnet bytes back. */
+  restoreRealYes(): void {
+    const real = this.jupiter.find((j) => j.address.equals(JUP_YES_240_259));
+    assert.ok(real && this.rt.setAccount);
+    this.rt.setAccount(JUP_YES_240_259, real);
   }
 }

@@ -49,8 +49,9 @@ pub const MAX_UNIT_LEN: usize = 16;
 pub const MAX_SOURCE_EVENT_LEN: usize = 32;
 pub const MAX_DECIMALS: u8 = 18;
 pub const DEFAULT_SETTLE_WINDOW_SECS: i64 = 14 * 24 * 60 * 60;
-/// A market's void deadline must leave the source at least a day to publish its result.
-pub const MIN_SETTLE_WINDOW_SECS: i64 = 24 * 60 * 60;
+/// A market's void deadline must leave the source at least a week to publish (and a crank to
+/// submit) its result, so a slow or disputed resolution is not beaten by `void_expired`.
+pub const MIN_SETTLE_WINDOW_SECS: i64 = 7 * 24 * 60 * 60;
 pub const MAX_SETTLE_WINDOW_SECS: i64 = 60 * 24 * 60 * 60;
 
 // Bounds on the per-market parameters the admin sets.
@@ -58,7 +59,23 @@ pub const MAX_BASE_FEE_BPS: u16 = 1_000;
 pub const MAX_NARROW_FEE_BPS: u16 = 2_000;
 pub const MAX_IMPACT_BPS_PER_K: u16 = 1_000;
 pub const MAX_MIN_PRICE_PPM: u32 = 100_000;
-pub const MAX_QUOTE_MAX_AGE_SECS: u32 = 300;
+pub const MAX_QUOTE_MAX_AGE_SECS: u32 = 60;
+/// Floor on the fee of the widest range a market can have: base_fee_bps + narrow_fee_bps / 64
+/// (`pricing::fee_bps` at MAX_BUCKETS). A cover of every bucket then costs at least
+/// PROB_SUM_MIN x 1.0102 = $1.000098 per $1 of payout, so no quote the program accepts sells a
+/// sure thing below $1.
+pub const MIN_WIDEST_RANGE_FEE_BPS: u64 = 102;
+
+// ---------------------------------------------------------------- solvency
+/// Buys must leave this share of the market's cap unused: worst + cap * SELL_RESERVE_BPS / 10_000
+/// <= cap + net_premium. Sells only need worst <= cap + net_premium, so a buyer cannot fill a
+/// market to the last dollar and leave every other holder unable to sell.
+pub const SELL_RESERVE_BPS: u64 = 1_000;
+
+// -------------------------------------------------------------- settlement
+/// A Split (2) or Refund (3) result voids the market only this long after its settlement time,
+/// so a YES on another bucket of the same event can settle first.
+pub const SPLIT_VOID_DELAY_SECS: i64 = 72 * 60 * 60;
 
 pub const STATUS_OPEN: u8 = 0;
 pub const STATUS_SETTLED: u8 = 1;

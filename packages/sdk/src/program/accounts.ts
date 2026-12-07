@@ -2,7 +2,7 @@
 // solvency arithmetic the program enforces, so clients and tests can check it from chain data.
 import type { PublicKey } from '@solana/web3.js';
 import { BorshReader, bytesEqual } from './codec.ts';
-import type { FeeParams } from './constants.ts';
+import { BPS, SELL_RESERVE_BPS, type FeeParams } from './constants.ts';
 import { BALLPARK_IDL } from './idl/idl.ts';
 
 function discriminator(name: string): Uint8Array {
@@ -157,23 +157,33 @@ export interface MarketSolvency {
   worstCase: bigint;
   /** cap + net_premium: what backs the market while it is open. */
   backing: bigint;
-  /** backing - worstCase: room left for new liability. */
+  /** backing - worstCase: room left for new liability, and what sells may pay out. */
   headroom: bigint;
+  /** cap * SELL_RESERVE_BPS / 10_000 (rounded down): backing a buy may not use. */
+  sellReserve: bigint;
+  /** headroom - sellReserve: room a buy may use (negative when sells have eaten into the reserve). */
+  buyHeadroom: bigint;
   ok: boolean;
   /** What config.locked holds for this market: backing while open, owed after settle/void. */
   lockedContribution: bigint;
 }
 
-/** The invariant the program checks after every buy and sell: max(max liab, cost_basis_open) <= cap + net_premium. */
+/**
+ * The invariant the program checks after every sell: max(max liab, cost_basis_open) <= cap + net_premium.
+ * After every buy it also keeps the sell reserve free: worstCase + sellReserve <= backing (buyHeadroom >= 0).
+ */
 export function marketSolvency(m: MarketAccount): MarketSolvency {
   const maxLiab = m.liab.reduce((a, b) => (b > a ? b : a), 0n);
   const worstCase = maxLiab > m.costBasisOpen ? maxLiab : m.costBasisOpen;
   const backing = m.cap + m.netPremium;
+  const sellReserve = (m.cap * SELL_RESERVE_BPS) / BPS;
   return {
     maxLiab,
     worstCase,
     backing,
     headroom: backing - worstCase,
+    sellReserve,
+    buyHeadroom: backing - worstCase - sellReserve,
     ok: worstCase <= backing,
     lockedContribution: m.status === 0 ? backing : m.owed,
   };

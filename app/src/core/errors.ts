@@ -96,7 +96,27 @@ export function fromProgramErrorName(name: string, ctx: { range?: string } = {})
     case 'MarketClosed':
       return new TradeError('MarketClosed', { title: 'Trading on this market has closed.', detail: 'It settles when the result is in.', nothingCharged: true });
     case 'Paused':
-      return new TradeError('MarketPaused', { title: 'Buying is paused on this market for now.', detail: 'Selling still works.', nothingCharged: true });
+      // Raised both when buying is paused everywhere and when this market is paused (buys and sells), so it promises
+      // nothing about selling. Settling and collecting are never paused (programs/ballpark/src/instructions/*.rs).
+      return new TradeError('MarketPaused', { title: 'Trading is paused on this market for now.', detail: `${nothing} Collecting winnings is never paused.`, nothingCharged: true, data: { name } });
+    case 'NotClosedYet':
+      return new TradeError('NotSettled', { title: "This market hasn't closed yet.", detail: `${nothing} It can settle once it closes and the result is in.`, nothingCharged: true, data: { name } });
+    case 'ResultNotFinal':
+      return new TradeError('NotSettled', { title: "The result isn't final yet.", detail: `${nothing} Jupiter's result is still settling. A split or refund can only void the market 72 hours after it lands.`, retryable: true, nothingCharged: true, data: { name } });
+    case 'ResultIsNo':
+      return new TradeError('ProgramError', { title: 'That bracket resolved NO.', detail: `${nothing} The market settles from the bracket that resolved YES.`, nothingCharged: true, data: { name } });
+    case 'ResultWrongAccount':
+    case 'ResultWrongOwner':
+    case 'ResultBadData':
+      return new TradeError('ProgramError', { title: "That isn't this market's result.", detail: `${nothing} Each bracket settles only from the Jupiter result account recorded when the market opened.`, nothingCharged: true, data: { name } });
+    case 'ResultPredatesMarket':
+      return new TradeError('ProgramError', { title: 'That result is older than this market.', detail: `${nothing} A market settles only from a result written after it opened.`, nothingCharged: true, data: { name } });
+    case 'DeadlineNotReached':
+      return new TradeError('NotSettled', { title: "This market's deadline hasn't passed yet.", detail: `${nothing} If no result settles it by then, anyone can refund it at cost.`, nothingCharged: true, data: { name } });
+    case 'RangeInvalid':
+      return new TradeError('ProgramError', { title: "That range isn't on this market.", detail: nothing, nothingCharged: true, data: { name } });
+    case 'WrongMint':
+      return new TradeError('ProgramError', { title: "That token account doesn't hold USDC.", detail: nothing, nothingCharged: true, data: { name } });
     case 'MarketNotOpen':
       return new TradeError('MarketNotOpen', { title: 'This market is no longer open.', detail: 'If it has settled, you can collect from your positions.', nothingCharged: true });
     case 'NotSettled':
@@ -112,6 +132,7 @@ export function fromProgramErrorName(name: string, ctx: { range?: string } = {})
     case 'QuoteBucketCount':
     case 'QuoteMissing':
     case 'QuoteBadProgram':
+    case 'QuoteNotUnique':
       return new TradeError('QuoteRefused', { title: "The program didn't accept that price.", detail: `${nothing} Try again for a fresh one.`, retryable: true, nothingCharged: true, data: { name } });
     default:
       return new TradeError('ProgramError', { title: 'The trade was refused.', detail: `${nothing} (${name})`, nothingCharged: true, data: { name } });

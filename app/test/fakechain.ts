@@ -2,6 +2,7 @@
 // (the SDK's decoders read them), quotes are really signed, transactions are really signed by a test wallet, and
 // events in the logs are encoded exactly as the program emits them. Tests script the network: sends that fail,
 // confirmations that take N polls, simulations that refuse, block heights that run past a blockhash.
+import nacl from 'tweetnacl';
 import {
   BALLPARK_IDL,
   BorshWriter,
@@ -123,6 +124,8 @@ export class FakeChain {
   readonly statuses = new Map<string, Status>();
   readonly logs = new Map<string, string[]>();
   readonly sent: VersionedTransaction[] = [];
+  /** transactions refused at the door for a missing or bad signature */
+  readonly rejected: VersionedTransaction[] = [];
   readonly calls: string[] = [];
   height = 1_000;
   lastValid = 1_150;
@@ -170,6 +173,13 @@ export class FakeChain {
         if (self.sendAttempts <= (self.script.failSends ?? 0)) throw new TypeError('fetch failed');
         const { VersionedTransaction: VT } = await import('@solana/web3.js');
         const tx = VT.deserialize(raw);
+        // Like the network: every required signature must verify, or the transaction is dropped at the door.
+        const msg = tx.message.serialize();
+        const signers = tx.message.staticAccountKeys.slice(0, tx.message.header.numRequiredSignatures);
+        if (signers.some((k, i) => !nacl.sign.detached.verify(msg, tx.signatures[i]!, k.toBytes()))) {
+          self.rejected.push(tx);
+          throw new Error('failed to send transaction: Transaction signature verification failure');
+        }
         self.sent.push(tx);
         self.landedTx ??= tx;
         return bs58.encode(tx.signatures[0]);

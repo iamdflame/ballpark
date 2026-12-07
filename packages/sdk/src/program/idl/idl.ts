@@ -177,6 +177,14 @@ export const BALLPARK_IDL = {
         {
           "name": "system_program",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "price_signer",
+          "docs": [
+            "Co-signs the transaction (read-only, never the fee payer). Must be config.price_signer:",
+            "checked in the handler after the quote and price checks, with QuoteWrongSigner."
+          ],
+          "signer": true
         }
       ],
       "args": [
@@ -201,6 +209,72 @@ export const BALLPARK_IDL = {
           "type": "u8"
         }
       ]
+    },
+    {
+      "name": "close_market",
+      "discriminator": [
+        88,
+        154,
+        248,
+        186,
+        48,
+        14,
+        123,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.id",
+                "account": "Market"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
     },
     {
       "name": "create_market",
@@ -602,6 +676,14 @@ export const BALLPARK_IDL = {
         {
           "name": "token_program",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "price_signer",
+          "docs": [
+            "Co-signs the transaction (read-only, never the fee payer). Must be config.price_signer:",
+            "checked in the handler after the quote and price checks, with QuoteWrongSigner."
+          ],
+          "signer": true
         }
       ],
       "args": [
@@ -982,6 +1064,83 @@ export const BALLPARK_IDL = {
       ]
     },
     {
+      "name": "top_up_market",
+      "discriminator": [
+        33,
+        52,
+        136,
+        80,
+        65,
+        27,
+        97,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  114,
+                  107,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market.id",
+                "account": "Market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "relations": [
+            "config"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
       "name": "void_expired",
       "discriminator": [
         179,
@@ -1171,6 +1330,19 @@ export const BALLPARK_IDL = {
       ]
     },
     {
+      "name": "MarketClosed",
+      "discriminator": [
+        86,
+        91,
+        119,
+        43,
+        94,
+        0,
+        217,
+        113
+      ]
+    },
+    {
       "name": "MarketCreated",
       "discriminator": [
         88,
@@ -1181,6 +1353,19 @@ export const BALLPARK_IDL = {
         84,
         6,
         58
+      ]
+    },
+    {
+      "name": "MarketToppedUp",
+      "discriminator": [
+        69,
+        38,
+        5,
+        240,
+        132,
+        122,
+        255,
+        203
       ]
     },
     {
@@ -1346,7 +1531,7 @@ export const BALLPARK_IDL = {
     {
       "code": 6016,
       "name": "CapExceeded",
-      "msg": "The trade would let the market's worst case exceed its cap"
+      "msg": "The trade would let the market's worst case exceed its cap (a buy must also leave the sell reserve)"
     },
     {
       "code": 6017,
@@ -1432,6 +1617,21 @@ export const BALLPARK_IDL = {
       "code": 6033,
       "name": "WrongMint",
       "msg": "Token account has the wrong mint"
+    },
+    {
+      "code": 6034,
+      "name": "QuoteNotUnique",
+      "msg": "The transaction carries more than one Ed25519 instruction; a trade takes exactly one quote"
+    },
+    {
+      "code": 6035,
+      "name": "ResultPredatesMarket",
+      "msg": "The result account was created before this market"
+    },
+    {
+      "code": 6036,
+      "name": "OwedOutstanding",
+      "msg": "The market still owes positions money; it can close once every payout is redeemed"
     }
   ],
   "types": [
@@ -1838,6 +2038,33 @@ export const BALLPARK_IDL = {
       }
     },
     {
+      "name": "MarketClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "rent",
+            "docs": [
+              "Lamports of rent returned to the admin."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
       "name": "MarketCreated",
       "type": {
         "kind": "struct",
@@ -1869,6 +2096,43 @@ export const BALLPARK_IDL = {
           {
             "name": "settle_deadline",
             "type": "i64"
+          },
+          {
+            "name": "ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketToppedUp",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "docs": [
+              "USDC base units moved from free vault funds into the market's cap."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "cap",
+            "docs": [
+              "The market's cap after the top-up."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "locked",
+            "docs": [
+              "config.locked after the top-up."
+            ],
+            "type": "u64"
           },
           {
             "name": "ts",

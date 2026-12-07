@@ -7,9 +7,13 @@
 //     [--price-signer <keypair.json>] localnet/devnet only: sign genuine quotes locally instead
 //     [--rpc <url>] [--priority-fee <micro-lamports per CU>] [--refund-to <pubkey>]
 //
+// Every buy is co-signed, as the program requires, by a throwaway key standing in for the price
+// signer's co-signature: the program checks the co-signer after the quote and the cost, so each case
+// is refused by its own check. One more case leaves the co-signature off (AccountNotSigner).
 // Nothing here can move USDC:
 //   - every buy carries max_cost = 0, and no buy costs 0 (price >= min_price_ppm > 0), so a buy that
-//     passed every other check would still be refused (CostAboveMax);
+//     passed every other check would still be refused (CostAboveMax), and by the throwaway co-signer
+//     after that (QuoteWrongSigner);
 //   - no settle passes a YES result: only a wallet, another bracket's result, or a NO result;
 //   - no sell is sent.
 // The wallet needs SOL for fees (failed transactions still pay them) and, once, an empty USDC token
@@ -121,12 +125,13 @@ function localQuoteIx(signer: Keypair, market: PublicKey, ts: number, probs: rea
   return buildQuoteEd25519Instruction({ publicKey: signer.publicKey, signature: signQuoteMessage(message, signer.secretKey), message });
 }
 
-/** Sends one transaction without preflight, waits for it, and names the error it failed with. */
-async function send(ixs: TransactionInstruction[], payer: Keypair): Promise<{ signature: string; ok: boolean; error: string; logs: string[] }> {
+/** Sends one transaction without preflight (payer first, then any co-signers), waits for it, and names the error it failed with. */
+async function send(ixs: TransactionInstruction[], payer: Keypair, cosigners: Keypair[] = []): Promise<{ signature: string; ok: boolean; error: string; logs: string[] }> {
   const pre = priorityFee > 0n ? [ComputeBudgetProgram.setComputeUnitLimit({ units: 200_000 }), ComputeBudgetProgram.setComputeUnitPrice({ microLamports: priorityFee })] : [];
   const bh = await conn.getLatestBlockhash('confirmed');
   const tx = new Transaction({ feePayer: payer.publicKey, blockhash: bh.blockhash, lastValidBlockHeight: bh.lastValidBlockHeight }).add(...pre, ...ixs);
-  tx.sign(payer);
+  const needed = cosigners.filter((c) => ixs.some((ix) => ix.keys.some((k) => k.isSigner && k.pubkey.equals(c.publicKey))));
+  tx.sign(payer, ...needed);
   const signature = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: true, maxRetries: 5 });
   await conn.confirmTransaction({ signature, blockhash: bh.blockhash, lastValidBlockHeight: bh.lastValidBlockHeight }, 'confirmed');
   let t = await conn.getTransaction(signature, { commitment: 'confirmed', maxSupportedTransactionVersion: 0 });
@@ -200,8 +205,11 @@ async function main() {
     return { ix: bp.quoteInstruction(q), ts: q.ts, probs: q.probs };
   }
   const plainProbs = (k: number) => Array.from({ length: k }, (_, i) => Math.floor(1_000_000 / k) + (i === k - 1 ? 1_000_000 % k : 0));
-  const buyIx = (lo: number, hi: number, quoteIxIndex: number) =>
-    bp.buyIx({ trader: wallet.publicKey, market: marketPk, traderUsdc, lo, hi, shares: market.fees.minTradeShares, maxCost: 0n, quoteIxIndex });
+  // Stands in for the price signer's co-signature (a throwaway key: the program checks it last).
+  const cosigner = Keypair.generate();
+  console.log(`co-signer stand-in ${cosigner.publicKey.toBase58()} (throwaway; the configured price key is ${config.priceSigner.toBase58()})`);
+  const buyIx = (lo: number, hi: number, quoteIxIndex: number, priceSigner = cosigner.publicKey) =>
+    bp.buyIx({ trader: wallet.publicKey, priceSigner, market: marketPk, traderUsdc, lo, hi, shares: market.fees.minTradeShares, maxCost: 0n, quoteIxIndex });
 
   type Case = { group: 'T8' | 'T9'; what: string; expected: string; build: () => Promise<TransactionInstruction[] | string> };
   const cases: Case[] = [];
@@ -267,6 +275,16 @@ async function main() {
         },
       },
     );
+    cases.push({
+      group: 'T8',
+      what: "a trade without the price signer's co-signature (its account named, its signature missing)",
+      expected: 'AccountNotSigner',
+      build: async () => {
+        const ix = buyIx(0, 0, firstIx, config.priceSigner);
+        ix.keys = ix.keys.map((k) => (k.pubkey.equals(config.priceSigner) ? { ...k, isSigner: false } : k));
+        return [localQuoteIx(Keypair.generate(), marketPk, await clusterNow(), plainProbs(n)), ix];
+      },
+    });
     if (priceSignerKp) {
       cases.push(
         {
@@ -340,7 +358,7 @@ async function main() {
       console.log(`${c.group}  ${c.what}\n    skipped: ${built}`);
       continue;
     }
-    const r = await send(built, wallet);
+    const r = await send(built, wallet, [cosigner]);
     sent++;
     const good = !r.ok && r.error === c.expected;
     if (!good) mismatches++;

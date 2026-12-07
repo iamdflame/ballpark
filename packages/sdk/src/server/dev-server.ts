@@ -63,7 +63,7 @@ function loadRegistry() {
   if (m === registryMtime) return;
   registryMtime = m;
   const reg = readRegistry(REGISTRY);
-  service = new PriceService({ markets: reg.markets, curves, signer, chain, allowPlanned: ALLOW_PLANNED });
+  service = new PriceService({ markets: reg.markets, curves, signer, chain, marketFees: chain ? (m) => chain.fees(m) : undefined, programId: PROGRAM_ID, allowPlanned: ALLOW_PLANNED });
   console.log(`registry: ${service.listMarkets().length} listed markets${service.invalid.length ? `, ${service.invalid.length} refused: ${JSON.stringify(service.invalid)}` : ''}`);
   if (!chain && reg.markets.some((m) => m.status === 'created')) console.log('  SOLANA_RPC not set: created markets are signed for without the on-chain cross-check');
 }
@@ -73,10 +73,27 @@ loadRegistry();
 const api = () =>
   createApi({ service, catalogue: () => catalogue, programId: PROGRAM_ID, cluster: env.CLUSTER ?? null });
 
+/** A small JSON body (the cosign request is under 2 KB); anything larger or unparsable is null. */
+async function readJson(req: import('node:http').IncomingMessage): Promise<unknown> {
+  if (req.method !== 'POST') return undefined;
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const c of req) {
+    size += (c as Buffer).length;
+    if (size > 8_192) return null;
+    chunks.push(c as Buffer);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  } catch {
+    return null;
+  }
+}
+
 const server = createServer(async (req, res) => {
   const t0 = performance.now();
   try {
-    const r = await api().handle(req.method ?? 'GET', req.url ?? '/');
+    const r = await api().handle(req.method ?? 'GET', req.url ?? '/', await readJson(req));
     const body = r.body === null ? '' : JSON.stringify(r.body, null, 1);
     res.writeHead(r.status, { ...r.headers, 'server-timing': `total;dur=${(performance.now() - t0).toFixed(1)}` });
     res.end(body);

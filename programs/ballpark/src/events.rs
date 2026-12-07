@@ -96,3 +96,24 @@ pub struct PoolWithdraw {
     pub locked: u64,
     pub ts: i64,
 }
+
+#[event]
+pub struct MarketToppedUp {
+    pub market: Pubkey,
+    /// USDC base units moved from free vault funds into the market's cap.
+    pub amount: u64,
+    /// The market's cap after the top-up.
+    pub cap: u64,
+    /// config.locked after the top-up.
+    pub locked: u64,
+    pub ts: i64,
+}
+
+#[event]
+pub struct MarketClosed {
+    pub market: Pubkey,
+    pub id: u64,
+    /// Lamports of rent returned to the admin.
+    pub rent: u64,
+    pub ts: i64,
+}

@@ -4,6 +4,7 @@ import {
   type ConfigAccount,
   type MarketAccount,
   type PositionAccount,
+  SELL_RESERVE_BPS,
   associatedTokenAddress,
   configPda,
   decodeConfig,
@@ -81,17 +82,21 @@ export async function fetchBalances(conn: Connection, owner: PublicKey, usdcMint
 
 /**
  * The most shares of lo..=hi the pool can sell at `pricePpm` before its solvency check refuses. After buying s shares
- * at price p, each bucket i in the range owes liab_i + s and the backing grows by s·p, so
- * s <= (cap + net_premium - liab_i) / (1 - p) for every i in the range; buckets outside the range only gain backing.
+ * at price p, each bucket i in the range owes liab_i + s and the backing grows by s·p, and a buy must leave the sell
+ * reserve (cap × SELL_RESERVE_BPS / 10,000) unused so other holders can still sell. So for every i in the range
+ *   liab_i + s + reserve <= backing + s·p   =>   s <= (backing - reserve - liab_i) / (1 - p).
+ * Buckets outside the range only gain backing; the rare case where sells have already eaten into the reserve on one
+ * of them is left to the simulation, which names it (CapExceeded, shown as the pool being full).
  */
 export function rangeCapacity(m: Pick<MarketAccount, 'cap' | 'netPremium' | 'liab' | 'costBasisOpen'>, lo: number, hi: number, pricePpm: bigint): bigint {
   const PPM = 1_000_000n;
   if (pricePpm >= PPM) return 0n;
   const backing = m.cap + m.netPremium;
-  if (m.costBasisOpen > backing) return 0n;
+  const reserve = (m.cap * SELL_RESERVE_BPS) / 10_000n;
+  if (m.costBasisOpen + reserve > backing) return 0n;
   let max: bigint | null = null;
   for (let i = lo; i <= hi; i++) {
-    const room = backing - (m.liab[i] ?? 0n);
+    const room = backing - reserve - (m.liab[i] ?? 0n);
     if (room <= 0n) return 0n;
     const s = (room * PPM) / (PPM - pricePpm);
     if (max === null || s < max) max = s;

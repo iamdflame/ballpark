@@ -13,6 +13,10 @@
 //! signature, and every offset pointing into the Ed25519 instruction itself (instruction
 //! indexes u16::MAX). Otherwise a transaction could have the precompile verify one message
 //! while this program reads another (the classic offset-spoofing bug).
+//!
+//! A transaction may carry only one Ed25519 instruction. With two honest quotes signed seconds
+//! apart, one transaction could buy at the older price and sell at the newer one, atomically and
+//! with no capital at risk; with one quote, stacked legs all trade at the same price.
 
 use anchor_lang::prelude::*;
 use solana_instructions_sysvar::{load_current_index_checked, load_instruction_at_checked};
@@ -55,6 +59,12 @@ pub fn verify_quote(
     require_keys_eq!(ix.program_id, ED25519_PROGRAM_ID, BallparkError::QuoteBadProgram);
 
     let (signer, message) = parse_ed25519_instruction(&ix.data)?;
+    let quotes = {
+        let data = instructions_sysvar.try_borrow_data()?;
+        count_program_instructions(&data, &ED25519_PROGRAM_ID)
+            .ok_or_else(|| error!(BallparkError::QuoteBadLayout))?
+    };
+    require!(quotes == 1, BallparkError::QuoteNotUnique);
     require_keys_eq!(signer, *price_signer, BallparkError::QuoteWrongSigner);
     let quote = parse_quote_message(message, market, num_buckets)?;
     check_quote_time(quote.ts, now, max_age_secs, last_quote_ts)?;
@@ -63,6 +73,29 @@ pub fn verify_quote(
 
 fn read_u16(data: &[u8], at: usize) -> u16 {
     u16::from_le_bytes([data[at], data[at + 1]])
+}
+
+fn read_u16_checked(data: &[u8], at: usize) -> Option<u16> {
+    Some(u16::from_le_bytes(data.get(at..at.checked_add(2)?)?.try_into().ok()?))
+}
+
+/// How many of the transaction's instructions call `program`, read straight from the
+/// instructions sysvar's serialized form (the layout `load_instruction_at_checked` parses:
+/// u16 count, u16 offset per instruction, then at each offset u16 account count, 33 bytes per
+/// account, the 32-byte program id). Reads ids only, so it allocates nothing. None if the data
+/// is malformed, which the runtime's own sysvar never is.
+pub fn count_program_instructions(sysvar_data: &[u8], program: &Pubkey) -> Option<usize> {
+    let n = read_u16_checked(sysvar_data, 0)? as usize;
+    let mut count = 0;
+    for i in 0..n {
+        let start = read_u16_checked(sysvar_data, 2 + 2 * i)? as usize;
+        let accounts = read_u16_checked(sysvar_data, start)? as usize;
+        let id_at = start + 2 + accounts * 33;
+        if sysvar_data.get(id_at..id_at + 32)? == program.as_ref() {
+            count += 1;
+        }
+    }
+    Some(count)
 }
 
 /// Returns (public key, message) of a single-signature Ed25519 instruction whose data lives
@@ -266,7 +299,7 @@ mod tests {
                 let (pk, msg) = parse_ed25519_instruction(&data)?;
                 require_keys_eq!(pk, signer, BallparkError::QuoteWrongSigner);
                 let q = parse_quote_message(msg, &market, n)?;
-                check_quote_time(q.ts, now, 30, 0)
+                check_quote_time(q.ts, now, 20, 0) // the default quote_max_age_secs
             })();
             let got = match got {
                 Ok(()) => "ok".to_string(),
@@ -281,25 +314,75 @@ mod tests {
 
     #[test]
     fn time_window() {
-        assert!(check_quote_time(100, 100, 30, 0).is_ok());
-        assert!(check_quote_time(105, 100, 30, 0).is_ok());
+        assert!(check_quote_time(100, 100, 20, 0).is_ok());
+        assert!(check_quote_time(105, 100, 20, 0).is_ok());
         assert_eq!(
-            check_quote_time(106, 100, 30, 0).unwrap_err(),
+            check_quote_time(106, 100, 20, 0).unwrap_err(),
             error!(BallparkError::QuoteFromFuture)
         );
-        assert!(check_quote_time(70, 100, 30, 0).is_ok());
+        assert!(check_quote_time(80, 100, 20, 0).is_ok());
         assert_eq!(
-            check_quote_time(69, 100, 30, 0).unwrap_err(),
+            check_quote_time(79, 100, 20, 0).unwrap_err(),
             error!(BallparkError::QuoteStale)
         );
-        assert!(check_quote_time(90, 100, 30, 100).is_ok());
+        assert!(check_quote_time(90, 100, 20, 100).is_ok());
         assert_eq!(
-            check_quote_time(89, 100, 30, 100).unwrap_err(),
+            check_quote_time(89, 100, 20, 100).unwrap_err(),
             error!(BallparkError::QuoteOutOfOrder)
         );
         assert_eq!(
-            check_quote_time(i64::MIN, 100, 30, 0).unwrap_err(),
+            check_quote_time(i64::MIN, 100, 20, 0).unwrap_err(),
             error!(BallparkError::QuoteStale)
         );
+    }
+
+    /// The counter against the runtime's own serializer for the instructions sysvar.
+    #[test]
+    fn counts_ed25519_instructions_in_the_sysvar_layout() {
+        use anchor_lang::solana_program::sysvar::instructions::{
+            construct_instructions_data, BorrowedAccountMeta, BorrowedInstruction,
+        };
+        fn ix<'a>(program_id: &'a Pubkey, keys: &'a [Pubkey], data: &'a [u8]) -> BorrowedInstruction<'a> {
+            BorrowedInstruction {
+                program_id,
+                accounts: keys
+                    .iter()
+                    .enumerate()
+                    .map(|(i, k)| BorrowedAccountMeta { pubkey: k, is_signer: i == 0, is_writable: i % 2 == 0 })
+                    .collect(),
+                data,
+            }
+        }
+        let ed = ED25519_PROGRAM_ID;
+        let me = Pubkey::new_from_array([5; 32]);
+        let keys: Vec<Pubkey> = (1..=12u8).map(|i| Pubkey::new_from_array([i; 32])).collect();
+        let none: [Pubkey; 0] = [];
+        let budget = [0u8; 9];
+        let quote = [1u8; 120];
+        let trade = [2u8; 27];
+        let one = construct_instructions_data(&[
+            ix(&me, &keys[..2], &budget), // e.g. a compute-budget instruction
+            ix(&ed, &none, &quote),
+            ix(&me, &keys, &trade),
+            ix(&me, &keys, &trade),
+        ]);
+        assert_eq!(count_program_instructions(&one, &ed), Some(1));
+        assert_eq!(count_program_instructions(&one, &me), Some(3));
+        let two = construct_instructions_data(&[
+            ix(&ed, &none, &quote),
+            ix(&ed, &none, &quote),
+            ix(&me, &keys, &trade),
+            ix(&me, &keys, &trade),
+        ]);
+        assert_eq!(count_program_instructions(&two, &ed), Some(2));
+        // A second quote after the trade counts too.
+        let after = construct_instructions_data(&[
+            ix(&ed, &none, &quote),
+            ix(&me, &keys, &trade),
+            ix(&ed, &none, &quote),
+        ]);
+        assert_eq!(count_program_instructions(&after, &ed), Some(2));
+        assert_eq!(count_program_instructions(&one[..40], &ed), None);
+        assert_eq!(count_program_instructions(&[], &ed), None);
     }
 }

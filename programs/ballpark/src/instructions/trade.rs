@@ -1,5 +1,7 @@
 //! Buy and sell a range of buckets against the pool, priced from a signed quote carried in the
-//! same transaction.
+//! same transaction. The price signer also co-signs every trade transaction: its server re-checks
+//! the live price before it signs, so a quote held back until the market has moved is useless
+//! without a fresh co-signature.
 
 use anchor_lang::prelude::*;
 use anchor_spl::token::{self, Token, TokenAccount, Transfer};
@@ -39,6 +41,21 @@ pub struct Buy<'info> {
     pub instructions: UncheckedAccount<'info>,
     pub token_program: Program<'info, Token>,
     pub system_program: Program<'info, System>,
+    /// Co-signs the transaction (read-only, never the fee payer). Must be config.price_signer:
+    /// checked in the handler after the quote and price checks, with QuoteWrongSigner.
+    pub price_signer: Signer<'info>,
+}
+
+/// The co-signature must come from the configured price signer. Anchor has already refused a
+/// transaction it did not sign (`Signer`); this runs after the quote and price checks, so a
+/// trade co-signed by any other key still reports the specific refusal a bad quote earns.
+fn require_cosigned(price_signer: &Signer, config: &Config) -> Result<()> {
+    require_keys_eq!(
+        price_signer.key(),
+        config.price_signer,
+        BallparkError::QuoteWrongSigner
+    );
+    Ok(())
 }
 
 pub fn handle_buy(
@@ -80,6 +97,7 @@ pub fn handle_buy(
     let priced = price_buy(p, fee, impact, market.fees.min_price_ppm, shares)?;
     let cost = priced.amount;
     require!(cost <= max_cost, BallparkError::CostAboveMax);
+    require_cosigned(&ctx.accounts.price_signer, config)?;
     let cost_i64 = i64::try_from(cost).map_err(|_| error!(BallparkError::MathOverflow))?;
 
     market.last_quote_ts = market.last_quote_ts.max(quote.ts);
@@ -104,7 +122,7 @@ pub fn handle_buy(
         .trades
         .checked_add(1)
         .ok_or(BallparkError::MathOverflow)?;
-    market.assert_solvent()?;
+    market.assert_solvent_after_buy()?;
     config.locked = config
         .locked
         .checked_add(cost)
@@ -177,6 +195,9 @@ pub struct Sell<'info> {
     #[account(address = solana_instructions_sysvar::ID)]
     pub instructions: UncheckedAccount<'info>,
     pub token_program: Program<'info, Token>,
+    /// Co-signs the transaction (read-only, never the fee payer). Must be config.price_signer:
+    /// checked in the handler after the quote and price checks, with QuoteWrongSigner.
+    pub price_signer: Signer<'info>,
 }
 
 pub fn handle_sell(
@@ -191,18 +212,21 @@ pub fn handle_sell(
     let config = &mut ctx.accounts.config;
     let market = &mut ctx.accounts.market;
     let position = &mut ctx.accounts.position;
-    // config.paused stops buys only; a trader can always sell out of an open market.
+    // config.paused stops buys only. A sell still needs the market tradable and, after it, the
+    // solvency invariant (without the sell reserve, which buys must leave for exactly this).
     market.require_tradable(now)?;
     market.require_range(lo, hi)?;
     require!(shares > 0, BallparkError::TradeTooSmall);
     require!(shares <= position.shares, BallparkError::InsufficientShares);
-    // Below the minimum size only when closing out what is left of the position.
+    // A sell that closes out the whole position is exempt from both size limits, so changing
+    // them can never lock a holder in.
+    let closing = shares == position.shares;
     require!(
-        shares >= market.fees.min_trade_shares || shares == position.shares,
+        shares >= market.fees.min_trade_shares || closing,
         BallparkError::TradeTooSmall
     );
     require!(
-        shares <= market.fees.max_trade_shares,
+        shares <= market.fees.max_trade_shares || closing,
         BallparkError::TradeTooLarge
     );
 
@@ -222,10 +246,11 @@ pub fn handle_sell(
     let priced = price_sell(p, fee, impact, shares)?;
     let proceeds = priced.amount;
     require!(proceeds >= min_proceeds, BallparkError::ProceedsBelowMin);
+    require_cosigned(&ctx.accounts.price_signer, config)?;
     let proceeds_i64 = i64::try_from(proceeds).map_err(|_| error!(BallparkError::MathOverflow))?;
 
     // Pro-rata cost basis (rounded down; the whole basis when closing).
-    let basis_out = if shares == position.shares {
+    let basis_out = if closing {
         position.cost_basis
     } else {
         u64::try_from((position.cost_basis as u128) * (shares as u128) / (position.shares as u128))

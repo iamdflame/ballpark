@@ -19,6 +19,12 @@ import { BALLPARK_PROGRAM_ID, BPF_LOADER_UPGRADEABLE_PROGRAM_ID, parseProgramErr
 
 export const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const PROGRAM_SO = join(REPO_ROOT, 'target', 'deploy', 'ballpark.so');
+/**
+ * Where LiteSVM's clock starts: 2026-08-10T00:00:00Z, eleven days before Jupiter wrote the real
+ * POLY-831375 results (created 2026-08-21). The program refuses a result created before the market
+ * it settles, so the first market the suite creates must predate them, as a real one would.
+ */
+export const LITESVM_START_TS = 1_786_320_000n;
 
 export interface AccountData {
   data: Uint8Array;
@@ -83,9 +89,9 @@ export function createLiteSvmRuntime(): Runtime {
   if (!pd.exists || pd.programAddress !== BPF_LOADER_UPGRADEABLE_PROGRAM_ID.toBase58()) throw new Error('program data account missing');
   svm.setAccount({ ...pd, data: setUpgradeAuthority(pd.data, admin.publicKey) });
   svm.airdrop(addr(admin.publicKey), kit.lamports(BigInt(1_000 * LAMPORTS_PER_SOL)));
-  // Start the clock at the real time, so Jupiter's real settlement times (2026-08) are in the past.
+  // Start the clock before Jupiter's real results were written (see LITESVM_START_TS); tests warp it forward.
   const clock = svm.getClock();
-  clock.unixTimestamp = BigInt(Math.floor(Date.now() / 1000));
+  clock.unixTimestamp = LITESVM_START_TS;
   svm.setClock(clock);
 
   return {
@@ -158,6 +164,21 @@ export function loadKeypair(path: string): Keypair {
   return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path, 'utf8')) as number[]));
 }
 
+/**
+ * A balance read exactly. JSON-RPC returns lamports as JSON numbers, which lose precision above 2^53; the validator's
+ * genesis mint (the suite's admin, ~5e17 lamports) is above it, so its balance is re-read and parsed as an integer.
+ */
+async function exactLamports(url: string, pubkey: PublicKey): Promise<bigint> {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getBalance', params: [pubkey.toBase58(), { commitment: 'confirmed' }] }),
+  });
+  const m = /"value"\s*:\s*(\d+)/.exec(await res.text());
+  if (!m) throw new Error(`getBalance ${pubkey.toBase58()}: no value`);
+  return BigInt(m[1]!);
+}
+
 /** A running solana-test-validator with the program deployed by `admin` (see tests/run-validator.sh). */
 export function createValidatorRuntime(url: string, adminKeypairPath: string): Runtime {
   const conn = new Connection(url, 'confirmed');
@@ -201,7 +222,8 @@ export function createValidatorRuntime(url: string, adminKeypairPath: string): R
     async getAccount(pubkey) {
       const a = await conn.getAccountInfo(pubkey, 'confirmed');
       if (!a) return null;
-      return { data: Uint8Array.from(a.data), owner: a.owner, lamports: BigInt(a.lamports), executable: a.executable };
+      const lamports = Number.isSafeInteger(a.lamports) ? BigInt(a.lamports) : await exactLamports(url, pubkey);
+      return { data: Uint8Array.from(a.data), owner: a.owner, lamports, executable: a.executable };
     },
     async now() {
       const a = await conn.getAccountInfo(SYSVAR_CLOCK_PUBKEY, 'confirmed');

@@ -4,7 +4,7 @@
 
 Ballpark is a market for numbers. Plenty of questions have a numeric answer: how many posts Elon Musk makes this week, a film's opening weekend, a company's value at its IPO. On Ballpark you pick the range you believe and buy it in one trade, at one price, from one pool. Markets settle from results already recorded on Solana.
 
-> **Status, 7 December 2026.** Ballpark is being built for the Solana Foundation's Perps and Prediction Markets hackathon. Today this repository holds the research that chose it, with every script needed to check it. The Solana program and the app land here as they are built. Nothing here takes money yet.
+> **Status, 7 December 2026.** Ballpark is being built for the Solana Foundation's Perps and Prediction Markets hackathon. This repository holds the research that chose it, the Solana program, the price service and the app's trade engine. They pass their tests on a local Solana validator, settling from real Jupiter result accounts copied from mainnet. Ballpark is not on mainnet yet, and nothing here takes money yet. [docs/FUNDS.md](docs/FUNDS.md) says what it can and cannot do with your money.
 
 ## Why: traders already build ranges by hand
 
@@ -60,10 +60,10 @@ python -I readres.py GmM6ontD2wET7i5BehRbEHpDVoZBX7i78haN9nV84yt5
 **What it is.**
 - Its own market, with its own pool and its own prices.
 - Polymarket's data above is the evidence that people want this. Ballpark does not route orders to Polymarket or to any other venue.
-- Settlement reads on-chain results that another protocol already writes (Jupiter Prediction's result accounts, and Pyth for prices). It does not rely on a resolver of ours.
+- Settlement reads the result accounts Jupiter Prediction already writes on Solana. There is no resolver of ours.
 
 **What it is not yet.**
-- Built, audited or live. This README will say plainly what runs, on which network, and what it does with funds as each part lands.
+- Audited, or live on mainnet. An independent security read and what changed after it are in [docs/SECURITY.md](docs/SECURITY.md). This README will say plainly what runs, and on which network, as each part lands.
 
 ## License
 
