@@ -20,6 +20,14 @@ const PUBLIC_RPC: Record<Cluster, string> = {
   devnet: 'https://api.devnet.solana.com',
   localnet: 'http://127.0.0.1:8899',
 };
+// What a browser can reach directly, last in the list. Mainnet's public RPC refuses every request with an Origin
+// (HTTP 403), so the page's mainnet fallback is an endpoint that allows browsers; it refuses getProgramAccounts, which
+// only the app's own endpoint serves.
+const BROWSER_FALLBACK: Record<Cluster, string> = {
+  mainnet: 'https://solana-rpc.publicnode.com',
+  devnet: PUBLIC_RPC.devnet,
+  localnet: PUBLIC_RPC.localnet,
+};
 
 function list(v: string | undefined): string[] {
   return (v ?? '')
@@ -37,15 +45,24 @@ export function readConfig(env: Record<string, string | undefined> = {
 }): AppConfig {
   const c = (env.NEXT_PUBLIC_CLUSTER ?? 'mainnet').trim() as Cluster;
   const cluster: Cluster = c === 'devnet' || c === 'localnet' ? c : 'mainnet';
+  const apiBase = (env.NEXT_PUBLIC_API_BASE ?? '').trim().replace(/\/$/, '');
+  // Unless NEXT_PUBLIC_RPC_URLS says otherwise, the page talks to the app's own endpoint (/api/rpc), which forwards
+  // to the server's RPC (src/server/rpcproxy.ts); the browser-reachable public endpoint is the last resort.
   const rpcUrls = list(env.NEXT_PUBLIC_RPC_URLS);
-  if (!rpcUrls.includes(PUBLIC_RPC[cluster])) rpcUrls.push(PUBLIC_RPC[cluster]);
+  if (!rpcUrls.length) rpcUrls.push(`${apiBase}/api/rpc`);
+  if (!rpcUrls.includes(BROWSER_FALLBACK[cluster])) rpcUrls.push(BROWSER_FALLBACK[cluster]);
   return {
     cluster,
     rpcUrls,
     programId: new PublicKey((env.NEXT_PUBLIC_PROGRAM_ID ?? DEFAULT_PROGRAM).trim()),
     usdcMint: new PublicKey((env.NEXT_PUBLIC_USDC_MINT ?? USDC_MAINNET).trim()),
-    apiBase: (env.NEXT_PUBLIC_API_BASE ?? '').trim().replace(/\/$/, ''),
+    apiBase,
   };
+}
+
+/** web3.js's Connection needs an absolute URL; the app's own endpoint is a path on the page's origin. */
+export function absoluteUrl(u: string, origin: string = typeof window === 'undefined' ? 'http://localhost' : window.location.origin): string {
+  return /^https?:\/\//.test(u) ? u : `${origin}${u.startsWith('/') ? '' : '/'}${u}`;
 }
 
 /** Explorer link for a transaction or an account on this cluster. */
