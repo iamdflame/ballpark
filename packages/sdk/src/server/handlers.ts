@@ -1,6 +1,7 @@
 // Framework-agnostic handlers for the price service's public API. Each takes the query string and returns
 // { status, headers, body }; dev-server.ts adapts them to node:http, and any serverless adapter can do the same.
-//   GET /api/markets[?scope=listed|catalogue&kind=&limit=]  definitions + live curves (+ registry status)
+//   GET /api/markets[?scope=listed|catalogue&kind=&limit=&events=]  definitions + live curves (+ registry status);
+//                                                            events= names catalogue ladders by id, in that order
 //   GET /api/quote?market=<Market pubkey>                    a signed fair curve for that market
 //   GET /api/health[?refresh=1]                              per market: last quote age, source freshness
 //   POST /api/cosign {transaction: base64}                   the last look: the price signer's signature on a
@@ -54,8 +55,8 @@ function bucketsView(def: MarketDefinition | undefined, listed: ListedMarket | u
     const c = curve?.buckets[i];
     return {
       label: d?.label ?? listed?.buckets[i]?.label ?? c?.label ?? marketId,
-      lower: d?.lower ?? null,
-      upper: d?.upper ?? null,
+      lower: d ? d.lower : (listed?.buckets[i]?.lower ?? null),
+      upper: d ? d.upper : (listed?.buckets[i]?.upper ?? null),
       marketId,
       resultAccount: listed?.buckets[i]?.resultAccount ?? d?.resultAccount ?? null,
       prob: curve?.ok && curve.probs ? curve.probs[i] : null,
@@ -79,6 +80,8 @@ export function createApi(deps: ApiDeps) {
     const defs = defsByEvent();
     if (scope === 'catalogue') {
       let list = deps.catalogue()?.markets ?? [];
+      const events = (q.get('events') ?? '').split(',').map((e) => e.trim()).filter(Boolean).slice(0, 48);
+      if (events.length) list = events.map((id) => defs.get(id)).filter((d): d is MarketDefinition => !!d);
       if (kind) list = list.filter((d) => d.kind === kind);
       list = list.slice(0, limit);
       const listedByEvent = new Map(service.listMarkets().map((m) => [m.eventId, m]));
@@ -98,6 +101,7 @@ export function createApi(deps: ApiDeps) {
           kind: d.kind,
           unit: d.unit,
           decimals: d.decimals,
+          ladderMode: d.ladderMode,
           closeTime: d.closeTime,
           closeTs: d.closeTs,
           volumeUsd: d.jupiterVolumeUsd,
@@ -110,7 +114,7 @@ export function createApi(deps: ApiDeps) {
       });
       return json(200, { generatedAt: new Date(now).toISOString(), catalogueGeneratedAt: deps.catalogue()?.generatedAt ?? null, scope, signer: service.signerPublicKey, markets: out }, 'public, max-age=2');
     }
-    const listed = service.listMarkets().filter((m) => !kind || defs.get(m.eventId)?.kind === kind);
+    const listed = service.listMarkets().filter((m) => !kind || (defs.get(m.eventId)?.kind ?? m.kind) === kind);
     const out = await mapLimit(listed, 6, async (m) => {
       const d = defs.get(m.eventId);
       let curve: FairCurve | null = null;
@@ -125,14 +129,15 @@ export function createApi(deps: ApiDeps) {
         status: m.status,
         eventId: m.eventId,
         title: d?.title ?? m.title ?? m.eventId,
-        kind: d?.kind ?? null,
-        unit: d?.unit ?? null,
-        decimals: d?.decimals ?? null,
+        kind: d?.kind ?? m.kind ?? null,
+        unit: d?.unit ?? m.unit ?? null,
+        decimals: d?.decimals ?? m.decimals ?? null,
+        ladderMode: d?.ladderMode ?? m.ladderMode ?? null,
         closeTs: m.closeTs,
         closeTime: new Date(m.closeTs * 1000).toISOString(),
         volumeUsd: d?.jupiterVolumeUsd ?? null,
-        polymarketUrl: d?.polymarketUrl ?? null,
-        jupiterApiUrl: d?.jupiterApiUrl ?? null,
+        polymarketUrl: d?.polymarketUrl ?? m.polymarketUrl ?? null,
+        jupiterApiUrl: d?.jupiterApiUrl ?? m.jupiterApiUrl ?? null,
         curve: curveView(curve, Date.now()), // after the fetch: the age is never negative
         buckets: bucketsView(d, m, curve),
       };

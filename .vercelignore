@@ -21,3 +21,6 @@ node_modules
 /data/clob-check.json
 # the local end-to-end run against a test validator: it imports the repo's tests/, which are not uploaded
 /app/scripts/e2e-localnet.*
+
+# a local chain with markets in every state: needs tests/, which is not uploaded
+/app/scripts/local-stage.*

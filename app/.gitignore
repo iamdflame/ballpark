@@ -2,3 +2,6 @@ src/data/
 .next/
 next-env.d.ts
 *.tsbuildinfo
+.next-*/
+AGENTS.md
+CLAUDE.md

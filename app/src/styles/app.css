@@ -1,0 +1,85 @@
+/* What the app adds to the design's own stylesheet (floodlight.css): the states a static page does not have. It uses
+   that file's tokens and nothing else. */
+
+/* ---------- the field before its script, and while it loads ---------- */
+.field { position: relative; }
+/* the same box as .fl-plot: the curve starts under the headroom and stands on the axis strip */
+.field-still { position: relative; height: clamp(500px, calc(100vh - 358px), 640px); }
+.field-still svg { position: absolute; left: 0; right: 0; top: 172px; bottom: 54px; display: block; width: 100%; height: calc(100% - 226px); overflow: visible; }
+.field.is-live .field-still { display: none; }
+.still-stripe { fill: var(--turf-dim-2); }
+.still-edge { fill: none; stroke: var(--chalk); stroke-width: 2; }
+
+/* ---------- the ticket ---------- */
+.ticket-stats dd .fig, .ticket-range .fig { font-family: var(--display); }
+.buy:disabled { cursor: default; color: var(--chalk-2); background: var(--night-3); box-shadow: inset 0 0 0 1px oklch(1 0 0 / .1); filter: none; }
+.buy:disabled:active { transform: none; }
+.under { grid-column: 1 / -1; position: relative; z-index: 2; }
+.lamp { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: oklch(0.97 0.01 100 / .22); }
+.lamp.is-now, .is-now > .lamp, .is-done > .lamp { background: var(--flood); box-shadow: 0 0 12px 2px oklch(0.93 0.08 88 / .55); }
+
+/* ---------- navigation ---------- */
+.nav-connect { display: inline-flex; align-items: center; gap: 10px; }
+.nav-bal { font-variant-numeric: tabular-nums; }
+.nav-key { color: var(--chalk-2); font-variant-numeric: tabular-nums; }
+.menu a[aria-current] { background: oklch(0.97 0.01 100 / .07); }
+.net-line {
+  position: relative; z-index: 4; display: flex; align-items: center; gap: 10px; max-width: calc(var(--max) + 2 * var(--pad));
+  margin: 0 auto; padding: 8px var(--pad); font-size: 14.5px; color: var(--chalk);
+}
+
+/* ---------- sheets ---------- */
+/* a sheet is never taller than the screen: it scrolls inside, with its title and close button in reach */
+.sheet { max-height: 100dvh; }
+.sheet-inner { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.sheet-x { z-index: 1; }
+.sheet .buy { margin-top: 20px; }
+.sheet-rows a { color: var(--chalk); text-underline-offset: 3px; text-decoration-color: oklch(0.97 0.01 100 / .4); }
+.sheet-note a, .status-line a { text-underline-offset: 3px; }
+.sheet-note { font-size: 14px; color: var(--chalk-2); }
+.sheet-actions { display: grid; gap: 10px; margin-top: 20px; }
+.sheet-actions .buy { margin-top: 0; }
+.sheet-actions .btn-ghost { display: inline-flex; align-items: center; justify-content: center; height: 48px; text-decoration: none; }
+.sheet .copy { margin: 0; }
+.sheet.is-landed .sheet-inner { box-shadow: inset 0 1px 0 oklch(1 0 0 / .12), inset 0 0 0 1px oklch(0.93 0.07 86 / .28), 0 40px 90px -24px oklch(0.04 0.02 165 / .9), 0 0 120px -20px oklch(0.93 0.08 88 / .4); }
+.wallet-list { grid-template-columns: minmax(0, 1fr); }
+.wallet-list .wallet { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 16px; text-align: left; }
+.wallet-list .wallet img { border-radius: 7px; }
+.wallet-name { flex: 1; }
+.wallet-do { font-size: 14px; font-weight: 500; color: var(--chalk-2); }
+.lamps-wrap { margin-top: 22px; }
+.lamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--chalk-3); }
+.lamps li { position: relative; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.lamps li + li::before { content: ''; position: absolute; top: 5px; right: calc(50% + 12px); left: calc(-50% + 12px); height: 1px; background: var(--hair); }
+.lamps .lamp { width: 11px; height: 11px; transition: background .3s, box-shadow .3s; }
+.lamps .is-now { color: var(--chalk); }
+.lamps .is-done { color: var(--chalk-2); }
+.lamps .is-done > .lamp { background: var(--flood-2); box-shadow: none; }
+.lamps .is-now > .lamp { animation: lamp-on 1.5s ease-in-out infinite alternate; }
+@keyframes lamp-on { from { box-shadow: 0 0 6px 0 oklch(0.93 0.08 88 / .35); } to { box-shadow: 0 0 20px 5px oklch(0.93 0.08 88 / .7); } }
+.lamps-now { min-height: 1.5em; margin: 16px 0 0; text-align: center; font-size: 15.5px; color: var(--chalk); }
+.status-line {
+  position: fixed; z-index: 40; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 18px; border-radius: 18px; transform: translateX(-50%); font-size: 15px; color: var(--chalk);
+  background: linear-gradient(180deg, oklch(0.25 0.032 158), oklch(0.21 0.026 162)); box-shadow: inset 0 1px 0 oklch(1 0 0 / .1), 0 24px 60px -18px oklch(0.04 0.02 165 / .9);
+}
+.status-line p { margin: 0; text-wrap: pretty; }
+
+/* ---------- footer ---------- */
+.foot-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 18px !important; padding-left: 34px; color: var(--chalk-2); }
+.foot-links a { color: inherit; text-underline-offset: 3px; text-decoration-color: oklch(0.97 0.01 100 / .3); }
+.foot-links a:hover { color: var(--chalk); }
+.foot-health { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+
+@media (max-width: 699px) {
+  .sheet-inner { max-height: calc(100dvh - 12px); padding-top: 26px; }
+  .sheet-rows { margin-top: 14px; }
+  .sheet-rows div { padding: 9px 0; }
+  .field-still { height: 337px; }
+  .field-still svg { top: 112px; bottom: 78px; height: calc(100% - 190px); }
+  .field-hint.is-blocked { opacity: 0; }
+  .nav-bal { display: none; }
+  .status-line { bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .foot-links { padding-left: 0; flex-direction: column; }
+  .foot { padding-bottom: calc(176px + env(safe-area-inset-bottom)); }
+}

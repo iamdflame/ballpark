@@ -6,12 +6,16 @@ import { existsSync, readFileSync } from 'node:fs';
 import { PublicKey } from '@solana/web3.js';
 import type { MarketDefinition } from '../catalogue.ts';
 import { deriveMarketResultAddress } from '../jupiter.ts';
+import type { LadderMode } from '../labels.ts';
 
 export interface ListedBucket {
   marketId: string;
   label?: string;
   marketIdHash?: string | null;
   resultAccount?: string | null;
+  /** the bracket's edges x 10^decimals; null = open on that side */
+  lower?: number | null;
+  upper?: number | null;
 }
 
 export interface ListedMarket {
@@ -29,6 +33,14 @@ export interface ListedMarket {
   buckets: ListedBucket[];
   createdAt?: string;
   signature?: string;
+  // What the market is about, kept from the day it opened: the live catalogue drops a question once it closes, and a
+  // closed or settled market must still say what it was.
+  kind?: string;
+  unit?: string;
+  decimals?: number;
+  ladderMode?: LadderMode;
+  polymarketUrl?: string | null;
+  jupiterApiUrl?: string;
 }
 
 export interface RegistryFile {
@@ -74,7 +86,13 @@ export function listedFromDefinition(def: MarketDefinition, market: string, extr
     title: def.title,
     numBuckets: def.buckets.length,
     closeTs: def.closeTs,
-    buckets: def.buckets.map((b) => ({ marketId: b.marketId, label: b.label, marketIdHash: b.marketIdHash, resultAccount: b.resultAccount })),
+    buckets: def.buckets.map((b) => ({ marketId: b.marketId, label: b.label, marketIdHash: b.marketIdHash, resultAccount: b.resultAccount, lower: b.lower, upper: b.upper })),
+    kind: def.kind,
+    unit: def.unit,
+    decimals: def.decimals,
+    ladderMode: def.ladderMode,
+    polymarketUrl: def.polymarketUrl,
+    jupiterApiUrl: def.jupiterApiUrl,
     ...extra,
   };
 }

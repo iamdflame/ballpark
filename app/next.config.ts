@@ -10,6 +10,8 @@ const config: NextConfig = {
   transpilePackages: ['@ballpark/sdk'],
   outputFileTracingRoot: repo,
   turbopack: { root: repo },
+  // a second server beside the usual one (the local stage, scripts/local-stage.ts) builds into its own folder
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
   reactStrictMode: true,
 };

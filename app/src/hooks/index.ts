@@ -2,9 +2,10 @@
 // React glue between the engine (src/core) and whichever screens the design direction builds. No markup here.
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import { WalletReadyState, type WalletName } from '@solana/wallet-adapter-base';
-import type { PublicKey } from '@solana/web3.js';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { type Balances, type OwnedPosition, fetchBalances, fetchPositions } from '../core/chain.ts';
+import { type MarketAccount } from '@ballpark/sdk/program/index';
+import { PublicKey } from '@solana/web3.js';
+import { type Balances, type OwnedPosition, fetchBalances, fetchMarket, fetchPositions } from '../core/chain.ts';
 import { type AppConfig, readConfig } from '../core/env.ts';
 import { TradeError, fromRpcError } from '../core/errors.ts';
 import type { NetStatus } from '../core/net.ts';
@@ -110,11 +111,11 @@ export interface MarketsResponse {
 }
 
 /** Market definitions with live fair curves (display only), every 5 s. Pass the server-rendered list as `initial`. */
-export function useMarkets(q: { scope?: 'listed' | 'catalogue'; kind?: string; limit?: number } = {}, initial: MarketsResponse | null = null): Polled<MarketsResponse> {
+export function useMarkets(q: { scope?: 'listed' | 'catalogue'; kind?: string; limit?: number; events?: string } | null = {}, initial: MarketsResponse | null = null): Polled<MarketsResponse> {
   const cfg = useAppConfig();
-  const qs = new URLSearchParams({ scope: q.scope ?? 'listed', ...(q.kind ? { kind: q.kind } : {}), ...(q.limit ? { limit: String(q.limit) } : {}) }).toString();
+  const qs = q ? new URLSearchParams({ scope: q.scope ?? 'listed', ...(q.kind ? { kind: q.kind } : {}), ...(q.limit ? { limit: String(q.limit) } : {}), ...(q.events ? { events: q.events } : {}) }).toString() : null;
   return usePoll(
-    async (signal) => {
+    qs === null ? null : async (signal) => {
       const r = await fetch(`${cfg.apiBase}/api/markets?${qs}`, { signal, cache: 'no-store' });
       if (!r.ok) throw new Error(`markets: HTTP ${r.status}`);
       return (await r.json()) as MarketsResponse;
@@ -132,6 +133,22 @@ export function useLiveQuote(market: string | null, opts: { expectedSigner?: str
     market ? (signal) => fetchQuote(market, { apiBase: cfg.apiBase, expectedSigner: opts.expectedSigner, expectedBuckets: opts.buckets, signal }) : null,
     opts.everyMs ?? 2_000,
     [market, opts.expectedSigner, opts.buckets],
+  );
+}
+
+/** The market's own account on Solana: its fees, its pool, what it owes, and its result. */
+export function useMarketAccount(market: string | null, everyMs = 12_000): Polled<MarketAccount> {
+  const { connection } = useConnection();
+  return usePoll(
+    market
+      ? async () => {
+          const m = await fetchMarket(connection, new PublicKey(market));
+          if (!m) throw new Error('market account not found');
+          return m;
+        }
+      : null,
+    everyMs,
+    [market, connection],
   );
 }
 
