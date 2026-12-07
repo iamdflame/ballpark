@@ -1,0 +1,23 @@
+# Vercel builds the web app (app/, the project's root directory) inside the npm workspace.
+# It needs package.json, package-lock.json, packages/sdk, app and data; nothing else is uploaded.
+/target
+/programs
+/tests
+/evidence
+/docs
+/scripts
+/.anchor
+/Cargo.toml
+/Cargo.lock
+/Anchor.toml
+node_modules
+.next
+*.tsbuildinfo
+.env
+.env.*
+*.keypair.json
+**/keys/
+/data/rejected.json
+/data/clob-check.json
+# the local end-to-end run against a test validator: it imports the repo's tests/, which are not uploaded
+/app/scripts/e2e-localnet.*
