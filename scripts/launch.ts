@@ -159,6 +159,18 @@ async function main(): Promise<void> {
   let usdcMint = config?.usdcMint ?? (cluster === 'mainnet' ? USDC_MAINNET : null);
   const pool = BigInt(Math.round(Number(args.pool) * 1e6));
   const events = args.events!.split(',').map((s) => s.trim()).filter(Boolean);
+  // every requested event must be in the catalogue and still open long enough to trade; create-market.ts checks it again
+  const catPath = resolve(root, 'data', 'catalogue.json');
+  const cat = existsSync(catPath)
+    ? (JSON.parse(readFileSync(catPath, 'utf8')) as { generatedAt: string | null; markets: { eventId: string; title: string; closeTs: number; closeTime: string; buckets: unknown[] }[] })
+    : { generatedAt: null, markets: [] };
+  const badEvents: string[] = [];
+  for (const ev of events) {
+    const def = cat.markets.find((m) => m.eventId === ev);
+    if (!def) badEvents.push(`${ev} is not in data/catalogue.json (generated ${cat.generatedAt ?? 'never'}); run npm run discover`);
+    else if (def.closeTs * 1000 - Date.now() < 30 * 60_000) badEvents.push(`${ev} closes ${def.closeTime}, less than 30 minutes away`);
+    else console.log(`market ${ev}: ${def.title} · ${def.buckets.length} brackets · closes ${def.closeTime}`);
+  }
   const vaultHas = config ? await tokenBalance(vaultPda(BALLPARK_PROGRAM_ID)) : 0n;
   const depositNeeded = pool > vaultHas ? pool - vaultHas : 0n;
 
@@ -177,8 +189,9 @@ async function main(): Promise<void> {
   console.log(`USDC: wallet has ${usd(walletUsdc)}, vault has ${usd(vaultHas)}; pool target ${usd(pool)} needs a deposit of ${usd(depositNeeded)}${needUsdc > depositNeeded ? ` plus ${usd(needUsdc - depositNeeded)} for Jupiter seeding` : ''}`);
 
   const short: string[] = [];
-  if (lamports < needLamports) short.push(`send ${sol(needLamports - lamports)} more SOL to ${admin.publicKey.toBase58()}`);
+  if (lamports < needLamports) short.push(`send ${sol(needLamports - lamports)} more to ${admin.publicKey.toBase58()}`);
   if (!args['test-usdc'] && walletUsdc < needUsdc) short.push(`send ${usd(needUsdc - walletUsdc)} more USDC to ${admin.publicKey.toBase58()}`);
+  short.push(...badEvents);
   if (args.plan) {
     console.log(short.length ? `\nnot ready: ${short.join('; ')}` : '\nready: every step can run');
     return;
