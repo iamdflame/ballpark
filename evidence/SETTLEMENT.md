@@ -17,6 +17,19 @@ A Ballpark market whose winning bracket never gets a result is voided at its dea
 
 Re-run: `python -I evidence/settle_check.py evidence/out/ladder_events_summary.json evidence/out/settle_check.json` (public APIs and a public Solana RPC only). Raw output: [`out/settle_check.json`](out/settle_check.json), [`out/settle_check.log`](out/settle_check.log).
 
+## When does Jupiter write a result?
+
+Only for brackets that were traded on Jupiter. Two ladders show it on 7 December 2026:
+
+- **Elon Musk # tweets, December 1–8.** Brackets 240–259, 260–279 and 280–299 all resolved NO in the same second, 09:22:55 UTC. The two that had been traded on Jupiter (11 and 23 transactions) got result accounts. 240–259, never traded on Jupiter, got none.
+- **Elon Musk # tweets, December 5–7.** Bracket 90–114 was bought on Jupiter on 6 December and sold at 06:42 UTC on the 7th. Its result was still written at 10:00 UTC. Brackets <40, 40–64 and 65–89, never traded on Jupiter, resolved NO with no result.
+
+"Traded" here means a transaction on Jupiter's program referenced the bracket's result address. Anyone can count them with `getSignaturesForAddress`.
+
+So a bracket nobody has traded on Jupiter may never get a result, even when it wins. That explains the 10 misses above. It also matters for Ballpark's own listings. On 7 December, nobody had traded any of the 30 brackets of the December 8–15 ladder on Jupiter.
+
+**What Ballpark will do about it (not live yet).** When it lists a market, Ballpark will trade every bracket on Jupiter once, at the $5 minimum, and sell it back. [`scripts/result-coverage.ts`](../scripts/result-coverage.ts) will check before close that every bracket has a result coming. This page will report how it went, misses included.
+
 ## Every market, misses first
 
 | | Market | Polymarket winner | Jupiter result | Result account on Solana | Written |
