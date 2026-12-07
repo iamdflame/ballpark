@@ -24,6 +24,16 @@ Only for brackets that were traded on Jupiter. Two ladders show it on 7 December
 - **Elon Musk # tweets, December 1–8.** Brackets 240–259, 260–279 and 280–299 all resolved NO in the same second, 09:22:55 UTC. The two that had been traded on Jupiter (11 and 23 transactions) got result accounts. 240–259, never traded on Jupiter, got none.
 - **Elon Musk # tweets, December 5–7.** Bracket 90–114 was bought on Jupiter on 6 December and sold at 06:42 UTC on the 7th. Its result was still written at 10:00 UTC. Brackets <40, 40–64 and 65–89, never traded on Jupiter, resolved NO with no result.
 
+**Then the rule was tested on a market that had not finished.** This page said "only for brackets that were traded on Jupiter" while the December 5–7 market was still open ([commit 718353a](https://github.com/iamdflame/ballpark/commit/718353a), 10:24 UTC on 7 December). By its close at 17:00 UTC, two of its nine live brackets had ever been traded on Jupiter: 90–114 and 115–139. The result, read from Solana at 19:29 UTC:
+
+| Bracket | Traded on Jupiter | Outcome | Result account |
+|---|---|---|---|
+| 115–139, **the winner** | yes, 2 transactions before close | YES, resolved 19:10:10 UTC | [4BHgeWHn…](https://solscan.io/account/4BHgeWHn9Au5TrsjgvZPe9FvrEv2gG1ic7DLdKZECMes), written [one second later](https://solscan.io/tx/4FdQEEQLLHD4yU7v6DzKyfAF2sy5RXYPHs9KXjT8a25yvtbU1gd14v5J7s3Kci7PQsaKaB7JUFgJqRrJP6ee9bry) |
+| 90–114 | yes, 5 transactions | NO | [3AQ6UEQw…](https://solscan.io/account/3AQ6UEQwdmgeSkoK72j8wiFUVYUDbzF9iCxArKitYYUu) |
+| 40–64, 65–89, 140–164, 165–189, 190–214, 215–239, 240+ | never | NO | none |
+
+The rule held for all nine: every traded bracket got a result, and no untraded one did. The winning result was on Solana 2 hours 10 minutes after the market closed, one second after Jupiter resolved it. Raw output: [`out/dec5-7/`](out/dec5-7).
+
 "Traded" here means a transaction on Jupiter's program referenced the bracket's result address. Anyone can count them with `getSignaturesForAddress`.
 
 So a bracket nobody has traded on Jupiter may never get a result, even when it wins. That explains the 10 misses above. It also matters for Ballpark's own listings. On 7 December, nobody had traded any of the 30 brackets of the December 8–15 ladder on Jupiter.

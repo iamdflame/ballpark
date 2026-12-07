@@ -1,0 +1,9 @@
+40-64      txs   0  result none     {}
+65-89      txs   0  result none     {}
+90-114     txs   5  result written  {"CreateMarketResult":1,"FillSellOrder2":1,"CreateOrder2":2,"FillBuyOrder2":1}
+115-139    txs   3  result written  {"CreateMarketResult":1,"FillBuyOrder2":1,"CreateOrder2":1}
+140-164    txs   0  result none     {}
+165-189    txs   0  result none     {}
+190-214    txs   0  result none     {}
+215-239    txs   0  result none     {}
+240+       txs   0  result none     {}

@@ -1,0 +1,78 @@
+{
+ "at": "2026-12-07T19:29:26.001Z",
+ "event": "POLY-1501418",
+ "rows": [
+  {
+   "bracket": "40-64",
+   "resultAccount": "3v3fCWibkMonssrzxm3bpB7znrY86y13o1621egfzkZ3",
+   "result": null,
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  },
+  {
+   "bracket": "65-89",
+   "resultAccount": "4u6iSsW88da7uZEPmASke1JuwrPqCrcJrvHf6B1U9wpz",
+   "result": null,
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  },
+  {
+   "bracket": "90-114",
+   "resultAccount": "3AQ6UEQwdmgeSkoK72j8wiFUVYUDbzF9iCxArKitYYUu",
+   "result": "NO",
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  },
+  {
+   "bracket": "115-139",
+   "resultAccount": "4BHgeWHn9Au5TrsjgvZPe9FvrEv2gG1ic7DLdKZECMes",
+   "result": "YES",
+   "yesHolders": 1,
+   "yesContracts": "21240000",
+   "noHolders": 0
+  },
+  {
+   "bracket": "140-164",
+   "resultAccount": "84A26AgzagReMarnmnPkfr2G4Ms5CF72rhoyToxhBB83",
+   "result": null,
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  },
+  {
+   "bracket": "165-189",
+   "resultAccount": "4g5NyxVST9cjBP5myDQCUCQtMnvy19w1UTzWDCac1NHQ",
+   "result": null,
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  },
+  {
+   "bracket": "190-214",
+   "resultAccount": "DdrsdRLFU7ADuVVTcj678nqHSSufemLTqWpAmi3j3Kpg",
+   "result": null,
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  },
+  {
+   "bracket": "215-239",
+   "resultAccount": "Cs2y6eskN1BmPHMvzEmd1uaV7BdVcfHJBCJ3XBDyHRW7",
+   "result": null,
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  },
+  {
+   "bracket": "240+",
+   "resultAccount": "3NqyoP9dmn3zegRgjNK5zWgDpaontuPBxKTF48XJFn44",
+   "result": null,
+   "yesHolders": 0,
+   "yesContracts": "0",
+   "noHolders": 0
+  }
+ ]
+}

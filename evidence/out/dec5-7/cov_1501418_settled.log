@@ -1,0 +1,10 @@
+ 0 40-64        result none written YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+ 1 65-89        result none written YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+ 2 90-114       result NO           YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+ 3 115-139      result YES          YES holders   1  NO holders   0
+ 4 140-164      result none written YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+ 5 165-189      result none written YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+ 6 190-214      result none written YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+ 7 215-239      result none written YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+ 8 240+         result none written YES holders   0  NO holders   0   <- no YES holder: no result guaranteed
+POLY-1501418 "Elon Musk # tweets December 5 - December 7, 2026?": 9 brackets, 2 with a result written, 7 open with no YES holder on Jupiter (2026-12-07T19:29:25.998Z)
