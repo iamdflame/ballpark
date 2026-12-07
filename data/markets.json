@@ -1,0 +1,321 @@
+{
+ "updatedAt": "2026-12-07T06:35:12.743Z",
+ "markets": [
+  {
+   "market": "76gbHeenKfhdKdFUAQTVDojvByYaT766yPrnFXSf2tyy",
+   "eventId": "POLY-1471365",
+   "status": "planned",
+   "title": "Elon Musk # tweets December 1 - December 8, 2026?",
+   "numBuckets": 18,
+   "closeTs": 1796749200,
+   "buckets": [
+    {
+     "marketId": "POLY-7411773",
+     "label": "240-259",
+     "marketIdHash": "b01e34bdd600c62976ef237eff574bca",
+     "resultAccount": "GSKt4dE9Zz9Q9Fatabw9Xgrfwg75MHdgzCiJPTSm5Z65"
+    },
+    {
+     "marketId": "POLY-7411775",
+     "label": "260-279",
+     "marketIdHash": "798dd4fc29c16c2b6f1b1900ea4780ac",
+     "resultAccount": "59Ri9xQo2FWKLqwfjWDCAnGai37GtqHa4aXSSsv9gh8p"
+    },
+    {
+     "marketId": "POLY-7411776",
+     "label": "280-299",
+     "marketIdHash": "4be77c393e862b08a754198a066d2fef",
+     "resultAccount": "HqDoPWBy1iMHU2NHVK74nZwQGZ9J6485jFT1W1p6fjfB"
+    },
+    {
+     "marketId": "POLY-7411777",
+     "label": "300-319",
+     "marketIdHash": "e3a5d032f311071dcb4f41657e78f834",
+     "resultAccount": "2ZmGof7SLgW5rVVgNgiZXwyTzWjHeyh5BmRSfdxmd5UV"
+    },
+    {
+     "marketId": "POLY-7411778",
+     "label": "320-339",
+     "marketIdHash": "60f149f4c32b23ead0571705525eff3f",
+     "resultAccount": "DBBEeHBxDhtRszAgDZfuWQNa3neijfSEEEqtGn6svwG8"
+    },
+    {
+     "marketId": "POLY-7411779",
+     "label": "340-359",
+     "marketIdHash": "d465765d7c804050b4d680087bee41bd",
+     "resultAccount": "5nbeNWPrATQA2P4T9qNnKrznmhiBZwfkFHi1iTQ5MVRZ"
+    },
+    {
+     "marketId": "POLY-7411780",
+     "label": "360-379",
+     "marketIdHash": "0cb51cf24380bfa120bbd3a83b6ed33a",
+     "resultAccount": "9yWFxMqHqFfs1AQf42WijEM3Y2ErUaM18rA4YM7NkfHZ"
+    },
+    {
+     "marketId": "POLY-7411781",
+     "label": "380-399",
+     "marketIdHash": "c3662b452f6b997a481553d1172a4b5d",
+     "resultAccount": "72Uou3QoPMP8ZqnQS55Ac3x8PnvBzGet1aX2p4jK2bE2"
+    },
+    {
+     "marketId": "POLY-7411782",
+     "label": "400-419",
+     "marketIdHash": "4f3ebb65e0f50ea73b5f325da3460b09",
+     "resultAccount": "8iXs9hHXZYVx1ryPCxvVZFGoVomo1qNEAym4UE1vVua7"
+    },
+    {
+     "marketId": "POLY-7411783",
+     "label": "420-439",
+     "marketIdHash": "1eec47b77bbd25c8d513bdeb14009bd7",
+     "resultAccount": "WReL2uZHayqez1Cnx8R6iHh3A6tJ7bdzSsDUS52MkxS"
+    },
+    {
+     "marketId": "POLY-7411785",
+     "label": "440-459",
+     "marketIdHash": "68d2c99a95dfddd1734eb06561b33013",
+     "resultAccount": "MFU1hJC8rWtHH4RHnSUY9JSpovqXLUUrQ5469HxhCn6"
+    },
+    {
+     "marketId": "POLY-7411787",
+     "label": "460-479",
+     "marketIdHash": "49532bf4b4a22b56cf091ba31f70be16",
+     "resultAccount": "Az1DgCMEyvAegRAcJo5ZY6zqYRB8ePyJtBkGyb3RGhUP"
+    },
+    {
+     "marketId": "POLY-7411789",
+     "label": "480-499",
+     "marketIdHash": "c99851b5ae887832602fefa4fa1d52ae",
+     "resultAccount": "AybYHC11unTjCtz1H91aeHBycT9wXy51W51XPYtZAssu"
+    },
+    {
+     "marketId": "POLY-7411791",
+     "label": "500-519",
+     "marketIdHash": "72fc497b9f4539747141a72a1f50d0e1",
+     "resultAccount": "8zL4m6ELtWqdgh8ibb2dB23PbP1cpwzSDN38eRwauTRk"
+    },
+    {
+     "marketId": "POLY-7411793",
+     "label": "520-539",
+     "marketIdHash": "943fb698a5c39d2b71e7468fe988ef54",
+     "resultAccount": "EJji5gEebmYpf1mT9cvkoVr5bkv2C3sFL74V9T6VFHDa"
+    },
+    {
+     "marketId": "POLY-7411795",
+     "label": "540-559",
+     "marketIdHash": "339aaab29aa0820829dd7a8a8cff5f85",
+     "resultAccount": "6omoLGuTKYd9CznNmTRQfAufLoGU7TuEJSD3PxC1TUzU"
+    },
+    {
+     "marketId": "POLY-7411797",
+     "label": "560-579",
+     "marketIdHash": "d4f9f44b0e1f8a05f40e046e9d5c4250",
+     "resultAccount": "2Gfd6Ano7BerkGWKsu4HQE47fuFpFRxhPKpCYmjy8jNe"
+    },
+    {
+     "marketId": "POLY-7411798",
+     "label": "580+",
+     "marketIdHash": "03f6cfb4dafde3d1efee1caf95a503b7",
+     "resultAccount": "CpWYrPGhz8FayjeGx7jYp7pUqPUxtxcx1BbHVTpL7KBy"
+    }
+   ],
+   "id": 0,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-07T06:35:05.289Z"
+  },
+  {
+   "market": "AyQu9dpqpEByB1A3aRhM8ifgDS7WD7u4HZNz8tuqqDXB",
+   "eventId": "POLY-1509647",
+   "status": "planned",
+   "title": "Elon Musk # tweets December 8 - December 15, 2026?",
+   "numBuckets": 30,
+   "closeTs": 1797354000,
+   "buckets": [
+    {
+     "marketId": "POLY-7596086",
+     "label": "<20",
+     "marketIdHash": "59f1cd9c92c4a65b69aa58484e7dc107",
+     "resultAccount": "8KXN5JAmq8DqdUnYfzZAGochbAqLY4cxgMk83YB4sVC3"
+    },
+    {
+     "marketId": "POLY-7596089",
+     "label": "20-39",
+     "marketIdHash": "7cca42825a882a1f671d28200996b0be",
+     "resultAccount": "HptEkdy4r8N2YSADmsVk1tC6usgJu3ajmZVHGjcw6fF2"
+    },
+    {
+     "marketId": "POLY-7596092",
+     "label": "40-59",
+     "marketIdHash": "bf79ef733d0d46e63d59421dfcbc48f4",
+     "resultAccount": "Ecforzx87ZFnvZT4Qb2Mxn2sVpj7pUSAjByznLL7Z3oJ"
+    },
+    {
+     "marketId": "POLY-7596095",
+     "label": "60-79",
+     "marketIdHash": "b9fcc24dc85a07564852a7d1fbd5c7b1",
+     "resultAccount": "6ZxLqX7ZVZU95qGgxRCXj9WbxqVSXoLGY4CEQ26Gk7AU"
+    },
+    {
+     "marketId": "POLY-7596098",
+     "label": "80-99",
+     "marketIdHash": "b5dfcf60b798b27118efe2499ff1d627",
+     "resultAccount": "JBwSRSqS2kJcDmTu14rZ3PgkzRTduo1DgXoRRToMoVCn"
+    },
+    {
+     "marketId": "POLY-7596102",
+     "label": "100-119",
+     "marketIdHash": "30984c276f567ce507b2f91be66999c6",
+     "resultAccount": "FExMqHWxUZ2UBnkxoW1NgC6BxDWFqutDVYt1yfxSHGsn"
+    },
+    {
+     "marketId": "POLY-7596104",
+     "label": "120-139",
+     "marketIdHash": "d1eaf36b2cdf8944bd47c0d6fd58dbcf",
+     "resultAccount": "8wbCQZNxspu53bmTpDrrpgwKns7x2EuERWhuUcCxFzjo"
+    },
+    {
+     "marketId": "POLY-7596108",
+     "label": "140-159",
+     "marketIdHash": "bdd0fc834751c113ffc4a3538c1f6d6b",
+     "resultAccount": "ECkwZv3bjLurVoq31DZNVwhxT2tjALyc45ihSGxNkkiY"
+    },
+    {
+     "marketId": "POLY-7596111",
+     "label": "160-179",
+     "marketIdHash": "6dd442b0568de437acc34b0409eed5c9",
+     "resultAccount": "Avzrsmg6Soa3UugrQKKxKBbMk66xLdCFSSgn39gbpYC6"
+    },
+    {
+     "marketId": "POLY-7596113",
+     "label": "180-199",
+     "marketIdHash": "ad2709e6f5206a7d348a807262fe06af",
+     "resultAccount": "6YStfspP6ZBb2ySoAwmb1T4KtWEakm1h6ZRAQWcRCh8M"
+    },
+    {
+     "marketId": "POLY-7596115",
+     "label": "200-219",
+     "marketIdHash": "0e1d5f2edf3985d6a1c417ccf6760dcb",
+     "resultAccount": "EkV8kpnq4HdyMUVzdvXJWUSw6VPLNMAWn2z2VvzybVJV"
+    },
+    {
+     "marketId": "POLY-7596117",
+     "label": "220-239",
+     "marketIdHash": "3f216265590ef11a3ce7ecda43289a51",
+     "resultAccount": "8wkKp7375nobFhtB7o39dyfVdVdCz256q2ui3BkADKSi"
+    },
+    {
+     "marketId": "POLY-7596119",
+     "label": "240-259",
+     "marketIdHash": "be1b1081b64c0747cb1255184774244d",
+     "resultAccount": "DsNYktSJrWDUj8ttdkawEtXQ3cEcFXKccq3hffQJ5yKe"
+    },
+    {
+     "marketId": "POLY-7596120",
+     "label": "260-279",
+     "marketIdHash": "231b1df5fec53e44ff0a9e1c34c417c9",
+     "resultAccount": "CoiaCLXMyTVRd29DAtsrydmf4LS9okPRdsKAWzCvzaUh"
+    },
+    {
+     "marketId": "POLY-7596121",
+     "label": "280-299",
+     "marketIdHash": "71f63f92579f267bfbe740cea73dc4d3",
+     "resultAccount": "DqEQcbjdooL8uMjPXYaih47wCd8Y5xxEpzetbw9iqCJA"
+    },
+    {
+     "marketId": "POLY-7596122",
+     "label": "300-319",
+     "marketIdHash": "39a522638442c7e1f26906a2987dbf31",
+     "resultAccount": "B8xmthYBGvJipL9sAknfrx1U5wBMc6tdxKuV6mPcyZ3m"
+    },
+    {
+     "marketId": "POLY-7596123",
+     "label": "320-339",
+     "marketIdHash": "0fe4184b4dd0cbf2a47e35aed77b0d28",
+     "resultAccount": "56YvdnEawhjnGix1h8n3okq4X7mPAjuXStxKSavUTwM8"
+    },
+    {
+     "marketId": "POLY-7596124",
+     "label": "340-359",
+     "marketIdHash": "ed74482ade9ba23dc16eea1bd7fa7fca",
+     "resultAccount": "8WSY9dZ3DFMpacBAH678JRVxx9So5BYh4UUqpm8wSfgs"
+    },
+    {
+     "marketId": "POLY-7596125",
+     "label": "360-379",
+     "marketIdHash": "c4de8dcc533e051ef0705dd593e10140",
+     "resultAccount": "9P9DUTdqFbHbnLBZH1LQQMQYwN7kSkKKDW2qafobRKxK"
+    },
+    {
+     "marketId": "POLY-7596126",
+     "label": "380-399",
+     "marketIdHash": "1812364d7dd09c69a4f32ffc8da48958",
+     "resultAccount": "CJ66NfdU1qpfTFHefxXmJm12sEXPch7qyp4nvkyYsbJi"
+    },
+    {
+     "marketId": "POLY-7596127",
+     "label": "400-419",
+     "marketIdHash": "476383a3a07184781d84232236b36d08",
+     "resultAccount": "BAxUMcPDbVKuFh9RLGzrcDfnt7ypcqwxhQV84P9RLebV"
+    },
+    {
+     "marketId": "POLY-7596128",
+     "label": "420-439",
+     "marketIdHash": "f386a8ee2e3d5195f2238adf258058af",
+     "resultAccount": "6LpHhAFkKd1UTb4HeQGAJi49NQEafAtbQP79yARFHobT"
+    },
+    {
+     "marketId": "POLY-7596129",
+     "label": "440-459",
+     "marketIdHash": "86395eab8bb98f19a7f33b42d26c13c3",
+     "resultAccount": "D1hGTQsCM9hUQPY5u7vDjta19biReYYdjokxFomTR9vb"
+    },
+    {
+     "marketId": "POLY-7596130",
+     "label": "460-479",
+     "marketIdHash": "e5504bcab2fef7bba149a40f63164983",
+     "resultAccount": "GNRVDg2997qBmDizzXdHSqtrJbcyCg6yoMnVcQieSAx6"
+    },
+    {
+     "marketId": "POLY-7596131",
+     "label": "480-499",
+     "marketIdHash": "177cd2c2355aefe3600e18671372e365",
+     "resultAccount": "BK1PVvHzAKXaqkMJ2qqqGj5Xpx1YduiCtqxojNjdw2J9"
+    },
+    {
+     "marketId": "POLY-7596132",
+     "label": "500-519",
+     "marketIdHash": "145779730f0b41ecf640d1ffc15d19c5",
+     "resultAccount": "CDynJaXBavLLk37zV2f1dZYpGiUQAvz7x6JuNkp1ZzwX"
+    },
+    {
+     "marketId": "POLY-7596133",
+     "label": "520-539",
+     "marketIdHash": "8435c8d6e6d365a7c0524443c3578c47",
+     "resultAccount": "AYrDaCCkmUHJRA8WkEBLFv9MkX8BaCuiKMpvhGkKSQjP"
+    },
+    {
+     "marketId": "POLY-7596135",
+     "label": "540-559",
+     "marketIdHash": "88980131f77ad893f881371aaf2dbf36",
+     "resultAccount": "42aVv1DGS8TFKDHXKP124J1L296zLyDJS5d9HHdZ7MGD"
+    },
+    {
+     "marketId": "POLY-7596137",
+     "label": "560-579",
+     "marketIdHash": "dbb908ca2f7092258854af0991dfff2d",
+     "resultAccount": "ATGJijpbZpc8ctohryvFtbkCG6U9534UxwQHZrrhew4A"
+    },
+    {
+     "marketId": "POLY-7596139",
+     "label": "580+",
+     "marketIdHash": "6c7c6492224cb49224df1d3c973a2d34",
+     "resultAccount": "2RjQAkgJ68oJjgVUYnJjsvUSC8Txkm2aAL6gs4Z46e4t"
+    }
+   ],
+   "id": 1,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-07T06:35:12.742Z"
+  }
+ ]
+}

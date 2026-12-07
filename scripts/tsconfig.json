@@ -1,0 +1,5 @@
+{
+  "extends": "../packages/sdk/tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["discover.ts", "clob-check.ts", "verify-quote.ts", "create-market.ts", "settle-crank.ts", "lib/**/*.ts"]
+}

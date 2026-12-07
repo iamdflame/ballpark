@@ -1,0 +1,25 @@
+[toolchain]
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+ballpark = "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3"
+
+[programs.devnet]
+ballpark = "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3"
+
+[programs.mainnet]
+ballpark = "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "node --test tests/ballpark.test.ts"
+
+[hooks]
+post-build = ["node packages/sdk/src/program/idl/sync-idl.mjs"]

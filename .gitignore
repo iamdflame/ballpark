@@ -11,3 +11,7 @@ evidence/reveal.json
 .vercel/
 dist/
 .next/
+
+# large local data dumps (regenerate with scripts/discover.ts, scripts/clob-check.ts)
+data/rejected.json
+data/clob-check.json

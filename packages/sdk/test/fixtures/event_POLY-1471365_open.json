@@ -1,0 +1,1382 @@
+{
+ "eventId": "POLY-1471365",
+ "isActive": true,
+ "isLive": false,
+ "category": "culture",
+ "subcategory": "",
+ "tags": [
+  "culture",
+  "pop-culture",
+  "politics",
+  "tweets-markets",
+  "recurring"
+ ],
+ "metadata": {
+  "slug": "elon-musk-of-tweets-december-1-december-8-2026",
+  "title": "Elon Musk # tweets December 1 - December 8, 2026?",
+  "isLive": false,
+  "series": "polymarket",
+  "eventId": "POLY-1471365",
+  "imageUrl": "https://polymarket-upload.s3.us-east-2.amazonaws.com/elon-musk-of-tweets-nov-22-29-apMPG21-pzx_.jpg",
+  "subtitle": "",
+  "closeTime": "2026-12-08T17:00:00Z"
+ },
+ "volumeUsd": "1535255000000",
+ "volume24hr": "536764000000",
+ "beginAt": "1796144400",
+ "closeCondition": "This market will close and expire after a winner is declared.",
+ "rulesPdf": "",
+ "markets": [
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411779",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "340-359",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 302000,
+    "sellYesPriceUsd": 301000,
+    "sellNoPriceUsd": 698000,
+    "buyNoPriceUsd": 699000,
+    "volume": 68759
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "77814728918782488960195769634060299449774835338259339246435168053184372545357",
+    "48035112366439562607676205038585246551655971194508498037903927111168191452815"
+   ],
+   "conditionId": "0x76c8739427bda5da7e5cf4ebc25f6f90657a21aae04a43c039283868cc2a6261",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411778",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "320-339",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 230000,
+    "sellYesPriceUsd": 220000,
+    "sellNoPriceUsd": 770000,
+    "buyNoPriceUsd": 780000,
+    "volume": 87627
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "12183653769091063448976258419798390417473975153699431086617782106685137070206",
+    "59292638394032097258193253621019958079952650379623320203446975417845882875717"
+   ],
+   "conditionId": "0x0cdf83d43e279f9034dbe2fa351cb9ac5681efe0eda9584d7bff2054ec902e0e",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411780",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "360-379",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 201000,
+    "sellYesPriceUsd": 198000,
+    "sellNoPriceUsd": 799000,
+    "buyNoPriceUsd": 802000,
+    "volume": 69250
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "75959065592674417596839753169511992538976283792787853185096166012777164755274",
+    "895860244889358323196952374338800113931568083433159206884066182245211563937"
+   ],
+   "conditionId": "0x6688eff5af2005d6854e9ccd7a5709c5b6543c5cc0e54783de7e9f9b8e4d0ebe",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411781",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "380-399",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 116000,
+    "sellYesPriceUsd": 108000,
+    "sellNoPriceUsd": 884000,
+    "buyNoPriceUsd": 892000,
+    "volume": 84545
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "30001228876923458037329981823400913669900010218600479487655413606516015421652",
+    "77926181360455530914090180653281879971403571427038651619041406841245736816038"
+   ],
+   "conditionId": "0x8f07ad410d967e06d662dc9208a756909ba50009e93940dda2ae6526bb2958e9",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411777",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "300-319",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 60000,
+    "sellYesPriceUsd": 59000,
+    "sellNoPriceUsd": 940000,
+    "buyNoPriceUsd": 941000,
+    "volume": 79132
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "33397934181810561295937826148732440914773952213238148004715873337712232102593",
+    "77208430925233984870972703638354373425850933993237631883183582757794049241366"
+   ],
+   "conditionId": "0x8849ddd26e118419fdcdee0a30c0f3dba57fd8ed2f4bd62444c538fc840feced",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411782",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "400-419",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 56000,
+    "sellYesPriceUsd": 54000,
+    "sellNoPriceUsd": 944000,
+    "buyNoPriceUsd": 946000,
+    "volume": 62626
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "81350849606440924129155839503449268000029014873904235110788119755466535972328",
+    "71069042596670768081539077902260599839630116491806951805155372375167380236844"
+   ],
+   "conditionId": "0x4c2094a8d7c613e051769685649be978d46f9ea990b80f6fbb9b012e5964d1b9",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411783",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "420-439",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 31000,
+    "sellYesPriceUsd": 28000,
+    "sellNoPriceUsd": 969000,
+    "buyNoPriceUsd": 972000,
+    "volume": 65398
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "29917238574102396792945339564592847472086935801427657808277539738453747975125",
+    "66104711024641449733973979834333351974013441086410194206749877234910730838982"
+   ],
+   "conditionId": "0xf4ad9267653481b6f4ff47aa4e1db47d0e8a79a9eb79ca5d99dea03974b5b135",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411785",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "440-459",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 15000,
+    "sellYesPriceUsd": 14000,
+    "sellNoPriceUsd": 985000,
+    "buyNoPriceUsd": 986000,
+    "volume": 71744
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "88798024157888943803740778263140492677875847243594278976509983793382222218810",
+    "72692578751196043266256482384886223408874292148309004040195950521234782686150"
+   ],
+   "conditionId": "0xc82b84bef9df127ff4ce21d85e7097d8e527d785391db20e3635fa4b62dfa4d0",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411787",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "460-479",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 7000,
+    "sellYesPriceUsd": 6000,
+    "sellNoPriceUsd": 993000,
+    "buyNoPriceUsd": 994000,
+    "volume": 84677
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "61430789108436185563608054727485422550070851287167384674416479644309469895783",
+    "49031539325652531234239742113386455512791176475766553234246799301626946683133"
+   ],
+   "conditionId": "0xaaef1ee214644374db1a8c7edb71d809632027dd0b02f67449ef19cc0e5ae722",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411789",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "480-499",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 4000,
+    "sellYesPriceUsd": 3000,
+    "sellNoPriceUsd": 996000,
+    "buyNoPriceUsd": 997000,
+    "volume": 57023
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "57878506562095167458920023927222750728861300404594996316022178105397045737015",
+    "93585706208655845302530443954474045006194992834433376001812922943565935627745"
+   ],
+   "conditionId": "0x0f772aaec7037ac94eaa2e3f355630633136e5f92a83602c3cec34e18c158c1e",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411776",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "280-299",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 3000,
+    "sellYesPriceUsd": 2000,
+    "sellNoPriceUsd": 997000,
+    "buyNoPriceUsd": 998000,
+    "volume": 96598
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "110591515692465808673746074750334344507208738992462243579942507480844220585119",
+    "113572256504434906122932765828191363431684834575490391528508554378320205297673"
+   ],
+   "conditionId": "0x3a74f4dae285e6811017d5599ed8cce7c6f736bbae9b393fafc20dac03cf5144",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411791",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "500-519",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 2000,
+    "sellYesPriceUsd": 1000,
+    "sellNoPriceUsd": 998000,
+    "buyNoPriceUsd": 999000,
+    "volume": 51214
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "70927633611198876132950274904418713751397016396192894218597595449384504067363",
+    "642304889432527856431563698772725169832004498961321514051932842296507346418"
+   ],
+   "conditionId": "0x6f47530086821b9934c5cb99c2b5b84a4a76fc26f75ee66c49d86f9d56948a36",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411775",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "260-279",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 1000,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 999000,
+    "buyNoPriceUsd": 1000000,
+    "volume": 116665
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "71489309926051218101017468408381422314129685977038196592457747496604458839066",
+    "87243856233954847786755902073428911539045528323486659413260364618608796047163"
+   ],
+   "conditionId": "0x8d8cf910a16dea5e7e5fa769459c5647901daee6f354a3237ee3490288a207e2",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411773",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "240-259",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 1000,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 999000,
+    "buyNoPriceUsd": 1000000,
+    "volume": 89387
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "32106418966692189165973709101373902979143598689088389943243319933605648494433",
+    "19495689728979538818976670986857714316766723403053204577954427066021498627845"
+   ],
+   "conditionId": "0x603a764f136706d2e055557ecf79d8bca5f661a167b46e335cf74817e8895aa1",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411793",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "520-539",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 1000,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 999000,
+    "buyNoPriceUsd": 1000000,
+    "volume": 34275
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "53460494913463431519338406019572945403676297818976358554181639408297739525258",
+    "93556146182929536223117238454936332919726921374779125447517293808583007366467"
+   ],
+   "conditionId": "0xd48936776e70fd0e21c8c55d4e9ca0fce18ee8de411063c9c40586e75d884108",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411798",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "580+",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 1000,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 999000,
+    "buyNoPriceUsd": 1000000,
+    "volume": 28473
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "100329608745714592227259170300553070106273089727653144162437097727005372052769",
+    "31639583923312677842595835164044575322787119787132136620557290782281938617249"
+   ],
+   "conditionId": "0x835d277ebd1452e209036ee04cd5367218dddd992330057cf6e0eefcf23e8b97",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411797",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "560-579",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 1000,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 999000,
+    "buyNoPriceUsd": 1000000,
+    "volume": 16318
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "28464314052079863686181136380057620230901471133669831835416996838770420895211",
+    "45090681024185413425232165019856369663552167443349815861707032909972945471902"
+   ],
+   "conditionId": "0xe3c69294330fe0a340ae425e571df450b4ad2fa05a9f5932f7e53b66ddec7579",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411795",
+   "status": "open",
+   "result": null,
+   "marketResultPubkey": null,
+   "title": "540-559",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": null,
+   "pricing": {
+    "buyYesPriceUsd": 1000,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 999000,
+    "buyNoPriceUsd": 1000000,
+    "volume": 10260
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "77787911211890462024741995343306720555230669501476951813994985023803043610601",
+    "70401772568131688533717012058906369303737936502083029630292493659502257302501"
+   ],
+   "conditionId": "0x1b1b6e50610800e90196486fc146c2cce0030a091b48af7902d5dc38d9d067cb",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411771",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "BphQTUiMu2i9PfLkNno3nDY6XkGZBCoL7nAoD5gE94RF",
+   "title": "220-239",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-06T18:52:54.832Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 99861
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "4801022148521331718024603172530936266406190397404643531326918332510587430076",
+    "95078499150868077453069199212188011607681736401905536958226318395648760746625"
+   ],
+   "conditionId": "0x0e0258fc655d20850790800baa7127615cbbf1408dc9a467a0992543840cb4fd",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411769",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "200-219",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-06T09:42:35.262Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 72386
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "107009101918300348161988701576889602395978968794159150063165892100030603105959",
+    "4257285939465204342890625877208925069396055690044298544911470095687494735181"
+   ],
+   "conditionId": "0x3a3471a249662ffe09cac4b89d81b1bc1521f991e4c4ac95d29bcccec424cf71",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411762",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "140-159",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-05T06:38:03.399Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 50595
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "79048978588185084347723743118933627489731496028910309549516753744260845347421",
+    "5146998223535127621076217646877699150343336952711760371723762577067785101831"
+   ],
+   "conditionId": "0xfad8bef2d8397764d252d154e235f3efdc70f151702837e5059171d1cc993950",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411767",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "BTWgV2CzgqQnrTxbkpvqGW6CFk7RkzXfHEdqjmAQc4BR",
+   "title": "180-199",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-06T09:03:06.837Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 38888
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "20562480450252666747343670108258270430891355373961894530084702119035882819096",
+    "16776882483490792951930579330048778892336751079111620519509408112980194035177"
+   ],
+   "conditionId": "0x3ec93849df2a9ec5b82378467159306e211843be8b8b875f0b2cb490020054ed",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411765",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "160-179",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-05T16:48:02.580Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 36572
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "53811871795172003951498738811882077228170895851217272693965611656497162435973",
+    "79460963885076122965485697684212439111251336805902659799551641230853415351457"
+   ],
+   "conditionId": "0x452e2a8006dd417324e193094b3224f9861267c764a0412efac1d8f1df380ed5",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411756",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "100-119",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-04T12:32:47.377Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 20121
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "81506709282278768820130776698061765442811000342130178949607249825325002020070",
+    "47303451078835664056872805958226078791372680238635012266855960548331603731363"
+   ],
+   "conditionId": "0x8c56dc3ec480a861501b75367d26a4b89f044ce6fc4313b5b52f1110a9191326",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411759",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "120-139",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-05T03:48:03.987Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 18853
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "91125348547895458838771252177646402728697208826200118464326219475995668448222",
+    "2254231772313281027542977530836908371263212280941017120554121043068439280316"
+   ],
+   "conditionId": "0x3d9406f3044af5b33253100ef0cc32637dfc9c7d75a823600a25176d86a6b719",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411753",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "80-99",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-04T06:22:47.234Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 13324
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "94607672899452028422951189928567551415687950387355560343698474868748334044008",
+    "92923641140175549070117685159773166103839625812084885725628698358598931508366"
+   ],
+   "conditionId": "0xda97b3d9b83c8e97571ec1c5bd524a83ecad535b65036a40e0195e7b45f6c3a6",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411750",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "60-79",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-04T00:42:45.640Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 7657
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "23550536065496571479553352576875187151579736823264969842074971334214854520952",
+    "21702766127642036966300739428128662715739372486605807748871101761607763552279"
+   ],
+   "conditionId": "0x5a197f89197def102dba10dd890cf106d02c6cced3e5dd8b9def274041051654",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411741",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "<20",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-02T04:27:50.654Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 2095
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "43758338763046119078193841118730951357125209416425611926368996172723501555534",
+    "115742420925826527845921015101156768893993592349353022795668441335033125195282"
+   ],
+   "conditionId": "0xf7362c44e845a211f3a447a7f5e842bfc3ddfb20c80e37e54a3bddcb2dba1323",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411744",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "20-39",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-02T17:38:08.572Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 465
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "34749837448404092483876729893802968005605982149332258808316560980038137866100",
+    "71655149648402810178629043740520586679144905074118885745968515896318787536753"
+   ],
+   "conditionId": "0xb94444b83bd537e3550ee71184c163ad26f6a4a1a45b790445a533be2d98f8d2",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  },
+  {
+   "provider": "polymarket",
+   "marketId": "POLY-7411747",
+   "status": "closed",
+   "result": "no",
+   "marketResultPubkey": "",
+   "title": "40-59",
+   "openTime": 1795842043,
+   "closeTime": 1796749200,
+   "isTeamMarket": false,
+   "resolveAt": "2026-12-03T08:37:31.230Z",
+   "pricing": {
+    "buyYesPriceUsd": 0,
+    "sellYesPriceUsd": 0,
+    "sellNoPriceUsd": 0,
+    "buyNoPriceUsd": 0,
+    "volume": 465
+   },
+   "team": null,
+   "outcomes": [
+    "Yes",
+    "No"
+   ],
+   "clobTokenIds": [
+    "21571557918899244043380068449348593010293422513600061890922687722374121108432",
+    "58935485320660514501127287650461822450172021236463231760904168018415629428356"
+   ],
+   "conditionId": "0x147498cbf7d74461e596d00f6270254cddeb686cc80b121cfd8151c45a137515",
+   "comboStatus": "disabled",
+   "marketOptions": [
+    {
+     "label": "Yes",
+     "buyYes": true
+    },
+    {
+     "label": "No",
+     "buyYes": false
+    }
+   ],
+   "sportsMarketType": null,
+   "sportsLine": null,
+   "periodType": null,
+   "periodNumber": null,
+   "gameNumber": null
+  }
+ ],
+ "sportsMarketGroups": []
+}

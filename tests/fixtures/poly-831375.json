@@ -1,0 +1,190 @@
+{
+  "about": "Jupiter Prediction event POLY-831375 (mirrors Polymarket event 831375), read from https://lite-api.jup.ag/prediction/v1/events/POLY-831375 on 2026-12-07. Buckets sorted by number; lower = the bucket lower edge (the first bucket reads below 20).",
+  "eventId": "POLY-831375",
+  "title": "Elon Musk # tweets August 14 - August 21, 2026?",
+  "closeTime": 1787328000,
+  "buckets": [
+    {
+      "label": "<20",
+      "lower": 0,
+      "marketId": "POLY-3505918",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "20-39",
+      "lower": 20,
+      "marketId": "POLY-3505927",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "40-59",
+      "lower": 40,
+      "marketId": "POLY-3505937",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "60-79",
+      "lower": 60,
+      "marketId": "POLY-3505947",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "80-99",
+      "lower": 80,
+      "marketId": "POLY-3505956",
+      "result": "no",
+      "marketResultPubkey": "2SkVBX8HrPNWv8uCgAzXEMmYWnpvnxzLoTgHi72maByH"
+    },
+    {
+      "label": "100-119",
+      "lower": 100,
+      "marketId": "POLY-3505966",
+      "result": "no",
+      "marketResultPubkey": "8i2JWsFQUemqtWfu7RzDU72FRucwW4XcAjNz6Lb1M9pW"
+    },
+    {
+      "label": "120-139",
+      "lower": 120,
+      "marketId": "POLY-3505976",
+      "result": "no",
+      "marketResultPubkey": "AQqgHty6rJ7rdsLs6e2D5jA8cda35ZPUTftDKZK6u6sK"
+    },
+    {
+      "label": "140-159",
+      "lower": 140,
+      "marketId": "POLY-3505989",
+      "result": "no",
+      "marketResultPubkey": "FKN8QDjLCyYBT2Q6kkse3ZdjMnsEz8bPHcZd4xY4ybLg"
+    },
+    {
+      "label": "160-179",
+      "lower": 160,
+      "marketId": "POLY-3506001",
+      "result": "no",
+      "marketResultPubkey": "8Z4F8zEkL8p5Y758M3YFFrCUWwdK5b2FGChRbGB4x5eM"
+    },
+    {
+      "label": "180-199",
+      "lower": 180,
+      "marketId": "POLY-3506007",
+      "result": "no",
+      "marketResultPubkey": "Bm6be211DQMHCU7bGT2bjCwQbXSsPpTrAzuAwuS3r3VQ"
+    },
+    {
+      "label": "200-219",
+      "lower": 200,
+      "marketId": "POLY-3506011",
+      "result": "no",
+      "marketResultPubkey": "2r7WN7FkJ3iLM9gcRKLCkzX9pgdzsPeSNHT2WSo5sfmR"
+    },
+    {
+      "label": "220-239",
+      "lower": 220,
+      "marketId": "POLY-3506015",
+      "result": "no",
+      "marketResultPubkey": "7hyLvopqfw39USoUwqNvFXspSh9dZTjeZDyo2iVJuFsW"
+    },
+    {
+      "label": "240-259",
+      "lower": 240,
+      "marketId": "POLY-3506020",
+      "result": "yes",
+      "marketResultPubkey": "GmM6ontD2wET7i5BehRbEHpDVoZBX7i78haN9nV84yt5"
+    },
+    {
+      "label": "260-279",
+      "lower": 260,
+      "marketId": "POLY-3506025",
+      "result": "no",
+      "marketResultPubkey": "G6jxNmTBKSDYDi37QngXt7DEvi9AoPtB6G8j15Kcf14"
+    },
+    {
+      "label": "280-299",
+      "lower": 280,
+      "marketId": "POLY-3506026",
+      "result": "no",
+      "marketResultPubkey": "2vJuEW8SH4wuo3PJAQtoUfQZcyL3XhmDMHXmbyPPoLfs"
+    },
+    {
+      "label": "300-319",
+      "lower": 300,
+      "marketId": "POLY-3506027",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "320-339",
+      "lower": 320,
+      "marketId": "POLY-3506028",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "340-359",
+      "lower": 340,
+      "marketId": "POLY-3506030",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "360-379",
+      "lower": 360,
+      "marketId": "POLY-3506033",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "380-399",
+      "lower": 380,
+      "marketId": "POLY-3506036",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "400-419",
+      "lower": 400,
+      "marketId": "POLY-3506037",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "420-439",
+      "lower": 420,
+      "marketId": "POLY-3506039",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "440-459",
+      "lower": 440,
+      "marketId": "POLY-3506040",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "460-479",
+      "lower": 460,
+      "marketId": "POLY-3506044",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "480-499",
+      "lower": 480,
+      "marketId": "POLY-3506047",
+      "result": "no",
+      "marketResultPubkey": null
+    },
+    {
+      "label": "500+",
+      "lower": 500,
+      "marketId": "POLY-3506050",
+      "result": "no",
+      "marketResultPubkey": null
+    }
+  ]
+}

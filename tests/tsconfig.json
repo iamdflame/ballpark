@@ -1,0 +1,5 @@
+{
+  "extends": "../packages/sdk/tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["**/*.ts", "../scripts/exam-refusals.ts"]
+}

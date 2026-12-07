@@ -1,0 +1,26 @@
+{
+  "name": "ballpark",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "discover": "tsx scripts/discover.ts",
+    "clob-check": "tsx scripts/clob-check.ts",
+    "quote:verify": "tsx scripts/verify-quote.ts",
+    "dev:api": "tsx packages/sdk/src/server/dev-server.ts",
+    "create-market": "tsx scripts/create-market.ts",
+    "settle-crank": "tsx scripts/settle-crank.ts",
+    "test:sdk": "npm run test -w @ballpark/sdk",
+    "typecheck:sdk": "npm run typecheck -w @ballpark/sdk"
+  },
+  "devDependencies": {
+    "litesvm": "1.6.3",
+    "tsx": "^4.23.15"
+  }
+}

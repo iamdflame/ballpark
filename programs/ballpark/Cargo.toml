@@ -1,0 +1,31 @@
+[package]
+name = "ballpark"
+version = "0.1.0"
+description = "Ballpark: buy any range of a numeric question from one pool; settles from Jupiter Prediction's on-chain results"
+license = "MIT"
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "ballpark"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "1.2.1", features = ["init-if-needed"] }
+anchor-spl = { version = "1.2.1", default-features = false, features = ["token", "token_2022", "solana-v3"] }
+solana-instructions-sysvar = "3.0.1"
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
