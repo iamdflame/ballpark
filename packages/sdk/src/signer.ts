@@ -61,6 +61,6 @@ export function loadPriceSigner(env: Record<string, string | undefined> = proces
   if (secret && secret.trim()) return { keypair: parseSecret(secret, 'env PRICE_SIGNER_SECRET'), source: 'env PRICE_SIGNER_SECRET' };
   if (env.NODE_ENV === 'production') throw new Error('PRICE_SIGNER_SECRET is not set (keypair files are for local development only)');
   const path = env.PRICE_SIGNER_KEYPAIR || defaultDevKeyPath();
-  if (!existsSync(path)) throw new Error(`no price signer: set PRICE_SIGNER_SECRET, or put a keypair file at ${path} for local development`);
-  return { keypair: parseSecret(readFileSync(path, 'utf8'), path), source: path };
+  if (!existsSync(/*turbopackIgnore: true*/ path)) throw new Error(`no price signer: set PRICE_SIGNER_SECRET, or put a keypair file at ${path} for local development`);
+  return { keypair: parseSecret(readFileSync(/*turbopackIgnore: true*/ path, 'utf8'), path), source: path };
 }

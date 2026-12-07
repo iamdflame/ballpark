@@ -37,8 +37,8 @@ export interface RegistryFile {
 }
 
 export function readRegistry(path: string): RegistryFile {
-  if (!existsSync(path)) return { markets: [] };
-  const j = JSON.parse(readFileSync(path, 'utf8')) as RegistryFile;
+  if (!existsSync(/*turbopackIgnore: true*/ path)) return { markets: [] };
+  const j = JSON.parse(readFileSync(/*turbopackIgnore: true*/ path, 'utf8')) as RegistryFile;
   return { updatedAt: j.updatedAt, markets: Array.isArray(j.markets) ? j.markets : [] };
 }
 
