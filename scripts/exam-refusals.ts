@@ -1,5 +1,5 @@
-// Examiner script for  and T9. Sends, with skipPreflight, each transaction the Ballpark
-// program must refuse, then prints each signature with the program error it got.
+// Sends, with skipPreflight, each transaction the Ballpark program must refuse, then prints each
+// signature with the program error it got.
 //
 //   node scripts/exam-refusals.ts --cluster mainnet|devnet|localnet --market <market pubkey>
 //     [--wallet <keypair.json>]       fee payer (default: a throwaway; on mainnet it waits to be funded)
