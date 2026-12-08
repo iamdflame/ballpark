@@ -12,7 +12,7 @@ import '../core/bytes.ts';
 import { type OwnedPosition, fetchMarkets, fetchPositions } from '../core/chain.ts';
 import { fetchQuote } from '../core/quotes.ts';
 import { type Polled, useAppConfig, usePoll } from '../hooks/index.ts';
-import type { Activity } from '../server/trades.ts';
+import { fetchActivity } from '../core/activity.ts';
 import { OLD_PRICE_MS, STOP_BEFORE_CLOSE_SECS } from './live.ts';
 import type { UiMarket } from './model.ts';
 import { type Held, judge, marketFromChain, settlementOf, worthNow } from './positions.ts';
@@ -76,13 +76,13 @@ function useQuotes(markets: readonly { market: string; buckets: number }[]): Map
 }
 
 /** The last curve a trade was signed at, for markets the source no longer prices: what the crowd thought at the end. */
-function useLastCurves(markets: readonly string[]): Map<string, Priced> {
+function useLastCurves(markets: readonly string[], closes: Record<string, number>): Map<string, Priced> {
   const cfg = useAppConfig();
   const key = markets.join(',');
   const q = usePoll(
     markets.length
       ? async (signal) => {
-          const got = await Promise.allSettled(markets.map(async (m) => (await (await fetch(`${cfg.apiBase}/api/trades?market=${m}`, { signal })).json()) as Activity));
+          const got = await Promise.allSettled(markets.map((m) => fetchActivity(cfg, m, closes[m] ?? Infinity, signal)));
           const out = new Map<string, Priced>();
           got.forEach((r, i) => r.status === 'fulfilled' && r.value.curve && out.set(markets[i]!, { probs: r.value.curve.probs, at: r.value.curve.at }));
           return out;
@@ -155,7 +155,7 @@ export function useHoldings(words: readonly UiMarket[], now: number, only: strin
   const toQuote = useMemo(() => [...new Map(held.filter((x) => listed.has(x.h.market) && trading(x.m)).map((x) => [x.h.market, { market: x.h.market, buckets: x.m!.numBuckets }])).values()], [held, listed]); // eslint-disable-line react-hooks/exhaustive-deps
   const quotes = useQuotes(toQuote);
   const toRecall = useMemo(() => [...new Set(held.filter((x) => listed.has(x.h.market) && !trading(x.m)).map((x) => x.h.market))], [held, listed]); // eslint-disable-line react-hooks/exhaustive-deps
-  const lastCurves = useLastCurves(toRecall);
+  const lastCurves = useLastCurves(toRecall, Object.fromEntries(toRecall.map((m) => [m, listed.get(m)!.closeTs])));
 
   const items = held.map(({ h, m }): HoldingItem => {
     const ui = listed.get(h.market) ?? (m ? marketFromChain(h.market, m) : null);

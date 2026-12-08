@@ -276,3 +276,21 @@
 }
 /* nothing inside the page may widen it: a handle at the very edge of the field used to, by five pixels */
 @media (max-width: 699px) { main { overflow-x: clip; } }
+
+/* ---------- the newest trades, under the field ---------- */
+.latest { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 34px; align-items: center; max-width: calc(var(--max) + 2 * var(--pad)); min-height: 74px; margin: 22px auto 0; padding: 0 var(--pad); }
+.latest p { margin: 0; font-size: 14.5px; color: var(--chalk-3); }
+.latest ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.latest a { display: flex; flex-direction: column; gap: 3px; padding: 10px 0 10px 16px; border-left: 1px solid var(--hair); font-size: 14.5px; line-height: 1.35; color: var(--chalk-3); text-decoration: none; font-variant-numeric: tabular-nums; }
+.latest a span:first-child { font-size: 15.5px; color: var(--chalk-2); }
+.latest b { font-size: 22px; line-height: 1; color: var(--chalk); }
+.latest a:hover { border-color: var(--flood); }
+.latest a:hover b { color: var(--flood); }
+.latest + .markets { padding-top: 30px; }
+@media (max-width: 1099px) { .latest { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+@media (max-width: 699px) {
+  .latest { min-height: 150px; margin-top: 180px; } /* clear of the docked Buy */
+  .latest ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+  .latest a { padding: 8px 0 8px 12px; }
+  .latest + .markets { padding-top: 26px; }
+}

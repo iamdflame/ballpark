@@ -82,8 +82,7 @@ try {
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.locator('.trade .buy:not([disabled])').waitFor({ timeout: 60_000 });
   await page.waitForTimeout(2_500);
-  await page.locator('.trade .buy').click();
-  if (await sheet.locator('.buy').isVisible().catch(() => false)) await sheet.locator('.buy').click();
+  await page.locator('.trade .buy').click(); // the wallet is here, so this one press is the whole trade
   note('bought again, with the wallet already there', await landed("You're in."));
   ok = true;
 } catch (e) {

@@ -11,7 +11,7 @@ import { explorerUrl } from '../core/env.ts';
 import { usd as usdUnits } from '../core/errors.ts';
 import type { Intent } from '../core/trade.ts';
 import { useAppConfig, usePoll } from '../hooks/index.ts';
-import type { Activity } from '../server/trades.ts';
+import { type Activity, fetchActivity } from '../core/activity.ts';
 import { type HoldingItem, readResults, useHoldings } from './holdings.ts';
 import { TurfGrain } from './LitField.tsx';
 import type { LiveMarket } from './live.ts';
@@ -48,7 +48,7 @@ export function MarketScreen({ market }: { market: UiMarket }) {
 
 function Under({ live }: { live: LiveMarket }) {
   const { market } = live;
-  const activity = useActivity(market.market);
+  const activity = useActivity(market.market, market.closeTs);
   return (
     <>
       {market.market && <Yours live={live} />}
@@ -66,17 +66,11 @@ function Under({ live }: { live: LiveMarket }) {
   );
 }
 
-function useActivity(market: string | null): Activity | null {
+function useActivity(market: string | null, closeTs: number): Activity | null {
   const cfg = useAppConfig();
   const { landed } = useTradeDesk();
   const p = usePoll<Activity>(
-    market
-      ? async (signal) => {
-          const r = await fetch(`${cfg.apiBase}/api/trades?market=${market}`, { signal });
-          if (!r.ok) throw new Error(`trades: HTTP ${r.status}`);
-          return (await r.json()) as Activity;
-        }
-      : null,
+    market ? (signal) => fetchActivity(cfg, market, closeTs, signal) : null,
     15_000,
     [market],
   );

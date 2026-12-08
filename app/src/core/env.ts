@@ -51,8 +51,10 @@ export function readConfig(env: Record<string, string | undefined> = {
   // Unless NEXT_PUBLIC_RPC_URLS says otherwise, the page talks to the app's own endpoint (/api/rpc), which forwards
   // to the server's RPC (src/server/rpcproxy.ts); the browser-reachable public endpoint is the last resort. Wallets
   // read the network out of the endpoint's address and take anything else for mainnet, so the test network's says so.
+  // On the test network it is the other way round: its public server lets browsers in and limits each address, and the
+  // site's own address is shared with strangers.
   const rpcUrls = list(env.NEXT_PUBLIC_RPC_URLS);
-  if (!rpcUrls.length) rpcUrls.push(`${apiBase}/api/rpc${cluster === 'devnet' ? '?devnet' : ''}`);
+  if (!rpcUrls.length) rpcUrls.push(...(cluster === 'devnet' ? [BROWSER_FALLBACK.devnet, `${apiBase}/api/rpc?devnet`] : [`${apiBase}/api/rpc`]));
   if (!rpcUrls.includes(BROWSER_FALLBACK[cluster])) rpcUrls.push(BROWSER_FALLBACK[cluster]);
   return {
     cluster,

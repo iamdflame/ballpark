@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { previewBuy, previewSell, DEFAULT_FEES } from '@ballpark/sdk/program/index';
 import { describe, expect, it } from 'vitest';
-import { MAX_TRADES, type RawTransaction, type SignatureInfo, type TradeReads, curveIn, linesOf, readActivity, readTransaction } from '../src/server/trades.ts';
+import { MAX_TRADES, type RawTransaction, type SignatureInfo, type TradeReads, curveIn, linesOf, readActivity, readTransaction } from '../src/core/activity.ts';
 
 interface Recorded {
   name: string;

@@ -8,7 +8,7 @@ export default function Pitch() {
     <section className="hero pitch" id="main">
       <h1 className="promise">Ballpark in two minutes.</h1>
       {/* the words are on screen too, so it works with the sound off */}
-      <video controls playsInline preload="metadata" poster="/video/poster.jpg" width={1920} height={1080}>
+      <video controls playsInline preload="metadata" poster="/video/film-still.jpg" width={1920} height={1080}>
         <source src="/video/ballpark-pitch.mp4" type="video/mp4" />
         <a href="/video/ballpark-pitch.mp4">Download the film</a>
       </video>

@@ -3,6 +3,7 @@ import { loadMarkets } from '@/server/markets';
 import { Crowd } from '@/ui/Crowd';
 import { REPO } from '@/ui/Footer';
 import { HomeDesk } from '@/ui/HomeDesk';
+import { LatestTrades } from '@/ui/LatestTrades';
 import { MarketCards } from '@/ui/MarketCards';
 import { Rig } from '@/ui/Rig';
 import { art } from '@/ui/model';
@@ -18,7 +19,10 @@ export default async function Home() {
   return (
     <>
       {hero ? (
-        <HomeDesk market={hero} />
+        <>
+          <HomeDesk market={hero} />
+          <LatestTrades market={hero} />
+        </>
       ) : (
         <section className="hero" id="main">
           <h1 className="promise">Bet on the number, not yes&nbsp;or&nbsp;no.</h1>
@@ -109,7 +113,7 @@ export default async function Home() {
 
       <section className="film" aria-label="The film">
         <Link href="/pitch" className="film-hit">
-          <img src="/video/poster.jpg" alt="A frame of the film: the crowd’s curve at night, with a range in the light" width={1920} height={1080} loading="lazy" decoding="async" />
+          <img src="/video/film-still.jpg" alt="The crowd’s curve at night, with a range in the light" width={1920} height={1080} loading="lazy" decoding="async" />
           <span className="film-go">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
