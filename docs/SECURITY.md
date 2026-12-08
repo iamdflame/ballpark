@@ -49,9 +49,17 @@ Run again on 7 December 2026, on the program as it is in this repository:
 - **On a real validator.** The same suite against `solana-test-validator` 4.4.2, with Jupiter's real result accounts cloned from mainnet: 56 passed, 0 failed, 2 skipped because they need a clock the validator cannot set (they run on LiteSVM). 142 solvency checks (`tests/run-validator.sh`).
 - **The app's trade path, end to end, on that validator.** 28 of 28 checks: buy, sell, a double tap, a refused price signer, the price check after you sign in both directions, a trade missing the price service's signature, settlement from Jupiter's real YES account inside the winner's one-tap collect, and the loser's redeem (`app/scripts/e2e-localnet.sh`).
 - **The reviewer's attacks, re-run on the fixed program.** 174 solvency checks passed; [output](../evidence/security/repro-after-fixes.txt).
-- **TypeScript.** 79 SDK tests and 73 app tests pass.
+- **TypeScript.** 81 SDK tests and 122 app tests pass (8 December).
 
 Nothing on this page has run on mainnet yet.
+
+## The test network
+
+Jupiter Prediction does not exist on Solana's devnet, so the devnet build differs from mainnet's in one constant: whose result accounts settle a market ([`constants.rs`](../programs/ballpark/src/constants.rs), the `devnet` feature). There it is [`programs/results-relay`](../programs/results-relay/src/lib.rs), which holds copies of Jupiter's mainnet results in the same layout and at the same seeds. One key may write a copy, each copy is written once, and that key has no power over the vault, the prices or a position. It is still a key of ours deciding results, which is why it exists only where the money is play money.
+
+**Adding it did not change the mainnet program.** Built with the same toolchain (cargo-build-sbf 4.5.0) from the commit before the switch and from the commit after it, without the feature, the program is the same byte for byte: sha256 `ac6023ce429bb0abe1b84828f8e2f7953ed98293a446b80c53016f29e424ac5f`. (It is not the `a89350a1…` above because that one was built with an earlier toolchain.)
+
+[`app/scripts/rehearse-testnet.ts`](../app/scripts/rehearse-testnet.ts) runs the relay and the play-money faucet against a local chain. The finished question it uses settled on the bracket Jupiter names.
 
 ## Still open
 

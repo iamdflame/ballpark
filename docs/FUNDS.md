@@ -50,6 +50,10 @@ Settlement, voids and redeems ignore every pause ([`market.rs`](../programs/ball
 - **A submitted result is final.** If Jupiter later corrects a result, the correction cannot reach a market that has already settled.
 - **Losing positions should be closed.** If the admin closes a finished market before you redeem a losing position, that position's account deposit (about 0.001 SOL) stays locked. A market cannot close while it still owes anyone money.
 
+## On the test network
+
+On Solana's devnet the money is play money: a token of ours, free to anyone from the site, worth nothing. Everything on this page holds there too, with one difference. Jupiter Prediction does not exist on devnet, so a relay key of ours copies its mainnet results there ([`programs/results-relay`](../programs/results-relay/src/lib.rs)), and markets settle from the copies. On mainnet nothing of ours touches a result.
+
 ## Addresses
 
 | | |

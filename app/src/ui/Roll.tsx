@@ -13,7 +13,8 @@ export function Roll({ text, className = 'fig' }: { text: string; className?: st
     if (el.current) BP.roll(el.current, text);
   }, [text]);
   return (
-    <span ref={el} className={className} suppressHydrationWarning>
+    // the turning digits are a picture of the figure; its text is the label `roll` keeps up to date
+    <span ref={el} className={className} role="img" aria-label={first.current} suppressHydrationWarning>
       {first.current}
     </span>
   );
