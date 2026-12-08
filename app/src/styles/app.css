@@ -93,9 +93,21 @@
   .field-hint.is-blocked { opacity: 0; }
   .nav-bal { display: none; }
   .ribbon { margin: 0 var(--pad) 4px; max-width: none; padding: 5px 6px 5px 14px; border-radius: 16px; justify-content: space-between; font-size: 14px; }
-  .ribbon span { flex: 1; min-width: 0; line-height: 18px; }
+  .ribbon .long { display: none; }
   .ribbon button { min-height: 34px; }
   .status-line { bottom: calc(150px + env(safe-area-inset-bottom)); }
   .foot-links { padding-left: 0; flex-direction: column; }
   .foot { padding-bottom: calc(176px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- how much of a range to sell: the design's chips, as buttons ---------- */
+.sell-parts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.sell-parts .chip {
+  display: inline-grid; place-items: center; height: 40px; padding: 0 15px; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: 560 15px/1 var(--ui); font-variant-numeric: tabular-nums; color: var(--chalk-2);
+  background: oklch(0.15 0.02 165 / .35); box-shadow: inset 0 0 0 1px oklch(0.975 0.03 92 / .42); transition: box-shadow .16s, color .16s, background .16s, transform .12s;
+}
+.sell-parts .chip:hover { color: var(--flood); box-shadow: inset 0 0 0 1px oklch(0.975 0.03 92 / .75); }
+.sell-parts .chip:active { transform: scale(.96); }
+.sell-parts .chip[aria-pressed='true'], .sell-parts .chip-input { color: var(--flood); background: oklch(0.975 0.03 92 / .13); box-shadow: inset 0 0 0 1.75px var(--flood); }
+.sell-parts .chip-input input { position: static; width: 84px; height: auto; margin: 0; padding: 0; border: 0; outline: 0; opacity: 1; cursor: text; background: none; font: 560 16px/1 var(--ui); color: inherit; text-align: center; }

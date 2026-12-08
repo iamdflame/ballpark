@@ -1,10 +1,67 @@
 # Ballpark
 
-**Bet on the number, not yes or no.**
+**Bet on the number, not yes or no.** Ballpark is a market for numbers on Solana: you pick any range of a number (how many times Elon Musk posts this week, a film's opening weekend, Bitcoin on Friday), buy it in one trade at one price, and get paid if the number lands in your range.
 
-Ballpark is a market for numbers. Plenty of questions have a numeric answer: how many posts Elon Musk makes this week, a film's opening weekend, a company's value at its IPO. On Ballpark you pick the range you believe and buy it in one trade, at one price, from one pool. Markets settle from results already recorded on Solana.
+[![Ballpark: the crowd's curve for a live question, with the range 280 to 339 in the light](docs/media/home.jpg)](https://ballpark-ecru.vercel.app)
 
-> **Status, 7 December 2026.** Ballpark is being built for the Solana Foundation's Perps and Prediction Markets hackathon. This repository holds the research that chose it, the Solana program, the price service and the app's trade engine. They pass their tests on a local Solana validator, settling from real Jupiter result accounts copied from mainnet. Ballpark is not on mainnet yet, and nothing here takes money yet. [docs/FUNDS.md](docs/FUNDS.md) says what it can and cannot do with your money.
+**[Open it](https://ballpark-ecru.vercel.app)** · [the film, under two minutes](https://ballpark-ecru.vercel.app/pitch) · [how it works](https://ballpark-ecru.vercel.app/how-it-works)
+
+## What to look at first
+
+1. **Drag the two stakes** on the first page. The price, the payout and the light follow your hand, from live prices, before any wallet is connected. Narrow it and it pays more.
+2. **[How it works](https://ballpark-ecru.vercel.app/how-it-works)** shows the same range bought here in one trade and bought bracket by bracket at the source, at this minute's prices.
+3. **[The settlement record](evidence/SETTLEMENT.md)**: we published a rule for which results Jupiter Prediction writes on Solana, waited for a live market to finish, and checked it. It held on all nine brackets, and the winning result was on chain one second after the question resolved.
+
+<!-- status -->
+## What is live, and what is not
+
+| | |
+|---|---|
+| **The site**, with live prices on real questions | Live: https://ballpark-ecru.vercel.app |
+| **The program** (buy, sell, settle, refund, collect) | Built, tested and read by an independent reviewer. The whole path runs through the real pages against the real program on a local Solana validator, settling from Jupiter's own result accounts copied from mainnet. |
+| **Trading on the public site** | Not open yet. The markets there have no pool, and Buy says so. Opening them on Solana's test network is one command ([`scripts/launch-devnet.ts`](scripts/launch-devnet.ts)), rehearsed end to end. |
+| **Real money on mainnet** | Not yet. Nothing here takes real money. |
+<!-- /status -->
+
+## How it works
+
+**A range is one position.** The program prices any run of brackets from one pool. A share of a range costs the crowd's chance of it plus a fee (1%, and 2% shared across its brackets), and pays $1 if the number lands there.
+
+**Prices ride inside the trade.** A price service reads the live brackets on Jupiter Prediction, scales them to 100%, and signs the curve. The trader's own transaction carries that signed curve, and the program checks it: the right signer, this market, not stale. After the trader signs, the service takes one last look at the live price, and countersigns only if it has not moved by more than the fee, in either direction. A stale price cannot be used against the pool, or against the trader.
+
+**Nobody at Ballpark decides a result.** Jupiter Prediction writes a result account on Solana for the brackets people trade there. The program reads the account itself: the right owner, the right address, final, and written after the market opened. Anyone can press Settle, and a winner can settle and collect in one transaction. If no result ever comes, everyone gets back what they paid, fees included.
+
+**The vault can always pay.** After every buy and sell, the program checks that the vault holds enough to pay whichever bracket wins, or to refund every position, and refuses any trade that would break that.
+
+| Part | Where |
+|---|---|
+| The program | [`programs/ballpark`](programs/ballpark/src) |
+| Prices, quotes, the last look, the market list | [`packages/sdk`](packages/sdk/src) |
+| The web app: Next.js, the trade engine, every page | [`app`](app/src) |
+| Launch, seeding, settling and checking | [`scripts`](scripts) |
+| Test network only: copies of Jupiter's results, where Jupiter does not exist | [`programs/results-relay`](programs/results-relay/src/lib.rs) |
+| What it can and cannot do with your money | [`docs/FUNDS.md`](docs/FUNDS.md) |
+| The security read, finding by finding | [`docs/SECURITY.md`](docs/SECURITY.md) |
+
+## Run it
+
+Node 24.
+
+```sh
+npm ci
+npm run test -w @ballpark/sdk                # prices, quotes, labels, settlement
+npm run test -w @ballpark/app                # the trade engine, every number on screen, positions, trades
+npm run dev  -w @ballpark/app                # the site on http://localhost:3000, with live prices
+```
+
+With the Solana toolchain (Linux), the program's own tests and the whole product on a local chain:
+
+```sh
+cargo build-sbf --manifest-path programs/ballpark/Cargo.toml
+node --test tests/ballpark.test.ts           # LiteSVM: every instruction, every refusal, solvency after each transaction
+bash app/scripts/e2e-localnet.sh             # the app's trade engine against a real validator, with Jupiter's real results
+node app/scripts/local-stage.ts prepare stage   # then: a local chain with markets in every state, for the pages
+```
 
 ## Why: traders already build ranges by hand
 
@@ -32,7 +89,7 @@ Range buyers were not the informed traders. Single-bracket buyers trading agains
 
 **The result is already on Solana.** For Polymarket markets it lists, Jupiter Prediction writes result accounts on Solana mainnet, and a program can read them. One example is `GmM6ontD2wET7i5BehRbEHpDVoZBX7i78haN9nV84yt5`, the 240–259 bracket of "Elon Musk # tweets August 14 – 21, 2026": it is owned by `3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp`, records YES, and is dated 2026-08-21. Jupiter does not write one for every bracket. In 49 finished number markets it listed, the winner had a result account in 39, and every one of those agreed with Polymarket's winner ([evidence/SETTLEMENT.md](evidence/SETTLEMENT.md)).
 
-## Check it yourself
+## Check the evidence yourself
 
 Requirements: Python 3.12 and the standard library. No keys.
 
@@ -57,13 +114,11 @@ python -I readres.py GmM6ontD2wET7i5BehRbEHpDVoZBX7i78haN9nV84yt5
 
 ## What it is, and what it is not
 
-**What it is.**
-- Its own market, with its own pool and its own prices.
-- Polymarket's data above is the evidence that people want this. Ballpark does not route orders to Polymarket or to any other venue.
-- Settlement reads the result accounts Jupiter Prediction already writes on Solana. There is no resolver of ours.
+- **Its own market.** Its own pool and its own prices. Polymarket's data above is the evidence that people want this; Ballpark does not route orders to Polymarket or to any other venue.
+- **Not audited.** One independent reviewer read the whole program and the part of the price service that decides what gets signed, before any launch. [docs/SECURITY.md](docs/SECURITY.md) has every finding and what changed.
+- **One person holds the admin and upgrade keys today.** [docs/FUNDS.md](docs/FUNDS.md) says exactly what they can and cannot do.
 
-**What it is not yet.**
-- Audited, or live on mainnet. An independent security read and what changed after it are in [docs/SECURITY.md](docs/SECURITY.md). This README will say plainly what runs, and on which network, as each part lands.
+Everything in this repository was made for the Solana Foundation's Perps and Prediction Markets hackathon.
 
 ## License
 

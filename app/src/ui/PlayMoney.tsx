@@ -57,11 +57,11 @@ export function PlayRibbon() {
   return (
     <p className="ribbon" role="status">
       <span>
-        <b>Play money.</b> Real questions and live prices, on Solana&rsquo;s test network.
+        <b>Play money.</b> <span className="long">Real questions and live prices, on Solana&rsquo;s test network.</span>
       </span>
       {!p.connected ? (
         <button type="button" onClick={open}>
-          Connect and get $500 free
+          Connect, get $500 free
         </button>
       ) : short || p.got.state !== 'idle' ? (
         <button type="button" onClick={() => void p.ask()} disabled={p.got.state === 'asking' || p.got.state === 'done'}>

@@ -56,9 +56,9 @@ if (step === 'prepare') {
   };
 
   await createMint(rt, rt.admin, mint, 6, rt.admin.publicKey);
-  const adminUsdc = await fundUsdc(rt, mint.publicKey, rt.admin, rt.admin.publicKey, 50_000_000_000n);
+  const adminUsdc = await fundUsdc(rt, mint.publicKey, rt.admin, rt.admin.publicKey, 100_000_000_000n);
   await send('init_config', [bp.initConfigIx({ admin: rt.admin.publicKey, usdcMint: mint.publicKey, priceSigner: price.publicKey })]);
-  await send('deposit', [bp.depositIx({ admin: rt.admin.publicKey, adminUsdc, amount: 20_000_000_000n })]);
+  await send('deposit', [bp.depositIx({ admin: rt.admin.publicKey, adminUsdc, amount: 80_000_000_000n })]);
   await rt.fund(trader.publicKey, 10);
   const traderUsdc = await fundUsdc(rt, mint.publicKey, rt.admin, trader.publicKey, 500_000_000n);
 
@@ -73,7 +73,7 @@ if (step === 'prepare') {
         title: def.chainTitle, unit: def.unit, sourceEvent: def.eventId, decimals: def.decimals,
         lower: def.buckets.map((b) => (b.lower === null ? I64_MIN : BigInt(b.lower))),
         resultAccounts: def.buckets.map((b) => new PublicKey(b.resultAccount!)),
-        cap: 1_000_000_000n, closeTs: BigInt(closeTs), fees: { quoteMaxAgeSecs: 30 },
+        cap: 5_000_000_000n, closeTs: BigInt(closeTs), fees: { quoteMaxAgeSecs: 30, maxTradeShares: 5_000_000_000n },
       },
     });
     for (const ixs of txs) await send(`create ${def.eventId}`, ixs);
