@@ -29,7 +29,7 @@ interface Health {
 /** Live from /api/health: are signed prices fresh on every open market? */
 export function HealthLine() {
   const cfg = useAppConfig();
-  const h = usePoll<Health>(async (signal) => (await fetch(`${cfg.apiBase}/api/health`, { signal, cache: 'no-store' })).json() as Promise<Health>, 20_000, []);
+  const h = usePoll<Health>(async (signal) => (await fetch(`${cfg.apiBase}/api/health`, { signal, cache: 'no-store' })).json() as Promise<Health>, 60_000, []);
   const open = h.data?.markets?.filter((m) => m.status !== 'closed') ?? [];
   const fresh = open.filter((m) => m.status === 'ok');
   const oldest = Math.max(0, ...fresh.map((m) => m.lastQuoteAgeSec ?? 0));

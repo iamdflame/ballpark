@@ -19,19 +19,28 @@ export interface Ladder {
   buckets: readonly LadderBucket[];
 }
 
+/** One formatter for each number of decimals, made once: making one costs far more than using it. */
+const formats = new Map<string, Intl.NumberFormat>();
+function grouped(x: number, min: number, max: number): string {
+  const key = `${min}:${max}`;
+  let f = formats.get(key);
+  if (!f) formats.set(key, (f = new Intl.NumberFormat('en-US', { minimumFractionDigits: min, maximumFractionDigits: max })));
+  return f.format(x);
+}
+
 const MINUS = '\u2212';
 const DASH = '\u2013';
 
-/** The shortest form of `n` that loses nothing at `dp` decimals: 34000 → "34K", 1250000 → "1.25M", 450500 → "450,500". */
+/** The shortest form of `n` that loses nothing: 34000 → "34K", 1250000 → "1.25M", 1.375e12 → "1.375T", 450500 → "450,500". */
 function compact(n: number): { text: string; mag: string } {
   const a = Math.abs(n);
-  for (const [size, mag] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']] as const) {
+  for (const [size, mag, places] of [[1e12, 'T', 3], [1e9, 'B', 2], [1e6, 'M', 2], [1e3, 'K', 2]] as const) {
     if (a < size || (mag === 'K' && a < 10_000)) continue;
     const x = Math.round((a / size) * 1e6) / 1e6;
     const s = String(x);
-    if ((s.split('.')[1]?.length ?? 0) <= 2) return { text: s, mag };
+    if ((s.split('.')[1]?.length ?? 0) <= places) return { text: s, mag };
   }
-  return { text: a.toLocaleString('en-US', { maximumFractionDigits: 6 }), mag: '' };
+  return { text: grouped(a, 0, 6), mag: '' };
 }
 
 /** One value without its unit: the number as it sits on an axis or inside a range. `v` is the scaled integer. */
@@ -41,11 +50,11 @@ function bare(l: Ladder, v: number): { text: string; mag: string; negative: bool
   if (l.unit === 'USD' || l.unit === 'GBP' || l.unit === 'EUR') {
     if (Math.abs(x) >= 10_000) return { ...compact(x), negative };
     const whole = Number.isInteger(x) && l.decimals === 0;
-    return { text: Math.abs(x).toLocaleString('en-US', whole ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }), mag: '', negative };
+    return { text: grouped(Math.abs(x), whole ? 0 : 2, whole ? 3 : 2), mag: '', negative };
   }
   if (l.decimals >= 2) return { text: String(Math.round(Math.abs(x) * 10 ** l.decimals) / 10 ** l.decimals), mag: '', negative }; // 1.5, 1.25
   if (l.decimals === 1) return { text: Math.abs(x).toFixed(1), mag: '', negative };
-  return Math.abs(x) >= 100_000 ? { ...compact(x), negative } : { text: Math.abs(x).toLocaleString('en-US'), mag: '', negative };
+  return Math.abs(x) >= 100_000 ? { ...compact(x), negative } : { text: grouped(Math.abs(x), 0, 3), mag: '', negative };
 }
 
 const PREFIX: Record<string, string> = { USD: '$', GBP: '£', EUR: '€' };
@@ -128,7 +137,7 @@ export function centreText(l: Ladder, p: readonly number[]): { how: 'about' | 'o
 
 export function usd(x: number, dp?: number): string {
   const d = dp ?? (Math.abs(x) >= 1000 ? 0 : 2);
-  return `$${x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+  return `$${grouped(x, d, d)}`;
 }
 export const cents = (p: number): string => `${p * 100 < 10 ? (p * 100).toFixed(1) : Math.round(p * 100)}¢`;
 export const percent = (p: number): string => `${(p * 100).toFixed(p < 0.1 ? 1 : 0)}%`;

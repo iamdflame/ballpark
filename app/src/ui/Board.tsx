@@ -5,15 +5,17 @@ import { MiniField } from './MiniField.tsx';
 import { type UiMarket, crowdSays, fieldMarket, likeliestRange, rangePrice } from './model.ts';
 import { rangeText, timeLeft, times, volume } from './numbers.ts';
 
-const KINDS: { id: string; label: string; kinds: string[] }[] = [
-  { id: 'posts', label: 'Posts', kinds: ['posts'] },
+/** `words` sorts the source's "other" questions by what they are about. */
+const KINDS: { id: string; label: string; kinds: string[]; words?: RegExp }[] = [
+  { id: 'posts', label: 'Posts and views', kinds: ['posts'], words: /\bviews\b/i },
   { id: 'film', label: 'Film', kinds: ['box_office'] },
+  { id: 'companies', label: 'Companies', kinds: ['market_cap'], words: /GPU|margin|organic sales|Waymo|net worth|GTA|be worth|copies/i },
   { id: 'crypto', label: 'Crypto', kinds: ['crypto_price'] },
-  { id: 'economy', label: 'Economy', kinds: ['macro'] },
-  { id: 'earth', label: 'Earth', kinds: ['weather'] },
-  { id: 'world', label: 'World and companies', kinds: [] },
+  { id: 'economy', label: 'Economy', kinds: ['macro'], words: /S&P|Nikkei|yen|yield|inflation/i },
+  { id: 'earth', label: 'Earth and space', kinds: ['weather'], words: /Starship|launch|earthquake/i },
+  { id: 'world', label: 'World', kinds: [] },
 ];
-const groupOf = (m: UiMarket): string => KINDS.find((k) => k.kinds.includes(m.kind))?.id ?? 'world';
+const groupOf = (m: UiMarket): string => (KINDS.find((k) => m.kind !== 'macro' && k.words?.test(m.title)) ?? KINDS.find((k) => k.kinds.includes(m.kind)))?.id ?? (/net worth|How rich/i.test(m.title) ? 'companies' : 'world');
 
 export function Board({ markets, now }: { markets: UiMarket[]; now: number }) {
   const shown = markets.filter((m) => m.probs);

@@ -121,7 +121,7 @@ export function TradeDesk({ market, head, questionAs = 'h2', arrive = false, chi
   const closes = live.now / 1000 < market.closeTs;
 
   return (
-    <section className="hero" id="main">
+    <section className="hero" id="main" data-moved={dragged || undefined}>
       <div className="lede" data-avoid>
         {head}
         <div className="market">

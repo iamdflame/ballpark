@@ -421,10 +421,11 @@ const out = {};
     /* ---------- frames ---------- */
     function frame(now) {
       S.raf = 0;
-      var dt = S.last ? Math.min(64, now - S.last) : 16; S.last = now;
+      var late = S.last ? now - S.last : 16, dt = Math.min(64, late); S.last = now;
+      S.lag = late > 70 ? (S.lag || 0) + 1 : 0; // a device that cannot keep up gets the end of a movement, not a slow version of it
       var settled = true, tg = edgesFor(S.v), fast = RM ? 1 : 1 - Math.exp(-dt / 55), slow = RM ? 1 : 1 - Math.exp(-dt / 110);
       if (S.grow) {
-        S.grow.t = Math.min(1, S.grow.t + dt / 400);
+        S.grow.t = S.lag > 1 ? 1 : Math.min(1, S.grow.t + dt / 400);
         var ge = smooth(0, 1, S.grow.t);
         for (var i = 0; i < S.n; i++) S.h[i] = mix(S.grow.from[i], S.grow.to[i], ge);
         S.fit = mix(S.grow.f0, S.grow.f1, ge);
@@ -433,7 +434,7 @@ const out = {};
       }
       if (S.intro < 1) {
         // intro: the lamps come up across the field (sweep), then the beam focuses from a wash onto the band
-        S.introE += Math.min(dt, 34);
+        S.introE = S.lag > 2 ? 1750 : S.introE + Math.min(dt, 34);
         var t = S.introE / 1750;
         S.intro = clamp(t, 0, 1);
         S.sweep = clamp(t / 0.6, 0, 1);
@@ -839,7 +840,10 @@ const out = {};
       if (dead || !m) return;
       if (!S.m || m.buckets.length !== S.n) { self.setMarket(m, S.m ? S.v.map(function (k) { return Math.min(k, m.buckets.length - 1); }) : undefined); return; }
       S.m = m;
-      var to = heights(m), f1 = fitFor(to);
+      var to = heights(m), f1 = fitFor(to), moved = 0;
+      for (var q = 0; q < S.n; q++) moved = Math.max(moved, Math.abs(to[q] * f1 - S.h[q] * S.fit) * S.hmax);
+      // live prices twitch all the time: under a pixel and a half nobody can see it, and redrawing the curve is the dear part
+      if (moved < 1.5 && !S.grow) { price(); tell('price'); kick(); return; }
       if (RM) { S.h = to; S.fit = f1; S.grow = null; form(); } else S.grow = { from: S.h.slice(), to: to, f0: S.fit, f1: f1, t: 0 };
       price();
       if (S.read >= 0) { var k = S.read, at = S.readAt; S.read = -2; readout(k, at); }

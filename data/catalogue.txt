@@ -1,151 +1,192 @@
 event          title                                                           kind            n  closes (UTC)         volume  every hash
 -----------------------------------------------------------------------------------------------------------------------------------------
+POLY-79926     How many different countries will Israel strike in 2026?        other          12  2026-12-31 00:00     $7.79M  yes
 POLY-159954    What will the Fed rate be at the end of 2026?                   macro          15  2026-12-09 00:00     $7.42M  yes
-POLY-1471365   Elon Musk # tweets December 1 - December 8, 2026?               posts          18  2026-12-08 17:00     $1.55M  yes
-POLY-1487974   Elon Musk # tweets December 4 - December 11, 2026?              posts          24  2026-12-11 17:00    $502.4k  yes
-POLY-1501418   Elon Musk # tweets December 5 - December 7, 2026?               posts           9  2026-12-07 17:00    $490.2k  yes
-POLY-1285841   "Avengers: Doomsday" Opening Weekend Box Office                 box_office      6  2026-12-20 12:00    $426.1k  yes
-POLY-1471363   Donald Trump # Truth Social posts December 1 - December 8, 20…  posts           7  2026-12-08 17:00    $158.2k  yes
-POLY-1376034   November Inflation US - Annual                                  macro          12  2026-12-10 13:30    $138.7k  yes
-POLY-1509828   Highest temperature in Chengdu on December 7?                   weather        11  2026-12-07 12:00    $108.8k  yes
-POLY-1484732   Bitcoin price on December 7?                                    crypto_price   11  2026-12-07 17:00     $90.5k  yes
-POLY-1487972   Donald Trump # Truth Social posts December 4 - December 11, 2…  posts           8  2026-12-11 17:00     $85.1k  yes
-POLY-1509647   Elon Musk # tweets December 8 - December 15, 2026?              posts          30  2026-12-15 17:00     $68.2k  yes
-POLY-1509807   Highest temperature in Shanghai on December 7?                  weather        11  2026-12-07 12:00     $61.5k  yes
-POLY-1375477   November Inflation US - Monthly                                 macro          10  2026-12-11 04:59     $49.9k  yes
-POLY-1509805   Highest temperature in Tokyo on December 7?                     weather        11  2026-12-07 12:00     $47.6k  yes
-POLY-1484735   Ethereum price on December 7?                                   crypto_price   11  2026-12-07 17:00     $39.0k  yes
-POLY-1509818   Highest temperature in Beijing on December 7?                   weather        11  2026-12-07 12:00     $38.7k  yes
-POLY-1509788   Highest temperature in Wellington on December 7?                weather        11  2026-12-07 12:00     $37.3k  yes
-POLY-1509773   Highest temperature in Seoul (Incheon) on December 7?           weather        11  2026-12-07 12:00     $37.1k  yes
-POLY-1366219   Core CPI YoY - November 2026                                    macro          10  2026-12-10 13:30     $35.7k  yes
-POLY-1509852   Highest temperature in Busan on December 7?                     weather        11  2026-12-07 12:00     $33.6k  yes
-POLY-1382544   Dozen eggs price in November?                                   macro          10  2026-12-11 04:59     $31.0k  yes
-POLY-1509806   Highest temperature in Hong Kong on December 7?                 weather        11  2026-12-07 12:00     $31.0k  yes
-POLY-1509758   Highest temperature in Paris on December 7?                     weather        11  2026-12-07 12:00     $30.2k  yes
-POLY-1509823   Highest temperature in Wuhan on December 7?                     weather        11  2026-12-07 12:00     $30.1k  yes
-POLY-1460891   University of Michigan Consumer Sentiment - December 2026       macro           7  2026-12-18 06:00     $28.2k  yes
-POLY-1194191   General Mills Q2 organic net sales growth?                      other           6  2026-12-23 14:30     $26.4k  yes
-POLY-1509754   Highest temperature in London on December 7?                    weather        11  2026-12-07 12:00     $25.2k  yes
-POLY-1509797   Highest temperature in Munich on December 7?                    weather        11  2026-12-07 12:00     $24.7k  yes
-POLY-1509856   Highest temperature in Amsterdam on December 7?                 weather        11  2026-12-07 12:00     $23.7k  yes
-POLY-1509802   Highest temperature in Tel Aviv on December 7?                  weather        11  2026-12-07 12:00     $23.4k  yes
-POLY-1509813   Highest temperature in Chongqing on December 7?                 weather        11  2026-12-07 12:00     $23.2k  yes
-POLY-1509861   Highest temperature in Helsinki on December 7?                  weather        11  2026-12-07 12:00     $22.8k  yes
-POLY-1194192   Micron Q1 adjusted gross margin?                                other           6  2026-12-23 23:00     $19.5k  yes
-POLY-1490569   Bitcoin price on December 8?                                    crypto_price   11  2026-12-08 17:00     $19.1k  yes
-POLY-1510275   Highest temperature in Atlanta on December 7?                   weather        11  2026-12-07 12:00     $18.4k  yes
-POLY-1490572   Ethereum price on December 8?                                   crypto_price   11  2026-12-08 17:00     $16.9k  yes
-POLY-1515356   Highest temperature in Shanghai on December 8?                  weather        11  2026-12-08 12:00     $16.7k  yes
-POLY-1509809   Highest temperature in Milan on December 7?                     weather        11  2026-12-07 12:00     $16.7k  yes
-POLY-1510274   Highest temperature in Dallas on December 7?                    weather        11  2026-12-07 12:00     $16.6k  yes
-POLY-1510278   Highest temperature in Austin on December 7?                    weather        11  2026-12-07 12:00     $16.4k  yes
-POLY-1509883   Highest temperature in Guangzhou on December 7?                 weather        11  2026-12-07 12:00     $16.1k  yes
-POLY-1509810   Highest temperature in Madrid on December 7?                    weather        11  2026-12-07 12:00     $16.0k  yes
-POLY-1496060   Bitcoin price on December 9?                                    crypto_price   11  2026-12-09 17:00     $15.8k  yes
-POLY-1487211   "Avengers: Doomsday" Opening Weekend Box Office (Higher Brack…  box_office      9  2026-12-20 12:00     $15.1k  yes
-POLY-1509888   Highest temperature in Qingdao on December 7?                   weather        11  2026-12-07 12:00     $15.0k  yes
-POLY-1509811   Highest temperature in Taipei on December 7?                    weather        11  2026-12-07 12:00     $14.8k  yes
-POLY-1510706   Highest temperature in Los Angeles on December 7?               weather        11  2026-12-07 12:00     $14.5k  yes
-POLY-1510276   Highest temperature in Miami on December 7?                     weather        11  2026-12-07 12:00     $14.3k  yes
-POLY-1510259   Highest temperature in NYC on December 7?                       weather        11  2026-12-07 12:00     $14.2k  yes
-POLY-1510703   Highest temperature in Toronto on December 7?                   weather        11  2026-12-07 12:00     $14.0k  yes
-POLY-1509912   Lowest temperature in Hong Kong on December 7?                  weather        11  2026-12-07 12:00     $14.0k  yes
-POLY-1366218   Core CPI MoM - November 2026                                    macro           7  2026-12-10 13:30     $13.9k  yes
-POLY-1510279   Highest temperature in Houston on December 7?                   weather        11  2026-12-07 12:00     $13.8k  yes
-POLY-1509645   Donald Trump # Truth Social posts December 8 - December 15, 2…  posts          11  2026-12-15 17:00     $13.8k  yes
+POLY-79932     How many different countries will the US strike in 2026?        other           8  2026-12-31 00:00     $1.74M  yes
+POLY-994486    How many more Millennium Prize Problems will AI solve in 2026?  other           6  2027-01-01 04:59     $1.43M  yes
+POLY-1487974   Elon Musk # tweets December 4 - December 11, 2026?              posts          16  2026-12-11 17:00    $908.4k  yes
+POLY-800884    Nvidia’s Market Cap end of 2026?                                market_cap      7  2026-12-31 23:59    $751.4k  yes
+POLY-1418268   How many GTA VI units sold reported before 2027?                other          15  2027-01-01 04:59    $620.8k  yes
+POLY-102763    How many SpaceX Starship launches reach space in 2026?          weather         8  2026-12-31 00:00    $582.9k  yes
+POLY-1285841   "Avengers: Doomsday" Opening Weekend Box Office                 box_office      6  2026-12-20 12:00    $449.8k  yes
+POLY-1512307   Elon Musk # tweets December 7 - December 9, 2026?               posts           9  2026-12-09 17:00    $316.1k  yes
+POLY-961373    USD x Iranian rials End of December?                            macro           6  2026-12-31 23:59    $293.4k  yes
+POLY-638395    How many cities will Waymo operate in by December 31?           other           7  2026-12-31 23:59    $255.8k  yes
+POLY-1509647   Elon Musk # tweets December 8 - December 15, 2026?              posts          30  2026-12-15 17:00    $168.7k  yes
+POLY-1376034   November Inflation US - Annual                                  macro          12  2026-12-10 13:30    $154.7k  yes
+POLY-688065    GPU rental prices (B200) end of 2026?                           other          10  2026-12-31 23:59    $144.4k  yes
+POLY-1451174   Elon Musk # tweets in December 2026?                            posts          30  2027-01-01 05:00    $139.2k  yes
+POLY-73866     How many people will Trump deport in 2026?                      other          10  2026-12-31 00:00    $136.6k  yes
+POLY-200713    South Korea Annual Inflation 2026                               macro           7  2026-12-31 00:00    $130.8k  yes
+POLY-1487972   Donald Trump # Truth Social posts December 4 - December 11, 2…  posts           7  2026-12-11 17:00    $109.3k  yes
+POLY-688041    GPU rental prices (H100) end of 2026?                           other           7  2026-12-31 23:59     $98.2k  yes
+POLY-580843    Japan 10Y Bond Yield: End of 2026                               macro           7  2026-12-31 00:00     $88.8k  yes
+POLY-148015    What will S&P 500 (SPX) close at end of 2026?                   other           6  2026-12-31 21:00     $81.3k  yes
+POLY-800876    Amazon’s Market Cap end of 2026?                                market_cap      7  2026-12-31 23:59     $79.0k  yes
+POLY-1464214   "The Hunger Games: Sunrise on the Reaping" total domestic gro…  box_office      7  2027-01-01 04:59     $72.0k  yes
+POLY-688063    GPU rental prices (H200) end of 2026?                           other          12  2026-12-31 23:59     $70.9k  yes
+POLY-800930    Alphabet’s Market Cap end of 2026?                              market_cap      7  2026-12-31 23:59     $67.9k  yes
+POLY-580965    Nikkei 225: Close Price End of 2026                             other           8  2026-12-31 00:00     $60.3k  yes
+POLY-1521094   Highest temperature in Hong Kong on December 9?                 weather        11  2026-12-09 12:00     $57.5k  yes
+POLY-1375477   November Inflation US - Monthly                                 macro          10  2026-12-11 04:59     $57.3k  yes
+POLY-800948    Apple’s Market Cap end of 2026?                                 market_cap      7  2026-12-31 23:59     $55.4k  yes
+POLY-1366219   Core CPI YoY - November 2026                                    macro          10  2026-12-10 13:30     $41.0k  yes
+POLY-1521093   Highest temperature in Tokyo on December 9?                     weather        11  2026-12-09 12:00     $38.6k  yes
+POLY-1526684   Elon Musk # tweets December 11 - December 18, 2026?             posts          30  2026-12-18 17:00     $38.4k  yes
+POLY-1521087   Highest temperature in Seoul (Incheon) on December 9?           weather        11  2026-12-09 12:00     $37.1k  yes
+POLY-1382544   Dozen eggs price in November?                                   macro          10  2026-12-11 04:59     $33.9k  yes
+POLY-1460891   University of Michigan Consumer Sentiment - December 2026       macro           7  2026-12-18 06:00     $29.8k  yes
+POLY-1521164   Highest temperature in Guangzhou on December 9?                 weather        11  2026-12-09 12:00     $28.7k  yes
+POLY-1521139   Highest temperature in Busan on December 9?                     weather        11  2026-12-09 12:00     $28.1k  yes
+POLY-1310204   GPU rental prices (A100) end of December 2026?                  other           6  2027-01-01 04:59     $27.3k  yes
+POLY-1310214   GPU rental prices (H200) end of December 2026?                  other           6  2027-01-01 04:59     $27.2k  yes
+POLY-1521089   Highest temperature in Wellington on December 9?                weather        11  2026-12-09 12:00     $27.0k  yes
+POLY-1521118   Highest temperature in Shenzhen on December 9?                  weather        11  2026-12-09 12:00     $25.5k  yes
+POLY-1194192   Micron Q1 adjusted gross margin?                                other           6  2026-12-23 23:00     $25.2k  yes
+POLY-1506980   Bitcoin price on December 11?                                   crypto_price   11  2026-12-11 17:00     $24.9k  yes
+POLY-1496060   Bitcoin price on December 9?                                    crypto_price   11  2026-12-09 17:00     $24.8k  yes
+POLY-1509645   Donald Trump # Truth Social posts December 8 - December 15, 2…  posts          11  2026-12-15 17:00     $24.4k  yes
+POLY-1487211   "Avengers: Doomsday" Opening Weekend Box Office (Higher Brack…  box_office      9  2026-12-20 12:00     $23.1k  yes
+POLY-1366218   Core CPI MoM - November 2026                                    macro           7  2026-12-10 13:30     $22.1k  yes
+POLY-1310425   GPU rental prices (B200) end of 2026? (Higher Strikes)          other           6  2027-01-01 04:59     $21.2k  yes
+POLY-1521099   Highest temperature in Taipei on December 9?                    weather        11  2026-12-09 12:00     $20.7k  yes
+POLY-1521095   Highest temperature in Shanghai on December 9?                  weather        11  2026-12-09 12:00     $20.4k  yes
+POLY-1310205   GPU rental prices (H100) end of December 2026?                  other           6  2027-01-01 04:59     $19.9k  yes
+POLY-1501348   Bitcoin price on December 10?                                   crypto_price   11  2026-12-10 17:00     $17.7k  yes
+POLY-1521091   Highest temperature in Munich on December 9?                    weather        11  2026-12-09 12:00     $17.5k  yes
+POLY-1521148   Highest temperature in Helsinki on December 9?                  weather        11  2026-12-09 12:00     $16.5k  yes
+POLY-1521078   Highest temperature in Paris on December 9?                     weather        11  2026-12-09 12:00     $16.5k  yes
+POLY-1521015   Highest temperature in Warsaw on December 9?                    weather        11  2026-12-09 12:00     $16.4k  yes
+POLY-1310424   GPU rental prices (RTX 6000) end of December 2026?              other           6  2027-01-01 04:59     $15.7k  yes
+POLY-1521098   Highest temperature in Madrid on December 9?                    weather        11  2026-12-09 12:00     $15.1k  yes
+POLY-1521077   Highest temperature in London on December 9?                    weather        11  2026-12-09 12:00     $14.8k  yes
+POLY-1498304   # of views of next MrBeast Gaming video on week 1?              other           8  2026-12-15 04:59     $14.7k  yes
+POLY-1304255   OpenAI’s valuation end of December 2026?                        market_cap      9  2026-12-31 17:00     $14.5k  yes
+POLY-1304252   SpaceX’s Market Cap end of December 2026?                       market_cap      7  2026-12-31 17:00     $14.3k  yes
+POLY-1521557   Highest temperature in Chicago on December 9?                   weather        11  2026-12-09 12:00     $14.2k  yes
+POLY-1521128   Highest temperature in Moscow on December 9?                    weather        11  2026-12-09 12:00     $14.1k  yes
+POLY-1521090   Highest temperature in Lucknow on December 9?                   weather        11  2026-12-09 12:00     $13.8k  yes
+POLY-1521109   Highest temperature in Wuhan on December 9?                     weather        11  2026-12-09 12:00     $13.4k  yes
+POLY-1521546   Highest temperature in Dallas on December 9?                    weather        11  2026-12-09 12:00     $13.4k  yes
+POLY-1521097   Highest temperature in Milan on December 9?                     weather        11  2026-12-09 12:00     $13.4k  yes
 POLY-1353399   "Godzilla Minus Zero" total domestic gross by December 15?      box_office      7  2026-12-16 04:59     $13.4k  yes
-POLY-1509808   Highest temperature in Singapore on December 7?                 weather        11  2026-12-07 12:00     $13.2k  yes
-POLY-1515350   Highest temperature in Wellington on December 8?                weather        11  2026-12-08 12:00     $12.9k  yes
-POLY-1509832   Highest temperature in Shenzhen on December 7?                  weather        11  2026-12-07 12:00     $12.8k  yes
-POLY-1484737   Solana price on December 7?                                     crypto_price   11  2026-12-07 17:00     $12.7k  yes
-POLY-1501348   Bitcoin price on December 10?                                   crypto_price   11  2026-12-10 17:00     $12.7k  yes
-POLY-1515354   Highest temperature in Tokyo on December 8?                     weather        11  2026-12-08 12:00     $12.4k  yes
-POLY-1509792   Highest temperature in Lucknow on December 7?                   weather        11  2026-12-07 12:00     $11.8k  yes
-POLY-1512307   Elon Musk # tweets December 7 - December 9, 2026?               posts          10  2026-12-09 17:00     $11.7k  yes
-POLY-1510708   Highest temperature in Mexico City on December 7?               weather        11  2026-12-07 12:00     $11.1k  yes
-POLY-1515362   Highest temperature in Chongqing on December 8?                 weather        11  2026-12-08 12:00     $11.1k  yes
-POLY-1509867   Highest temperature in Kuala Lumpur on December 7?              weather        11  2026-12-07 12:00     $11.1k  yes
-POLY-1509697   Highest temperature in Warsaw on December 7?                    weather        11  2026-12-07 12:00     $11.0k  yes
-POLY-1510277   Highest temperature in Chicago on December 7?                   weather        11  2026-12-07 12:00     $11.0k  yes
-POLY-1509783   Highest temperature in Ankara on December 7?                    weather        11  2026-12-07 12:00     $10.9k  yes
-POLY-1515406   Highest temperature in Amsterdam on December 8?                 weather        11  2026-12-08 12:00     $10.8k  yes
-POLY-1515351   Highest temperature in Lucknow on December 8?                   weather        11  2026-12-08 12:00     $10.6k  yes
-POLY-1515348   Highest temperature in Seoul (Incheon) on December 8?           weather        11  2026-12-08 12:00     $10.2k  yes
-POLY-1506980   Bitcoin price on December 11?                                   crypto_price   11  2026-12-11 17:00      $9.9k  yes
-POLY-1515358   Highest temperature in Milan on December 8?                     weather        11  2026-12-08 12:00      $9.8k  yes
-POLY-1515851   Highest temperature in NYC on December 8?                       weather        11  2026-12-08 12:00      $9.8k  yes
-POLY-1515367   Highest temperature in Beijing on December 8?                   weather        11  2026-12-08 12:00      $9.6k  yes
-POLY-1515338   Highest temperature in London on December 8?                    weather        11  2026-12-08 12:00      $9.4k  yes
-POLY-1515411   Highest temperature in Helsinki on December 8?                  weather        11  2026-12-08 12:00      $9.4k  yes
-POLY-1510707   Highest temperature in San Francisco on December 7?             weather        11  2026-12-07 12:00      $9.0k  yes
-POLY-1515371   Highest temperature in Wuhan on December 8?                     weather        11  2026-12-08 12:00      $9.0k  yes
+POLY-1521100   Highest temperature in Chongqing on December 9?                 weather        11  2026-12-09 12:00     $12.9k  yes
+POLY-1521556   Highest temperature in Miami on December 9?                     weather        11  2026-12-09 12:00     $12.5k  yes
+POLY-1521558   Highest temperature in Austin on December 9?                    weather        11  2026-12-09 12:00     $12.2k  yes
+POLY-1512237   Bitcoin price on December 12?                                   crypto_price   11  2026-12-12 17:00     $12.0k  yes
+POLY-1521559   Highest temperature in Houston on December 9?                   weather        11  2026-12-09 12:00     $11.8k  yes
+POLY-1304254   Meta’s Market Cap end of December 2026?                         market_cap      7  2026-12-31 17:00     $10.9k  yes
+POLY-1521143   Highest temperature in Amsterdam on December 9?                 weather        11  2026-12-09 12:00     $10.8k  yes
+POLY-1526850   Highest temperature in Munich on December 10?                   weather        11  2026-12-10 12:00     $10.2k  yes
+POLY-1522043   Highest temperature in Los Angeles on December 9?               weather        11  2026-12-09 12:00     $10.1k  yes
+POLY-1521543   Highest temperature in NYC on December 9?                       weather        11  2026-12-09 12:00     $10.1k  yes
+POLY-1496064   Ethereum price on December 9?                                   crypto_price   11  2026-12-09 17:00     $10.0k  yes
+POLY-1522040   Highest temperature in Toronto on December 9?                   weather        11  2026-12-09 12:00      $9.4k  yes
+POLY-1523731   Elon Musk # tweets December 10 - December 12, 2026?             posts          10  2026-12-12 17:00      $9.4k  yes
+POLY-1517887   Bitcoin price on December 13?                                   crypto_price   11  2026-12-13 17:00      $9.2k  yes
+POLY-1501349   Ethereum price on December 10?                                  crypto_price   11  2026-12-10 17:00      $9.1k  yes
+POLY-1521104   Highest temperature in Beijing on December 9?                   weather        11  2026-12-09 12:00      $9.1k  yes
 POLY-1460858   Core PCE YoY - November 2026                                    macro           7  2026-12-23 13:30      $8.9k  yes
-POLY-1515352   Highest temperature in Munich on December 8?                    weather        11  2026-12-08 12:00      $8.9k  yes
-POLY-1515355   Highest temperature in Hong Kong on December 8?                 weather        11  2026-12-08 12:00      $8.8k  yes
-POLY-1495596   Serbia Presidential Election First Round: Saičić Vote Share?    other           7  2026-12-27 23:59      $8.7k  yes
-POLY-1515339   Highest temperature in Paris on December 8?                     weather        11  2026-12-08 12:00      $8.3k  yes
-POLY-1515401   Highest temperature in Busan on December 8?                     weather        11  2026-12-08 12:00      $8.2k  yes
-POLY-1510702   Highest temperature in Buenos Aires on December 7?              weather        11  2026-12-07 12:00      $8.1k  yes
-POLY-1460857   Core PCE MoM - November 2026                                    macro           7  2026-12-23 13:30      $8.0k  yes
-POLY-1515359   Highest temperature in Madrid on December 8?                    weather        11  2026-12-08 12:00      $7.4k  yes
-POLY-1491720   How many of the 6 Canadian federal by-elections on December 7…  other           7  2026-12-08 04:59      $7.4k  yes
-POLY-1512237   Bitcoin price on December 12?                                   crypto_price   11  2026-12-12 17:00      $6.9k  yes
-POLY-1515381   Highest temperature in Shenzhen on December 8?                  weather        11  2026-12-08 12:00      $6.8k  yes
-POLY-1515864   Highest temperature in Miami on December 8?                     weather        11  2026-12-08 12:00      $6.8k  yes
-POLY-1496064   Ethereum price on December 9?                                   crypto_price   11  2026-12-09 17:00      $6.5k  yes
-POLY-1515353   Highest temperature in Tel Aviv on December 8?                  weather        11  2026-12-08 12:00      $6.4k  yes
-POLY-1509842   Highest temperature in Moscow on December 7?                    weather        11  2026-12-07 12:00      $6.1k  yes
-POLY-1515360   Highest temperature in Taipei on December 8?                    weather        11  2026-12-08 12:00      $6.0k  yes
-POLY-1516331   Highest temperature in Toronto on December 8?                   weather        11  2026-12-08 12:00      $6.0k  yes
-POLY-1509872   Highest temperature in Jeddah on December 7?                    weather        11  2026-12-07 12:00      $5.9k  yes
-POLY-1509893   Highest temperature in Karachi on December 7?                   weather        11  2026-12-07 12:00      $5.4k  yes
-POLY-1515431   Highest temperature in Guangzhou on December 8?                 weather        11  2026-12-08 12:00      $5.4k  yes
-POLY-1491824   Sarawak State Election: GPS # of seats?                         other           6  2026-12-13 04:59      $5.4k  yes
-POLY-1506983   Ethereum price on December 11?                                  crypto_price   11  2026-12-11 17:00      $4.8k  yes
-POLY-1515391   Highest temperature in Moscow on December 8?                    weather        11  2026-12-08 12:00      $4.7k  yes
-POLY-1515854   Highest temperature in Dallas on December 8?                    weather        11  2026-12-08 12:00      $4.6k  yes
-POLY-1515867   Highest temperature in Houston on December 8?                   weather        11  2026-12-08 12:00      $4.6k  yes
-POLY-1515863   Highest temperature in Atlanta on December 8?                   weather        11  2026-12-08 12:00      $4.4k  yes
-POLY-1515299   Highest temperature in Warsaw on December 8?                    weather        11  2026-12-08 12:00      $4.3k  yes
-POLY-1509899   Highest temperature in Manila on December 7?                    weather        11  2026-12-07 12:00      $4.2k  yes
-POLY-1484739   XRP price on December 7?                                        crypto_price   11  2026-12-07 17:00      $4.1k  yes
-POLY-1515357   Highest temperature in Singapore on December 8?                 weather        11  2026-12-08 12:00      $3.8k  yes
-POLY-1516336   Highest temperature in Mexico City on December 8?               weather        11  2026-12-08 12:00      $3.7k  yes
-POLY-1515865   Highest temperature in Chicago on December 8?                   weather        11  2026-12-08 12:00      $3.7k  yes
-POLY-1506513   How many 5.5 or above earthquakes worldwide December 7 - Dece…  weather         9  2026-12-13 23:59      $3.7k  yes
-POLY-1510705   Highest temperature in Denver on December 7?                    weather        11  2026-12-07 12:00      $3.6k  yes
-POLY-1515443   Highest temperature in Karachi on December 8?                   weather        11  2026-12-08 12:00      $3.4k  yes
-POLY-1515376   Highest temperature in Chengdu on December 8?                   weather        11  2026-12-08 12:00      $3.3k  yes
-POLY-1515866   Highest temperature in Austin on December 8?                    weather        11  2026-12-08 12:00      $3.3k  yes
-POLY-1501349   Ethereum price on December 10?                                  crypto_price   11  2026-12-10 17:00      $3.3k  yes
-POLY-1516321   Highest temperature in Sao Paulo on December 8?                 weather        11  2026-12-08 12:00      $3.3k  yes
-POLY-1510704   Highest temperature in Seattle on December 7?                   weather        11  2026-12-07 12:00      $3.0k  yes
-POLY-1516334   Highest temperature in Los Angeles on December 8?               weather        11  2026-12-08 12:00      $2.8k  yes
-POLY-1509846   Highest temperature in Istanbul on December 7?                  weather        11  2026-12-07 12:00      $2.8k  yes
-POLY-1516322   Highest temperature in Buenos Aires on December 8?              weather        11  2026-12-08 12:00      $2.6k  yes
-POLY-1515448   Highest temperature in Manila on December 8?                    weather        11  2026-12-08 12:00      $2.3k  yes
-POLY-1510693   Highest temperature in Sao Paulo on December 7?                 weather        11  2026-12-07 12:00      $2.2k  yes
-POLY-1516335   Highest temperature in San Francisco on December 8?             weather        11  2026-12-08 12:00      $2.2k  yes
-POLY-1515416   Highest temperature in Kuala Lumpur on December 8?              weather        11  2026-12-08 12:00      $2.2k  yes
-POLY-1515421   Highest temperature in Jeddah on December 8?                    weather        11  2026-12-08 12:00      $2.0k  yes
-POLY-1515349   Highest temperature in Ankara on December 8?                    weather        11  2026-12-08 12:00      $2.0k  yes
-POLY-1506514   How many 6.5 or above earthquakes worldwide December 7 - Dece…  weather         7  2026-12-13 23:59      $1.9k  yes
-POLY-1517890   Ethereum price on December 13?                                  crypto_price   11  2026-12-13 17:00      $1.7k  yes
-POLY-1502340   Trump approval rating on December 11?                           other           6  2026-12-12 04:59      $1.6k  yes
-POLY-1515437   Highest temperature in Qingdao on December 8?                   weather        11  2026-12-08 12:00      $1.3k  yes
-POLY-1505942   "Mr. Irrelevant" Opening Weekend Box Office                     box_office      7  2026-12-27 12:00      $1.2k  yes
-POLY-1515396   Highest temperature in Istanbul on December 8?                  weather        11  2026-12-08 12:00      $1.2k  yes
-POLY-1508487   "The Angry Birds Movie 3" 5-Day Opening Weekend Box Office      box_office      7  2026-12-27 12:00      $1.1k  yes
-POLY-1509901   Lowest temperature in Wellington on December 7?                 weather        11  2026-12-07 12:00       $673  yes
-POLY-1510709   Highest temperature in Panama City on December 7?               weather        11  2026-12-07 12:00       $567  yes
-POLY-1515426   Highest temperature in Cape Town on December 8?                 weather        11  2026-12-08 12:00       $327  yes
-POLY-1516337   Highest temperature in Panama City on December 8?               weather        11  2026-12-08 12:00       $303  yes
-POLY-1517887   Bitcoin price on December 13?                                   crypto_price   11  2026-12-13 17:00       $154  yes
-POLY-1512239   Ethereum price on December 12?                                  crypto_price   11  2026-12-12 17:00       $151  yes
+POLY-1527214   Highest temperature in Miami on December 10?                    weather        11  2026-12-10 12:00      $8.9k  yes
+POLY-1506983   Ethereum price on December 11?                                  crypto_price   11  2026-12-11 17:00      $8.9k  yes
+POLY-1495596   Serbia Presidential Election First Round: Saičić Vote Share?    other           7  2026-12-27 23:59      $8.9k  yes
+POLY-1527287   Highest temperature in Dallas on December 10?                   weather        11  2026-12-10 12:00      $8.6k  yes
+POLY-1523163   How many gifts will Santa deliver in 2026?                      other           7  2026-12-26 04:59      $8.5k  yes
+POLY-1460857   Core PCE MoM - November 2026                                    macro           7  2026-12-23 13:30      $8.2k  yes
+POLY-1521555   Highest temperature in Atlanta on December 9?                   weather        11  2026-12-09 12:00      $8.1k  yes
+POLY-1521096   Highest temperature in Singapore on December 9?                 weather        11  2026-12-09 12:00      $7.7k  yes
+POLY-1522045   Highest temperature in Mexico City on December 9?               weather        11  2026-12-09 12:00      $7.3k  yes
+POLY-581100    USD/JPY: Close Price End of 2026                                other           6  2026-12-31 00:00      $7.3k  yes
+POLY-1521174   Lowest temperature in Tokyo on December 9?                      weather        11  2026-12-09 12:00      $7.2k  yes
+POLY-1526897   Highest temperature in Amsterdam on December 10?                weather        11  2026-12-10 12:00      $7.2k  yes
+POLY-1526852   Highest temperature in Tokyo on December 10?                    weather        11  2026-12-10 12:00      $7.0k  yes
+POLY-1526858   Highest temperature in Taipei on December 10?                   weather        11  2026-12-10 12:00      $6.8k  yes
+POLY-1526849   Highest temperature in Lucknow on December 10?                  weather        11  2026-12-10 12:00      $6.8k  yes
+POLY-1526846   Highest temperature in Wellington on December 10?               weather        11  2026-12-10 12:00      $6.7k  yes
+POLY-1526831   Highest temperature in Seoul (Incheon) on December 10?          weather        11  2026-12-10 12:00      $6.5k  yes
+POLY-1522031   Highest temperature in Buenos Aires on December 9?              weather        11  2026-12-09 12:00      $6.5k  yes
+POLY-1527759   Highest temperature in Los Angeles on December 10?              weather        11  2026-12-10 12:00      $6.4k  yes
+POLY-1526819   Highest temperature in London on December 10?                   weather        11  2026-12-10 12:00      $6.3k  yes
+POLY-1491824   Sarawak State Election: GPS # of seats?                         other           6  2026-12-13 04:59      $5.9k  yes
+POLY-1506513   How many 5.5 or above earthquakes worldwide December 7 - Dece…  weather         9  2026-12-13 23:59      $5.9k  yes
+POLY-1526854   Highest temperature in Shanghai on December 10?                 weather        11  2026-12-10 12:00      $5.9k  yes
+POLY-1522030   Highest temperature in Sao Paulo on December 9?                 weather        11  2026-12-09 12:00      $5.5k  yes
+POLY-1523639   Bitcoin price on December 14?                                   crypto_price   11  2026-12-14 17:00      $5.4k  yes
+POLY-1521170   Highest temperature in Manila on December 9?                    weather        11  2026-12-09 12:00      $5.3k  yes
+POLY-1527213   Highest temperature in Atlanta on December 10?                  weather        11  2026-12-10 12:00      $5.1k  yes
+POLY-1527216   Highest temperature in Austin on December 10?                   weather        11  2026-12-10 12:00      $5.0k  yes
+POLY-1521088   Highest temperature in Ankara on December 9?                    weather        11  2026-12-09 12:00      $4.9k  yes
+POLY-1521172   Lowest temperature in Wellington on December 9?                 weather        11  2026-12-09 12:00      $4.9k  yes
+POLY-1521092   Highest temperature in Tel Aviv on December 9?                  weather        11  2026-12-09 12:00      $4.8k  yes
+POLY-1526859   Highest temperature in Chongqing on December 10?                weather        11  2026-12-10 12:00      $4.8k  yes
+POLY-1526857   Highest temperature in Madrid on December 10?                   weather        11  2026-12-10 12:00      $4.7k  yes
+POLY-1517890   Ethereum price on December 13?                                  crypto_price   11  2026-12-13 17:00      $4.7k  yes
+POLY-1526864   Highest temperature in Wuhan on December 10?                    weather        11  2026-12-10 12:00      $4.7k  yes
+POLY-1522044   Highest temperature in San Francisco on December 9?             weather        11  2026-12-09 12:00      $4.7k  yes
+POLY-1526841   Highest temperature in Ankara on December 10?                   weather        11  2026-12-10 12:00      $4.6k  yes
+POLY-1521159   Highest temperature in Jeddah on December 9?                    weather        11  2026-12-09 12:00      $4.5k  yes
+POLY-1526824   Highest temperature in Paris on December 10?                    weather        11  2026-12-10 12:00      $4.4k  yes
+POLY-1527217   Highest temperature in Houston on December 10?                  weather        11  2026-12-10 12:00      $4.4k  yes
+POLY-1488809   Elon Musk Net Worth on December 31, 2026?                       macro           7  2027-01-01 04:59      $4.3k  yes
+POLY-1526856   Highest temperature in Milan on December 10?                    weather        11  2026-12-10 12:00      $4.2k  yes
+POLY-1502340   Trump approval rating on December 11?                           other           6  2026-12-12 04:59      $4.2k  yes
+POLY-1521114   Highest temperature in Chengdu on December 9?                   weather        11  2026-12-09 12:00      $4.0k  yes
+POLY-1526853   Highest temperature in Hong Kong on December 10?                weather        11  2026-12-10 12:00      $3.9k  yes
+POLY-1527276   Highest temperature in NYC on December 10?                      weather        11  2026-12-10 12:00      $3.8k  yes
+POLY-1526902   Highest temperature in Helsinki on December 10?                 weather        11  2026-12-10 12:00      $3.8k  yes
+POLY-1521168   Highest temperature in Karachi on December 9?                   weather        11  2026-12-09 12:00      $3.8k  yes
+POLY-1526892   Highest temperature in Busan on December 10?                    weather        11  2026-12-10 12:00      $3.6k  yes
+POLY-1526915   Highest temperature in Manila on December 10?                   weather        11  2026-12-10 12:00      $3.6k  yes
+POLY-1526682   Donald Trump # Truth Social posts December 11 - December 18, …  posts          11  2026-12-18 17:00      $3.5k  yes
+POLY-1490818   "Dune: Part Three" + "Avengers: Doomsday" Combined Opening We…  box_office      7  2026-12-20 12:00      $3.4k  yes
+POLY-1521177   Lowest temperature in Shanghai on December 9?                   weather        11  2026-12-09 12:00      $3.3k  yes
+POLY-1512239   Ethereum price on December 12?                                  crypto_price   11  2026-12-12 17:00      $3.1k  yes
+POLY-1506514   How many 6.5 or above earthquakes worldwide December 7 - Dece…  weather         7  2026-12-13 23:59      $3.1k  yes
+POLY-1521166   Highest temperature in Qingdao on December 9?                   weather        11  2026-12-09 12:00      $3.1k  yes
+POLY-1521167   Lowest temperature in Paris on December 9?                      weather        11  2026-12-09 12:00      $3.0k  yes
+POLY-1526907   Highest temperature in Jeddah on December 10?                   weather        11  2026-12-10 12:00      $3.0k  yes
+POLY-1521154   Highest temperature in Kuala Lumpur on December 9?              weather        11  2026-12-09 12:00      $2.9k  yes
+POLY-1526873   Highest temperature in Shenzhen on December 10?                 weather        11  2026-12-10 12:00      $2.9k  yes
+POLY-1526912   Highest temperature in Qingdao on December 10?                  weather        11  2026-12-10 12:00      $2.9k  yes
+POLY-1505942   "Mr. Irrelevant" Opening Weekend Box Office                     box_office      7  2026-12-27 12:00      $2.7k  yes
+POLY-1521133   Highest temperature in Istanbul on December 9?                  weather        11  2026-12-09 12:00      $2.6k  yes
+POLY-1527215   Highest temperature in Chicago on December 10?                  weather        11  2026-12-10 12:00      $2.5k  yes
+POLY-1521163   Highest temperature in Cape Town on December 9?                 weather        11  2026-12-09 12:00      $2.5k  yes
+POLY-1526913   Highest temperature in Karachi on December 10?                  weather        11  2026-12-10 12:00      $2.5k  yes
+POLY-1526851   Highest temperature in Tel Aviv on December 10?                 weather        11  2026-12-10 12:00      $2.5k  yes
+POLY-1526910   Highest temperature in Guangzhou on December 10?                weather        11  2026-12-10 12:00      $2.5k  yes
+POLY-1521493   Lowest temperature in Miami on December 9?                      weather        11  2026-12-09 12:00      $2.4k  yes
+POLY-1527760   Highest temperature in San Francisco on December 10?            weather        11  2026-12-10 12:00      $2.4k  yes
+POLY-1523641   Ethereum price on December 14?                                  crypto_price   11  2026-12-14 17:00      $2.2k  yes
+POLY-1526868   Highest temperature in Chengdu on December 10?                  weather        11  2026-12-10 12:00      $2.1k  yes
+POLY-1526882   Highest temperature in Moscow on December 10?                   weather        11  2026-12-10 12:00      $2.0k  yes
+POLY-1526860   Highest temperature in Beijing on December 10?                  weather        11  2026-12-10 12:00      $1.9k  yes
+POLY-1496066   Solana price on December 9?                                     crypto_price   11  2026-12-09 17:00      $1.9k  yes
+POLY-1523635   "Zero A.D." Opening Weekend Box Office?                         box_office      7  2026-12-13 12:00      $1.8k  yes
+POLY-1522041   Highest temperature in Seattle on December 9?                   weather        11  2026-12-09 12:00      $1.6k  yes
+POLY-1526746   Highest temperature in Warsaw on December 10?                   weather        11  2026-12-10 12:00      $1.3k  yes
+POLY-1527756   Highest temperature in Toronto on December 10?                  weather        11  2026-12-10 12:00      $1.2k  yes
+POLY-1527761   Highest temperature in Mexico City on December 10?              weather        11  2026-12-10 12:00      $1.2k  yes
+POLY-1526906   Highest temperature in Kuala Lumpur on December 10?             weather        11  2026-12-10 12:00      $1.2k  yes
+POLY-1526855   Highest temperature in Singapore on December 10?                weather        11  2026-12-10 12:00      $1.2k  yes
+POLY-1526919   Lowest temperature in Tokyo on December 10?                     weather        11  2026-12-10 12:00      $1.1k  yes
+POLY-1523645   XRP price on December 14?                                       crypto_price   11  2026-12-14 17:00      $1.1k  yes
+POLY-1522042   Highest temperature in Denver on December 9?                    weather        11  2026-12-09 12:00      $1.1k  yes
+POLY-1501399   XRP price on December 10?                                       crypto_price   11  2026-12-10 17:00      $1.0k  yes
+POLY-1526911   Lowest temperature in Paris on December 10?                     weather        11  2026-12-10 12:00       $905  yes
+POLY-1527755   Highest temperature in Buenos Aires on December 10?             weather        11  2026-12-10 12:00       $894  yes
+POLY-1527754   Highest temperature in Sao Paulo on December 10?                weather        11  2026-12-10 12:00       $724  yes
+POLY-1529425   Ethereum price on December 15?                                  crypto_price   11  2026-12-15 17:00       $646  yes
+POLY-1506987   XRP price on December 11?                                       crypto_price   11  2026-12-11 17:00       $645  yes
+POLY-1512241   Solana price on December 12?                                    crypto_price   11  2026-12-12 17:00       $606  yes
+POLY-1522046   Highest temperature in Panama City on December 9?               weather        11  2026-12-09 12:00       $597  yes
+POLY-1501382   Solana price on December 10?                                    crypto_price   11  2026-12-10 17:00       $561  yes
+POLY-1506985   Solana price on December 11?                                    crypto_price   11  2026-12-11 17:00       $355  yes
+POLY-1512243   XRP price on December 12?                                       crypto_price   11  2026-12-12 17:00       $100  yes
+POLY-1482301   Bitcoin green days week of December 14?                         other           8  2026-12-21 00:00        $82  yes
 
-accepted 143 live numeric ladders (of 8382 events listed, 3942 closing within 21 days, 974 fetched)
-by kind: {"posts":8,"box_office":5,"crypto_price":16,"macro":9,"weather":99,"other":6}
-every bracket has its marketIdHash: 143 of 143
-rejected: 3799 {"sports-game-lines":2968,"unparseable-label":632,"not-a-ladder":31,"prices-not-a-distribution":126,"already-resolved":4,"too-few-open-brackets":20,"cumulative-thresholds":17,"not-adjacent":1}
-took 289 s; wrote data/catalogue.json
+accepted 184 live numeric ladders (of 8468 events listed, 5119 closing within 24 days, 2095 fetched)
+by kind: {"posts":9,"box_office":7,"market_cap":7,"crypto_price":21,"macro":13,"weather":103,"other":24}
+every bracket has its marketIdHash: 184 of 184
+rejected: 4935 {"sports-game-lines":3024,"unparseable-label":1011,"cumulative-thresholds":39,"already-resolved":192,"not-a-ladder":492,"prices-not-a-distribution":117,"too-few-open-brackets":35,"not-adjacent":21,"mixed-units":2,"threshold-question":2}
+took 589 s; wrote ../../../AppData/Local/Temp/claude/s/767658119557/scratchpad/cat/catalogue.json

@@ -5,7 +5,7 @@ import { priceApi, toResponse } from '@/server/service';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const REFRESH_AFTER_SEC = 20;
+const REFRESH_AFTER_SEC = 45;
 
 export async function GET(req: Request): Promise<Response> {
   const t0 = performance.now();

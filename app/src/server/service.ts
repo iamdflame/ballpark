@@ -73,9 +73,9 @@ export function priceApi(): State {
 
 /** The number questions at the source that are still open at `after` (unix seconds), the most traded first. */
 export function openQuestions(after: number): string[] {
-  const all = (catalogueJson as unknown as { markets: { eventId: string; closeTs: number; jupiterVolumeUsd: number | null }[] }).markets;
+  const all = (catalogueJson as unknown as { markets: { eventId: string; title: string; closeTs: number; jupiterVolumeUsd: number | null }[] }).markets;
   return all
-    .filter((m) => m.closeTs > after)
+    .filter((m) => m.closeTs > after && !/^(high|low)est temperature|strike|deport/i.test(m.title)) // daily weather would bury the rest; war and deportations are not for play
     .sort((a, b) => (b.jupiterVolumeUsd ?? 0) - (a.jupiterVolumeUsd ?? 0))
     .slice(0, 48)
     .map((m) => m.eventId);

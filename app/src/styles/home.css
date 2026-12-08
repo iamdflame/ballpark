@@ -148,6 +148,7 @@
 .is-pay .fig { color: var(--flood); }
 .board:has(input[value='posts']:checked) li:not([data-kind='posts']),
 .board:has(input[value='film']:checked) li:not([data-kind='film']),
+.board:has(input[value='companies']:checked) li:not([data-kind='companies']),
 .board:has(input[value='crypto']:checked) li:not([data-kind='crypto']),
 .board:has(input[value='economy']:checked) li:not([data-kind='economy']),
 .board:has(input[value='earth']:checked) li:not([data-kind='earth']),
@@ -294,3 +295,8 @@
   .latest a { padding: 8px 0 8px 12px; }
   .latest + .markets { padding-top: 26px; }
 }
+/* On a phone the film grain over the whole screen is all but invisible, and blending it again on every frame was most of
+   what kept a slow one busy. */
+@media (max-width: 699px) { body::before { display: none; } }
+/* figures roll under your own hand; before that, on a phone, a price that moves by itself just changes */
+@media (max-width: 699px) { .hero:not([data-moved]) .bp-strip { transition: none; } }

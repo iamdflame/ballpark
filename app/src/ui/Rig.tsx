@@ -18,6 +18,7 @@ export function Rig({ market }: { market: UiMarket }) {
   const [at, setAt] = useState<RangeIdx>(first);
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const near = useSeen(box, '700px 0px 700px 0px');
   const seen = useSeen(box);
   const on = useRef(0);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -33,7 +34,7 @@ export function Rig({ market }: { market: UiMarket }) {
   }, []);
 
   const geo = useMemo(() => {
-    if (!size.w) return null;
+    if (!size.w || !near) return null; // hundreds of prices are worked out when someone is on their way
     const axis = 34;
     const field = Math.round(size.h * 0.24);
     const c = FloodlightField.curve(fm, size.w, field, 2);
@@ -47,7 +48,7 @@ export function Rig({ market }: { market: UiMarket }) {
         lamps.push({ i, j, x: (c.L[i]! + c.R[j]!) / 2, y: top - gap - (j - i) * rise, p: r.chance, sold: r.sold });
       }
     return { c, top, field, lamps, radius: Math.max(1.7, Math.min(5.2, size.w / n / 7.4)) };
-  }, [size, fm, n, probs]);
+  }, [size, near, fm, n, probs]);
 
   const draw = useCallback(() => {
     const el = canvas.current;
@@ -191,7 +192,7 @@ export function Rig({ market }: { market: UiMarket }) {
   const text = rangeText(market.ladder, at[0], at[1]);
   const href = `/m/${market.slug}#r=${at[0]}-${at[1]}`;
   return (
-    <section className="rig" aria-labelledby="rigTitle">
+    <section className="rig" id="rig" aria-labelledby="rigTitle">
       <div className="rig-say">
         <h2 id="rigTitle">
           <span className="fig">{all}</span> ranges. One&nbsp;pool.

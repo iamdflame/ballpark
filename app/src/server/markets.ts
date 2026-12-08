@@ -7,15 +7,25 @@ import { openQuestions, priceApi } from './service.ts';
 /** The ladders Ballpark lists first, in the order the home page shows them. */
 export const FEATURED = [
   'POLY-1509647', // Elon Musk posts, Dec 8–15
-  'POLY-1512237', // Bitcoin, Dec 12
+  'POLY-800884', // Nvidia's value, end of 2026
   'POLY-1285841', // Avengers: Doomsday opening weekend
-  'POLY-1460891', // US consumer sentiment, December
+  'POLY-1523639', // Bitcoin, Dec 14
   'POLY-1509645', // Trump posts, Dec 8–15
-  'POLY-1506513', // Earthquakes of 5.5+, Dec 7–13
+  'POLY-1418268', // GTA VI copies sold, before 2027
+  'POLY-102763', // Starship launches, 2026
+  'POLY-1304255', // OpenAI's value, end of 2026
+  'POLY-1526684', // Elon Musk posts, Dec 11–18
+  'POLY-1304252', // SpaceX's value, end of 2026
+  'POLY-688041', // the rental price of an H100, end of 2026
   'POLY-1376034', // US inflation, November
-  'POLY-1487974', // Elon Musk posts, Dec 4–11
-  'POLY-1460858', // US core PCE, November
-  'POLY-1194192', // Micron gross margin, Q1
+  'POLY-148015', // S&P 500, end of 2026
+  'POLY-1498304', // MrBeast Gaming's next video
+  'POLY-1464214', // The Hunger Games, US gross by Dec 31
+  'POLY-1523163', // Santa's gifts, 2026
+  'POLY-1488809', // Elon Musk's net worth, Dec 31
+  'POLY-638395', // Waymo cities, Dec 31
+  'POLY-1460891', // US consumer sentiment, December
+  'POLY-800948', // Apple's value, end of 2026
 ] as const;
 
 /** Shown only when every bracket's chance is within 1.5 points of the source's own price. */
@@ -55,13 +65,17 @@ export async function loadMarkets(): Promise<MarketList> {
       .map((m) => ({ ...m, market: null }));
   }
   const order = (m: UiMarket): number => { const i = (FEATURED as readonly string[]).indexOf(m.eventId); return i < 0 ? FEATURED.length : i; };
-  const all = withUniqueSlugs([...open.sort((a, b) => order(a) - order(b)), ...upcoming, ...closed]);
+  const all = withUniqueSlugs([...open.sort((a, b) => order(a) - order(b) || (b.sourceVolumeUsd ?? 0) - (a.sourceVolumeUsd ?? 0)), ...upcoming, ...closed]);
   return { markets: all.filter((m) => m.closeTs > now), closed: all.filter((m) => m.closeTs <= now), at };
 }
 
-/** The whole board: Ballpark's own markets, then every other number question on Jupiter Prediction worth showing. */
+/** Enough pools to fill a board: past this, only questions that can be traded are on it. */
+const FULL_BOARD = 20;
+
+/** The whole board: Ballpark's own markets and, while there are few, the number questions at the source it would list next. */
 export async function loadBoard(): Promise<MarketList> {
   const list = await loadMarkets();
+  if (list.markets.filter((m) => m.market).length >= FULL_BOARD) return list;
   const now = list.at / 1000;
   const have = new Set([...list.markets, ...list.closed].map((m) => m.eventId));
   const ids = openQuestions(now + HOUR).filter((id) => !have.has(id));

@@ -80,7 +80,7 @@ const RULES: Rule[] = [
     const s = span(m[1]!, m[2]!, m[3]!, m[4]!);
     return { slug: `trump-posts-${s.slug}`, title: `How many times will Donald Trump post on Truth Social, ${s.long}?`, short: `Trump posts, ${s.tight}`, noun: 'posts', axis: 'posts', art: 'stands' };
   }],
-  [/^["“](.+?)["”] Opening Weekend Box Office( \(Higher Brackets\))?$/i, (m) => ({
+  [/^["“](.+?)["”] Opening Weekend Box Office\??( \(Higher Brackets\))?$/i, (m) => ({
     slug: `${slugify(m[1]!)}-opening${m[2] ? '-higher' : ''}`, title: `How much will ${m[1]} make on its opening weekend?`, short: `${m[1]} opening weekend`, noun: '', axis: 'opening weekend', art: /dune/i.test(m[1]!) ? 'dune' : 'boxoffice',
   })],
   [/^["“](.+?)["”] (\d+)-day Opening/i, (m) => ({
@@ -120,6 +120,54 @@ const RULES: Rule[] = [
   })],
   [/^Highest temperature in (.+?)(?: \((.+?)\))? on (\w+) (\d+)\?$/i, (m) => ({
     slug: `heat-${slugify(m[1]!)}-${mon(m[3]!).toLowerCase()}-${m[4]}`, title: `How hot will it get in ${m[1]} on ${mon(m[3]!)} ${m[4]}?`, short: `${m[1]} high, ${mon(m[3]!)} ${m[4]}`, noun: '', axis: 'high for the day', art: 'weather',
+  })],
+  [/^Elon Musk # tweets in (\w+) \d{4}\?$/i, (m) => ({
+    slug: `elon-posts-${mon(m[1]!).toLowerCase()}`, title: `How many times will Elon Musk post on X in ${cap(m[1]!)}?`, short: `Elon Musk posts, ${cap(m[1]!)}`, noun: 'posts', axis: 'posts', art: 'posts',
+  })],
+  [/^["“](.+?)["”] \+ ["“](.+?)["”] Combined Opening Weekend Box Office\?$/i, (m) => ({
+    slug: `${slugify(m[1]!)}-and-${slugify(m[2]!)}-opening`, title: `How much will ${m[1]} and ${m[2]} open to, together?`, short: `${m[1]} and ${m[2]}, opening weekend`, noun: '', axis: 'opening weekend', art: 'boxoffice',
+  })],
+  [/^(.+?)[’']s? (?:Market Cap|valuation) end of (?:\w+ )?(\d{4})\?$/i, (m) => ({
+    slug: `${slugify(m[1]!)}-value-end-${m[2]}`, title: `What will ${m[1]} be worth at the end of ${m[2]}?`, short: `${m[1]}’s value, end of ${m[2]}`, noun: '', axis: 'company value', art: 'earnings',
+  })],
+  [/^(.+?) Net Worth on (\w+) (\d+), \d{4}\?$/i, (m) => ({
+    slug: `${slugify(m[1]!)}-net-worth-${mon(m[2]!).toLowerCase()}-${m[3]}`, title: `How rich will ${m[1]} be on ${mon(m[2]!)} ${m[3]}?`, short: `${m[1]}’s net worth, ${mon(m[2]!)} ${m[3]}`, noun: '', axis: 'net worth', art: 'earnings',
+  })],
+  [/^GPU rental prices \((.+?)\) end of (?:\w+ )?(\d{4})\?( \(Higher Strikes\))?$/i, (m) => ({
+    slug: `gpu-${slugify(m[1]!)}-end-${m[2]}${m[3] ? '-higher' : ''}`, title: `What will it cost to rent ${/^[AEFHILMNORSX]/i.test(m[1]!) ? 'an' : 'a'} ${m[1]} GPU at the end of ${m[2]}?`, short: `${m[1]} GPU rental price, end of ${m[2]}`, noun: '', axis: 'rental price', art: 'earnings',
+  })],
+  [/^What will S&P 500 \(SPX\) close at end of (\d{4})\?$/i, (m) => ({
+    slug: `sp-500-end-${m[1]}`, title: `Where will the S&P 500 close at the end of ${m[1]}?`, short: `S&P 500, end of ${m[1]}`, noun: '', axis: 'S&P 500', art: 'rates',
+  })],
+  [/^Nikkei 225: Close Price End of (\d{4})$/i, (m) => ({
+    slug: `nikkei-end-${m[1]}`, title: `Where will the Nikkei 225 close at the end of ${m[1]}?`, short: `Nikkei 225, end of ${m[1]}`, noun: '', axis: 'Nikkei 225', art: 'rates',
+  })],
+  [/^USD\/JPY: Close Price End of (\d{4})$/i, (m) => ({
+    slug: `yen-end-${m[1]}`, title: `How many yen will a dollar buy at the end of ${m[1]}?`, short: `Yen to the dollar, end of ${m[1]}`, noun: 'yen', axis: 'yen', art: 'rates',
+  })],
+  [/^(\w+) 10Y Bond Yield: End of (\d{4})$/i, (m) => ({
+    slug: `${slugify(m[1]!)}-10y-yield-end-${m[2]}`, title: `What will ${m[1]}’s 10-year bond yield be at the end of ${m[2]}?`, short: `${m[1]} 10-year yield, end of ${m[2]}`, noun: '', axis: 'yield', art: 'rates',
+  })],
+  [/^(.+?) Annual Inflation (\d{4})$/i, (m) => ({
+    slug: `${slugify(m[1]!)}-inflation-${m[2]}`, title: `What will inflation be in ${m[1]} for ${m[2]}?`, short: `${m[1]} inflation, ${m[2]}`, noun: '', axis: 'inflation', art: 'prices',
+  })],
+  [/^# of views of next (.+?) video on week 1\?$/i, (m) => ({
+    slug: `${slugify(m[1]!)}-next-video`, title: `How many views will ${m[1]}’s next video get in its first week?`, short: `${m[1]}’s next video, first week`, noun: 'views', axis: 'views', art: 'posts',
+  })],
+  [/^How many (.+?) units sold reported before (\d{4})\?$/i, (m) => ({
+    slug: `${slugify(m[1]!)}-copies-before-${m[2]}`, title: `How many copies of ${m[1]} will be reported sold before ${m[2]}?`, short: `${m[1]} copies sold, before ${m[2]}`, noun: 'copies', axis: 'copies sold', art: 'earnings',
+  })],
+  [/^How many cities will Waymo operate in by (\w+) (\d+)\?$/i, (m) => ({
+    slug: `waymo-cities-${mon(m[1]!).toLowerCase()}-${m[2]}`, title: `How many cities will Waymo drive in by ${mon(m[1]!)} ${m[2]}?`, short: `Waymo cities, ${mon(m[1]!)} ${m[2]}`, noun: 'cities', axis: 'cities', art: 'earnings',
+  })],
+  [/^How many gifts will Santa deliver in (\d{4})\?$/i, (m) => ({
+    slug: `santa-gifts-${m[1]}`, title: `How many gifts will Santa deliver in ${m[1]}?`, short: `Santa’s gifts, ${m[1]}`, noun: 'gifts', axis: 'gifts', art: 'lights',
+  })],
+  [/^How many more Millennium Prize Problems will AI solve in (\d{4})\?$/i, (m) => ({
+    slug: `millennium-problems-ai-${m[1]}`, title: `How many more Millennium Prize Problems will AI solve in ${m[1]}?`, short: `Millennium Prize Problems solved by AI, ${m[1]}`, noun: 'problems', axis: 'problems', art: 'lights',
+  })],
+  [/^Trump approval rating on (\w+) (\d+)\?$/i, (m) => ({
+    slug: `trump-approval-${mon(m[1]!).toLowerCase()}-${m[2]}`, title: `What will Donald Trump’s approval rating be on ${mon(m[1]!)} ${m[2]}?`, short: `Trump approval, ${mon(m[1]!)} ${m[2]}`, noun: '', axis: 'percent who approve', art: 'lights',
   })],
   [/Starship.*(\d{4})/i, (m) => ({
     slug: `starship-launches-${m[1]}`, title: `How many Starship launches will reach space in ${m[1]}?`, short: `Starship launches, ${m[1]}`, noun: 'launches', axis: 'launches', art: 'launch',

@@ -22,13 +22,14 @@ function seeded(seed: number) {
 export function Crowd() {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const near = useSeen(box, '700px 0px 700px 0px'); // twenty thousand seats are drawn when someone is on their way
   const seen = useSeen(box);
   const [each, setEach] = useState(1);
 
   useEffect(() => {
     const host = box.current;
     const el = canvas.current;
-    if (!host || !el) return;
+    if (!near || !host || !el) return;
     let frame = 0;
     let done = false;
     const paint = () => {
@@ -109,7 +110,7 @@ export function Crowd() {
       o.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [seen]);
+  }, [near, seen]);
 
   return (
     <figure className="crowd">

@@ -49,6 +49,10 @@ describe('ranges in words', () => {
     expect(centreText(film, [0, 0, 0, 0.3, 0.7])).toEqual({ how: 'over', value: '$400M' });
     expect(centreText(pce, [0, 0.1, 0.8, 0.1, 0])).toEqual({ how: 'about', value: '3.2%' });
   });
+  it('writes trillions as people say them', () => {
+    const l: Ladder = { unit: 'USD', decimals: 0, mode: 'ranges-continuous', buckets: [{ lower: 850e9, upper: 1e12 }, { lower: 1e12, upper: 1.375e12 }, { lower: 1.375e12, upper: 4.5e12 }, { lower: 4.5e12, upper: null }] };
+    expect([0, 1, 2, 3].map((k) => rangeText(l, k, k))).toEqual(['$850B–$1T', '$1T–1.375T', '$1.375T–4.5T', '$4.5T or more']);
+  });
   it('shortens volumes', () => {
     expect([volume(950), volume(73_908), volume(566_000), volume(1_200_000)]).toEqual(['$950', '$73.9K', '$566K', '$1.2M']);
   });
@@ -71,8 +75,9 @@ describe('against every ladder on Jupiter Prediction', () => {
         const theirs = nums(b.label)[0]!;
         const ours = nums(rangeText(l, k, k))[0]!;
         checked++;
-        // "140-160M" writes the magnitude once, at the end
-        if (Math.abs(theirs - ours) > 1e-9 && ![1e3, 1e6, 1e9, 1e12].some((s) => Math.abs(theirs * s - ours) < 1e-6 * ours)) wrong.push(`${m.eventId} "${b.label}" -> "${rangeText(l, k, k)}"`);
+        // "140-160M" writes the magnitude once, at the end, and so does our "9–12M"
+        const same = (x: number, y: number) => Math.abs(x - y) <= 1e-6 * Math.abs(y);
+        if (Math.abs(theirs - ours) > 1e-9 && ![1e3, 1e6, 1e9, 1e12].some((s) => same(theirs * s, ours) || same(ours * s, theirs))) wrong.push(`${m.eventId} "${b.label}" -> "${rangeText(l, k, k)}"`);
       });
     }
     expect(wrong).toEqual([]);

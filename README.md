@@ -4,13 +4,17 @@
 
 [![Ballpark: the crowd's curve for a live question, with the range 280 to 339 in the light](docs/media/home.jpg)](https://ballpark-ecru.vercel.app)
 
-**[Open it](https://ballpark-ecru.vercel.app)** · [the film, under two minutes](https://ballpark-ecru.vercel.app/pitch) · [the code, in two and a half minutes](https://ballpark-ecru.vercel.app/walkthrough) · [how it works](https://ballpark-ecru.vercel.app/how-it-works)
+**[Open it and buy a range](https://ballpark-ecru.vercel.app)** · [the film, under two minutes](https://ballpark-ecru.vercel.app/pitch) · [the code, in two and a half minutes](https://ballpark-ecru.vercel.app/walkthrough) · [the research](https://ballpark-ecru.vercel.app/research) · [how it works](https://ballpark-ecru.vercel.app/how-it-works)
+
+[![A stranger buys a range](https://github.com/iamdflame/ballpark/actions/workflows/stranger.yml/badge.svg)](https://github.com/iamdflame/ballpark/actions/workflows/stranger.yml) [![Settle and check](https://github.com/iamdflame/ballpark/actions/workflows/settle.yml/badge.svg)](https://github.com/iamdflame/ballpark/actions/workflows/settle.yml)
 
 ## What to look at first
 
-1. **Drag the two stakes** on the first page. The price, the payout and the light follow your hand, from live prices, before any wallet is connected. Narrow it and it pays more.
-2. **[How it works](https://ballpark-ecru.vercel.app/how-it-works)** shows the same range bought here in one trade and bought bracket by bracket at the source, at this minute's prices.
-3. **[The settlement record](evidence/SETTLEMENT.md)**: we published a rule for which results Jupiter Prediction writes on Solana, waited for a live market to finish, and checked it. It held on all nine brackets, and the winning result was on chain one second after the question resolved.
+1. **[Buy a range](https://ballpark-ecru.vercel.app).** Drag the two stakes, then press Buy. You need no wallet: one tap makes a test wallet in your browser, puts $500 of play money in it and places the trade on Solana's devnet. The price, the payout and the light follow your hand, from live prices.
+2. **[The light rig](https://ballpark-ecru.vercel.app/#rig)**, further down the same page: every range of one question as a lamp, 465 of them, all sold from one pool.
+3. **[Every market](https://ballpark-ecru.vercel.app/markets)**, from Nvidia's value to Santa's gifts, each with the crowd's curve right now.
+4. **[A stranger buys a range](https://github.com/iamdflame/ballpark/actions/workflows/stranger.yml)**: twice a day, on GitHub's machines, a clean browser with no wallet buys on the live site, finds its range in the portfolio, sells half and buys again, in Chrome, Firefox and Safari's engine. Each run has its video and its transactions.
+5. **[The settlement record](evidence/SETTLEMENT.md)**: we published a rule for which results Jupiter Prediction writes on Solana, waited for a live market to finish, and checked it. It held on all nine brackets, and the winning result was on chain one second after the question resolved.
 
 <!-- status -->
 ## What is live, and what is not
@@ -19,7 +23,10 @@
 |---|---|
 | **Trading, on Solana's test network** | Live: https://ballpark-ecru.vercel.app. Real questions and live prices, play money. No wallet needed: press Buy, and one tap makes a test wallet with $500 in it and places the trade on devnet. Your own wallet works too, set to Devnet. |
 | **The program** (buy, sell, settle, refund, collect) | On devnet: [`6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3`](https://explorer.solana.com/address/6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3?cluster=devnet). It is the mainnet program with one constant changed: Jupiter Prediction does not exist on devnet, so markets there settle from copies of its mainnet results ([`programs/results-relay`](programs/results-relay/src/lib.rs)). |
+| **Results and settling** | By themselves: every ten minutes [a job](.github/workflows/settle.yml) asks the site to copy finished results from Jupiter on mainnet and settle those markets. Anyone can also press Settle. |
 | **Real money on mainnet** | Not yet. Nothing here takes real money. |
+
+The tag [`submission`](https://github.com/iamdflame/ballpark/tree/submission) is the last commit pushed before the hackathon closed. What came after it is in [the history](https://github.com/iamdflame/ballpark/compare/submission...main): opening the test network, the pages around the trading screen, and fixes.
 <!-- /status -->
 
 ## How it works
