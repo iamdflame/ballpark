@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T22:28:36.386Z",
+ "updatedAt": "2026-12-08T22:48:43.580Z",
  "markets": [
   {
    "market": "76gbHeenKfhdKdFUAQTVDojvByYaT766yPrnFXSf2tyy",
@@ -5204,6 +5204,208 @@
    "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
    "createdAt": "2026-12-08T22:28:36.383Z",
    "signature": "4JSK5AhLVB13zp1VNC9HK3G2gf7tThuibtEut8Y2cSULoAqgFqvA42zRFFeM2Rfg8x4k6BP5NQVnhJJAsJM6i8Vy"
+  },
+  {
+   "market": "GDtapbCtPuYFCvaPQzxhWGtZeTYPJttqKVxmgqvHBn4t",
+   "eventId": "POLY-1496060",
+   "status": "created",
+   "title": "Bitcoin price on December 9?",
+   "numBuckets": 11,
+   "closeTs": 1796835600,
+   "buckets": [
+    {
+     "marketId": "POLY-7537861",
+     "label": "<50,000",
+     "marketIdHash": "e241421f8b9eeecbb1bcf66bcf1d92c2",
+     "resultAccount": "9df7gS3VaHXhCQHTShZcVfuJQWrNRGuDuq9LAAdziZc4",
+     "lower": null,
+     "upper": 50000
+    },
+    {
+     "marketId": "POLY-7537863",
+     "label": "50,000-52,000",
+     "marketIdHash": "df2c8e259350fa04cbde95e445f66c55",
+     "resultAccount": "F3DD9VCqNdRYU2ReKvugG7YyVw4zx6mKV411NWerRmna",
+     "lower": 50000,
+     "upper": 52000
+    },
+    {
+     "marketId": "POLY-7537865",
+     "label": "52,000-54,000",
+     "marketIdHash": "b8610d3ccf27da8b9860f94babf127b7",
+     "resultAccount": "DcNf3ehBomDCdbRQwzY3bfGm1EGpKhh3HgqCppG4D9R9",
+     "lower": 52000,
+     "upper": 54000
+    },
+    {
+     "marketId": "POLY-7537867",
+     "label": "54,000-56,000",
+     "marketIdHash": "2e7f8f2c08e174c4b02e33a5894f8ddb",
+     "resultAccount": "AUyVNmWTR4QDTzLSjeWCMn3aYo2QzMiQyrQfbmbd5r24",
+     "lower": 54000,
+     "upper": 56000
+    },
+    {
+     "marketId": "POLY-7537869",
+     "label": "56,000-58,000",
+     "marketIdHash": "4e2233393ff310817222a740d3086e12",
+     "resultAccount": "AtL5UGN81fBRm9DAq95Ai2ecWQpw5BbdcFzoC6p4NffG",
+     "lower": 56000,
+     "upper": 58000
+    },
+    {
+     "marketId": "POLY-7537871",
+     "label": "58,000-60,000",
+     "marketIdHash": "c304633f3dd704bd285f85a9c5ad0148",
+     "resultAccount": "2jnUwixTgVfaPPPoQkbvaJr8i5apAbC1WLiXV6gpoxPS",
+     "lower": 58000,
+     "upper": 60000
+    },
+    {
+     "marketId": "POLY-7537873",
+     "label": "60,000-62,000",
+     "marketIdHash": "1f7e9bfeab168380d0a6bc220649442f",
+     "resultAccount": "GoqjnkrUoJpbDL1afefaYKEeFvS4qRehBxujqyDHZdXU",
+     "lower": 60000,
+     "upper": 62000
+    },
+    {
+     "marketId": "POLY-7537875",
+     "label": "62,000-64,000",
+     "marketIdHash": "d93e08e71ff4f47d6698764e33e3a2b1",
+     "resultAccount": "7bDopWnzjCYBZ9HtcCytyMkqCE74tDqtMzHpRoocydvQ",
+     "lower": 62000,
+     "upper": 64000
+    },
+    {
+     "marketId": "POLY-7537877",
+     "label": "64,000-66,000",
+     "marketIdHash": "a3d3c90213885a50ca93df4e86725a07",
+     "resultAccount": "6H3pGXiSiXHpakFaXzZtoJVGsBwoFZLA3xGaZ2FgPNoB",
+     "lower": 64000,
+     "upper": 66000
+    },
+    {
+     "marketId": "POLY-7537879",
+     "label": "66,000-68,000",
+     "marketIdHash": "53d39a309c654d3b0768e10df51c2b72",
+     "resultAccount": "BQMpcdE6QffaVTjYk28gNyfmtXBcqsMUB4JxLeKBX7XM",
+     "lower": 66000,
+     "upper": 68000
+    },
+    {
+     "marketId": "POLY-7537881",
+     "label": ">68,000",
+     "marketIdHash": "7b248fa45aafffa825bdae7ba8769ace",
+     "resultAccount": "MVDHe1SrutQVC83VpiHXwfzi49VXDH1qbc9ppiMNFXa",
+     "lower": 68000,
+     "upper": null
+    }
+   ],
+   "kind": "crypto_price",
+   "unit": "USD",
+   "decimals": 0,
+   "ladderMode": "ranges-continuous",
+   "polymarketUrl": "https://polymarket.com/event/bitcoin-price-on-december-9-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1496060",
+   "id": 52,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T22:48:36.316Z",
+   "signature": "4mtPfRDfN8E9uexDGgj1abwMbWsVHVBd1aohfXGdJ2pmUYBW2C9ycuULX1t4aATrcFhxF91qkygzMB9dsof7hNnA"
+  },
+  {
+   "market": "Dmw7F2rNT35FE1n59wtjzVDbA2C2Kw12A1wyZWo8dyKG",
+   "eventId": "POLY-1512307",
+   "status": "created",
+   "title": "Elon Musk # tweets December 7 - December 9, 2026?",
+   "numBuckets": 9,
+   "closeTs": 1796835600,
+   "buckets": [
+    {
+     "marketId": "POLY-7611717",
+     "label": "40-64",
+     "marketIdHash": "76ab8005cb17a6ff3f63e0ce97ae1b57",
+     "resultAccount": "G9WKBCxZXBab5QjYGKWWvpH1MuxAHas4ZNj4FtgTAtzY",
+     "lower": 40,
+     "upper": 65
+    },
+    {
+     "marketId": "POLY-7611718",
+     "label": "65-89",
+     "marketIdHash": "cd582bda74af71dff32c5a1f67f2ed42",
+     "resultAccount": "7e9pRpwntysvgppDdut7yWZxMg9ULP2dcfAizhBASstB",
+     "lower": 65,
+     "upper": 90
+    },
+    {
+     "marketId": "POLY-7611719",
+     "label": "90-114",
+     "marketIdHash": "3ea10905b83546685014468be02e4c73",
+     "resultAccount": "DPUU5BWKwPFwG7i2SLv8Zn5RKUea5pFE6H1gJjf81hUF",
+     "lower": 90,
+     "upper": 115
+    },
+    {
+     "marketId": "POLY-7611720",
+     "label": "115-139",
+     "marketIdHash": "50f32594065fc318775d4406688d4902",
+     "resultAccount": "2pTDbuJVMZZXVnCVmGtv8uyKRoW9GzuTJL5gXB8LzFse",
+     "lower": 115,
+     "upper": 140
+    },
+    {
+     "marketId": "POLY-7611721",
+     "label": "140-164",
+     "marketIdHash": "091cafd40158992cc2963ba9a50e3091",
+     "resultAccount": "4FVv3GgzoMTxRPKoQ4b83p4bGfUKDwsSXTXMRDQbidth",
+     "lower": 140,
+     "upper": 165
+    },
+    {
+     "marketId": "POLY-7611722",
+     "label": "165-189",
+     "marketIdHash": "904b61cb5ba8a0ec98e4ae2b6ea3d3cc",
+     "resultAccount": "5rJkdJaXQdVxJsPVuHNpWEJNeZXMG3Ze4baufVbT3Tr2",
+     "lower": 165,
+     "upper": 190
+    },
+    {
+     "marketId": "POLY-7611723",
+     "label": "190-214",
+     "marketIdHash": "b6bc08bfe8bf3788d583512f668fa1ac",
+     "resultAccount": "GshuchN9qfgDs8QjgwNAYy4XNM5i7bup9ZREkAqmjAoX",
+     "lower": 190,
+     "upper": 215
+    },
+    {
+     "marketId": "POLY-7611724",
+     "label": "215-239",
+     "marketIdHash": "6166bc2077c6fde451eabaa797aff33a",
+     "resultAccount": "8dzhapaqN9ynpMJTBtyRgG97oStVci2zeqfxEg12f9Xc",
+     "lower": 215,
+     "upper": 240
+    },
+    {
+     "marketId": "POLY-7611725",
+     "label": "240+",
+     "marketIdHash": "3765114b55466cea62e97b197c96f075",
+     "resultAccount": "HnuwyCMxsawNgCGViZDi4YZu3mfViPYuGhyLjg827P4o",
+     "lower": 240,
+     "upper": null
+    }
+   ],
+   "kind": "posts",
+   "unit": "posts",
+   "decimals": 0,
+   "ladderMode": "ranges-discrete",
+   "polymarketUrl": "https://polymarket.com/event/elon-musk-of-tweets-december-7-december-9-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1512307",
+   "id": 53,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T22:48:43.578Z",
+   "signature": "4TVST26Bpf7ampC4P7aAgfpxZcxUorp5Vh94ExQAzdCbyr7ptk9HffnaFN5U9hWwW5fYRGXwiuSDq4QQUEWiTpW"
   }
  ]
 }
