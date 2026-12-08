@@ -65,7 +65,9 @@ export async function loadMarkets(): Promise<MarketList> {
       .map((m) => ({ ...m, market: null }));
   }
   const order = (m: UiMarket): number => { const i = (FEATURED as readonly string[]).indexOf(m.eventId); return i < 0 ? FEATURED.length : i; };
-  const all = withUniqueSlugs([...open.sort((a, b) => order(a) - order(b) || (b.sourceVolumeUsd ?? 0) - (a.sourceVolumeUsd ?? 0)), ...upcoming, ...closed]);
+  // where one bracket holds most of the crowd there is little left to say, so those come last
+  const dull = (m: UiMarket): number => (m.probs && Math.max(...m.probs) < 700_000 ? 0 : 1);
+  const all = withUniqueSlugs([...open.sort((a, b) => dull(a) - dull(b) || order(a) - order(b) || (b.sourceVolumeUsd ?? 0) - (a.sourceVolumeUsd ?? 0)), ...upcoming, ...closed]);
   return { markets: all.filter((m) => m.closeTs > now), closed: all.filter((m) => m.closeTs <= now), at };
 }
 
