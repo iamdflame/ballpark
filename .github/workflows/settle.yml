@@ -1,0 +1,27 @@
+# Every ten minutes: ask the live site to copy any finished question's result from Jupiter Prediction and settle its
+# market, and check that the pages and prices still answer. The site does the work; this only knocks, with no secrets.
+name: Settle and check
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: settle
+  cancel-in-progress: false
+jobs:
+  knock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://ballpark-ecru.vercel.app
+    steps:
+      - name: Copy finished results and settle
+        run: curl --fail-with-body -sS --max-time 90 --retry 3 --retry-delay 10 "$SITE/api/relay"
+      - name: Prices are live
+        run: curl --fail-with-body -sS --max-time 60 --retry 3 --retry-delay 10 "$SITE/api/health"
+      - name: Pages answer
+        run: |
+          for p in / /portfolio /how-it-works; do
+            curl --fail -sS --max-time 60 --retry 3 --retry-delay 10 -o /dev/null -w "%{http_code} %{time_total}s $p\n" "$SITE$p"
+          done

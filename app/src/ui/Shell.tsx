@@ -26,9 +26,11 @@ export function Mark({ className = 'mark' }: { className?: string }) {
 }
 
 const LINKS = [
-  { href: '/', label: 'Markets', on: (p: string) => p === '/' || p.startsWith('/m/') },
+  { href: '/markets', label: 'Markets', on: (p: string) => p === '/markets' || p.startsWith('/m/') },
   { href: '/portfolio', label: 'Portfolio', on: (p: string) => p.startsWith('/portfolio') },
   { href: '/how-it-works', label: 'How it works', on: (p: string) => p.startsWith('/how-it-works') },
+  { href: '/research', label: 'Research', on: (p: string) => p.startsWith('/research') },
+  { href: '/developers', label: 'Developers', on: (p: string) => p.startsWith('/developers') },
 ];
 
 export function Nav() {

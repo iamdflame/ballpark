@@ -2,7 +2,7 @@
 // come first. Until there are enough of them, real ladders that Ballpark will list next fill the page with their live
 // curves; they have no pool yet, so the screens show them without a working Buy and say why.
 import { type ApiMarket, type UiMarket, toUiMarket, withUniqueSlugs } from '../ui/model.ts';
-import { priceApi } from './service.ts';
+import { openQuestions, priceApi } from './service.ts';
 
 /** The ladders Ballpark lists first, in the order the home page shows them. */
 export const FEATURED = [
@@ -59,8 +59,20 @@ export async function loadMarkets(): Promise<MarketList> {
   return { markets: all.filter((m) => m.closeTs > now), closed: all.filter((m) => m.closeTs <= now), at };
 }
 
+/** The whole board: Ballpark's own markets, then every other number question on Jupiter Prediction worth showing. */
+export async function loadBoard(): Promise<MarketList> {
+  const list = await loadMarkets();
+  const now = list.at / 1000;
+  const have = new Set([...list.markets, ...list.closed].map((m) => m.eventId));
+  const ids = openQuestions(now + HOUR).filter((id) => !have.has(id));
+  const rest = ids.length ? (await read({ scope: 'catalogue', events: ids.join(','), limit: String(ids.length) }).catch(() => [] as UiMarket[])).filter((m) => worthShowing(m)).map((m) => ({ ...m, market: null })) : [];
+  const all = withUniqueSlugs([...list.markets, ...rest, ...list.closed]);
+  return { markets: all.filter((m) => m.closeTs > now), closed: all.filter((m) => m.closeTs <= now), at: list.at };
+}
+
 export async function loadMarket(slug: string): Promise<{ market: UiMarket | null; others: UiMarket[]; at: number }> {
-  const { markets, closed, at } = await loadMarkets();
+  let { markets, closed, at } = await loadMarkets();
+  if (![...markets, ...closed].some((m) => m.slug === slug)) ({ markets, closed, at } = await loadBoard());
   const market = [...markets, ...closed].find((m) => m.slug === slug) ?? null;
   return { market, others: markets.filter((m) => m.slug !== slug), at };
 }

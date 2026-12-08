@@ -71,6 +71,16 @@ export function priceApi(): State {
   return state;
 }
 
+/** The number questions at the source that are still open at `after` (unix seconds), the most traded first. */
+export function openQuestions(after: number): string[] {
+  const all = (catalogueJson as unknown as { markets: { eventId: string; closeTs: number; jupiterVolumeUsd: number | null }[] }).markets;
+  return all
+    .filter((m) => m.closeTs > after)
+    .sort((a, b) => (b.jupiterVolumeUsd ?? 0) - (a.jupiterVolumeUsd ?? 0))
+    .slice(0, 48)
+    .map((m) => m.eventId);
+}
+
 /** Adapts a handler result to a web Response. */
 export function toResponse(r: { status: number; headers: Record<string, string>; body: unknown }, extra: Record<string, string> = {}): Response {
   const body = r.body === null ? null : JSON.stringify(r.body);

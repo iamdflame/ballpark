@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import '../styles/floodlight.css';
 import '../styles/app.css';
 import '../styles/pages.css';
+import '../styles/home.css';
 import { Footer } from '../ui/Footer.tsx';
 import { PlayProvider } from '../ui/PlayMoney.tsx';
 import { Nav } from '../ui/Shell.tsx';
