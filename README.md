@@ -4,7 +4,7 @@
 
 [![Ballpark: the crowd's curve for a live question, with the range 280 to 339 in the light](docs/media/home.jpg)](https://ballpark-ecru.vercel.app)
 
-**[Open it](https://ballpark-ecru.vercel.app)** · [the film, under two minutes](https://ballpark-ecru.vercel.app/pitch) · [how it works](https://ballpark-ecru.vercel.app/how-it-works)
+**[Open it](https://ballpark-ecru.vercel.app)** · [the film, under two minutes](https://ballpark-ecru.vercel.app/pitch) · [the code, in two and a half minutes](https://ballpark-ecru.vercel.app/walkthrough) · [how it works](https://ballpark-ecru.vercel.app/how-it-works)
 
 ## What to look at first
 
