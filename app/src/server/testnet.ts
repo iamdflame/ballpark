@@ -25,9 +25,10 @@ import { upstreamsFor } from './rpcproxy.ts';
 import { CLUSTER, priceApi } from './service.ts';
 
 export const PLAY_USDC = 500_000_000n; // $500 of play money at a time
-const ENOUGH_USDC = 100_000_000n; // a wallet with this much has enough to play with
-const PLAY_SOL = 20_000_000; // 0.02 SOL: fees and deposits for dozens of trades
-const ENOUGH_SOL = 10_000_000;
+const ENOUGH_USDC = 500_000_000n; // a wallet with this much has enough to play with
+const PLAY_SOL = 12_000_000; // 0.012 SOL: the fees and deposits of seven open ranges
+const ENOUGH_SOL = 4_000_000; // two more
+const KEPT_SOL = 150_000_000; // what the key keeps back to copy results and settle markets with
 
 let key: Keypair | null | undefined;
 export function testnetKey(): Keypair | null {
@@ -75,10 +76,11 @@ export async function playMoney(wallet: PublicKey): Promise<Played> {
   const conn = connection();
   const mint = await usdcMint(conn);
   const ata = associatedTokenAddress(wallet, mint);
-  const [owner, token] = await conn.getMultipleAccountsInfo([wallet, ata], 'confirmed');
+  const [owner, token, till] = await conn.getMultipleAccountsInfo([wallet, ata, payer.publicKey], 'confirmed');
   const has = token ? decodeTokenAmount(token.data) : 0n;
   const lamports = owner?.lamports ?? 0;
   if (has >= ENOUGH_USDC && lamports >= ENOUGH_SOL) return { ok: false, why: `This wallet already has $${(Number(has) / 1e6).toFixed(2)} to play with.` };
+  if (lamports < ENOUGH_SOL && (till?.lamports ?? 0) < KEPT_SOL) return { ok: false, why: 'The test network\u2019s SOL has run out here for now. A wallet that has its own can still get play money.' };
   const ixs: TransactionInstruction[] = [];
   if (lamports < ENOUGH_SOL) ixs.push(SystemProgram.transfer({ fromPubkey: payer.publicKey, toPubkey: wallet, lamports: PLAY_SOL }));
   if (has < ENOUGH_USDC) {

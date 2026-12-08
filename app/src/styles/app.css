@@ -40,6 +40,15 @@
 .ribbon button:hover { background: var(--flood); }
 .ribbon button:disabled { cursor: default; color: var(--chalk); background: oklch(0.97 0.01 100 / .1); }
 .play .sheet-lede { margin-top: 12px; }
+.own { margin-top: 14px; border-top: 1px solid var(--hair); }
+.own summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; font-size: 15px; font-weight: 560; color: var(--chalk-2); }
+.own summary::-webkit-details-marker { display: none; }
+.own summary::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 0 1.75px 1.75px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .16s var(--ease); }
+.own[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.own summary:hover { color: var(--chalk); }
+.own summary:focus-visible { outline: 2px solid var(--flood); outline-offset: 2px; border-radius: 6px; }
+.own .sheet-note { margin: 0 0 12px; min-height: 0; }
+.own .wallets + .sheet-note { margin: 12px 0 0; }
 
 /* ---------- sheets ---------- */
 /* a sheet is never taller than the screen: it scrolls inside, with its title and close button in reach */

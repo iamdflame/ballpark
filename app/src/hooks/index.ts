@@ -14,6 +14,7 @@ import { sessionStore } from '../core/pending.ts';
 import { requestCosign } from '../core/cosign.ts';
 import { type QuoteResponse, fetchQuote } from '../core/quotes.ts';
 import { type Intent, type Receipt, type Resumed, type Stage, type TradeSigner, TradeEngine } from '../core/trade.ts';
+import { TEST_WALLET } from '../wallet/testWallet.ts';
 import { PREFERRED_WALLETS, type PageEnvironment, detectEnvironment, phantomBrowseLink, solflareBrowseLink, walletForBrowser } from '../core/walletenv.ts';
 
 let configSingleton: AppConfig | null = null;
@@ -152,11 +153,28 @@ export function useMarketAccount(market: string | null, everyMs = 12_000): Polle
   );
 }
 
+// Every balance on screen is read again at once when money has moved: a trade landed, or play money arrived.
+let moved = 0;
+const movedFor = new Set<() => void>();
+export function refreshBalances(): void {
+  moved++;
+  for (const f of movedFor) f();
+}
+const onMoved = (f: () => void) => {
+  movedFor.add(f);
+  return () => void movedFor.delete(f);
+};
+
 export function useBalances(): Polled<Balances> {
   const { connection } = useConnection();
   const { publicKey } = useWallet();
   const cfg = useAppConfig();
-  return usePoll(publicKey ? () => fetchBalances(connection, publicKey, cfg.usdcMint) : null, 10_000, [publicKey?.toBase58(), connection]);
+  const at = useSyncExternalStore(
+    onMoved,
+    () => moved,
+    () => 0,
+  );
+  return usePoll(publicKey ? () => fetchBalances(connection, publicKey, cfg.usdcMint) : null, 10_000, [publicKey?.toBase58(), connection, at]);
 }
 
 export function usePositions(market?: PublicKey): Polled<OwnedPosition[]> {
@@ -307,7 +325,7 @@ export function useWalletChoices() {
       return { name, icon: found?.adapter.icon ?? null, installed, action, href: action === 'open-in-wallet' ? deep : action === 'get-wallet' ? GET_WALLET[name] : null };
     });
     for (const x of w.wallets) {
-      if ((PREFERRED_WALLETS as readonly string[]).includes(x.adapter.name) || !ready(x.readyState)) continue;
+      if ((PREFERRED_WALLETS as readonly string[]).includes(x.adapter.name) || x.adapter.name === TEST_WALLET || !ready(x.readyState)) continue;
       out.push({ name: x.adapter.name, icon: x.adapter.icon, installed: true, action: 'connect', href: null });
     }
     return out;

@@ -9,6 +9,7 @@ import { sol, usd } from '../core/errors.ts';
 import { useNow } from '../hooks/index.ts';
 import { Field } from './Field.tsx';
 import { LitField, type LitState, TurfGrain } from './LitField.tsx';
+import { usePlay } from './PlayMoney.tsx';
 import { PositionSheets, actionOf, heldRange, landedText, sharesText } from './PositionSheets.tsx';
 import { closeDay } from './TradeDesk.tsx';
 import { artFor } from './editorial.ts';
@@ -124,6 +125,7 @@ function Head({ h, totals, groups, now }: { h: Holdings; totals: Totals; groups:
 
 /** Nothing to show yet: nobody connected, still reading, unreadable, or a wallet with no ranges. */
 function Quiet({ status, stage, connect, retry }: { status: 'away' | 'reading' | 'failed' | 'none'; stage: UiMarket | null; connect: () => void; retry: () => void }) {
+  const { on } = usePlay();
   const words = {
     away: { title: 'See your ranges in the light.', sub: 'Connect the wallet you trade with. Ballpark reads what it holds straight from Solana: what you paid, what it pays, and what it is worth now. There is no account to make.' },
     reading: { title: 'Reading your ranges.', sub: 'Straight from Solana. This takes a second or two.' },
@@ -138,7 +140,7 @@ function Quiet({ status, stage, connect, retry }: { status: 'away' | 'reading' |
         <p className="promise-sub">{words.sub}</p>
         {status === 'away' && (
           <button type="button" className="buy pf-connect" onClick={connect}>
-            Connect a wallet
+            {on ? 'Start with $500, free' : 'Connect a wallet'}
           </button>
         )}
         {status === 'failed' && (

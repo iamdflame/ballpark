@@ -4,6 +4,7 @@ import { type ReactNode, createContext, useCallback, useContext, useEffect, useM
 import { usd } from '../core/errors.ts';
 import { type WalletChoice, useAppConfig, useBalances, useWalletChoices } from '../hooks/index.ts';
 import { explorerUrl } from '../core/env.ts';
+import { usePlay } from './PlayMoney.tsx';
 import { Rows, Sheet } from './Sheet.tsx';
 
 interface WalletUi {
@@ -20,20 +21,38 @@ export function WalletUiProvider({ children }: { children: ReactNode }) {
   const w = useWalletChoices();
   const api = useMemo(() => ({ open: () => setOpen(true) }), []);
   const close = useCallback(() => setOpen(false), []);
-  // the sheet has done its job once a wallet connects from it
+  // the sheet has done its job once a wallet connects from it, and its play money has arrived
+  const play = usePlay();
   const [asked, setAsked] = useState(false);
+  const sending = play.state === 'asking';
   useEffect(() => {
     if (open && !w.connected) setAsked(true);
-    if (asked && w.connected) {
+    if (!open) setAsked(false);
+    else if (asked && w.connected && !sending) {
       setOpen(false);
       setAsked(false);
     }
-  }, [open, asked, w.connected]);
+  }, [open, asked, w.connected, sending]);
   return (
     <Ctx.Provider value={api}>
       {children}
-      {w.connected ? (
-        <AccountSheet open={open} onClose={close} />
+      {w.connected && !asked ? (
+        <AccountSheet open={open} onClose={close} again={() => setAsked(true)} />
+      ) : play.on ? (
+        <Sheet open={open} onClose={close} title="Play with $500, free">
+          <p className="sheet-lede">This is Solana&rsquo;s test network: real questions, live prices and real trades on chain, with play money. You need no wallet.</p>
+          <button type="button" className="buy" onClick={() => void play.start()} disabled={sending}>
+            {sending ? 'Sending you $500…' : 'Give me $500'}
+          </button>
+          {play.state === 'no' ? (
+            <p className="sheet-note" role="status">
+              {play.why}
+            </p>
+          ) : (
+            <p className="sheet-note">It goes into a test wallet made in this browser.</p>
+          )}
+          <OwnWallet />
+        </Sheet>
       ) : (
         <Sheet open={open} onClose={close} title="Connect a wallet">
           <p className="sheet-lede">Connect a Solana wallet to buy ranges and see the ones you hold. Ballpark never holds your keys.</p>
@@ -41,6 +60,17 @@ export function WalletUiProvider({ children }: { children: ReactNode }) {
         </Sheet>
       )}
     </Ctx.Provider>
+  );
+}
+
+/** On the test network, under the offer of play money: the wallet someone already has. */
+export function OwnWallet() {
+  return (
+    <details className="own">
+      <summary>Use my own wallet</summary>
+      <p className="sheet-note">Set it to Devnet first, so it can show you each trade.</p>
+      <WalletChoices />
+    </details>
   );
 }
 
@@ -88,18 +118,20 @@ export function WalletChoices() {
   );
 }
 
-function AccountSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+function AccountSheet({ open, onClose, again }: { open: boolean; onClose: () => void; again: () => void }) {
   const w = useWalletChoices();
   const cfg = useAppConfig();
   const b = useBalances();
   const key = w.publicKey?.toBase58() ?? '';
   const [copied, setCopied] = useState(false);
+  const { own, on } = usePlay();
   return (
-    <Sheet open={open} onClose={onClose} title={w.walletName ? `${w.walletName}, connected` : 'Your wallet'}>
+    <Sheet open={open} onClose={onClose} title={own ? 'Your test wallet' : w.walletName ? `${w.walletName}, connected` : 'Your wallet'}>
+      {own && <p className="sheet-lede">Made in this browser, for play money only. It is here when you come back, until you clear this site&rsquo;s data.</p>}
       <Rows
         rows={[
           { label: 'Address', value: <a href={explorerUrl(cfg, key, 'account')} target="_blank" rel="noreferrer">{shortKey(key)}</a> },
-          { label: 'USDC', value: b.data ? usd(b.data.usdc) : '…', strong: true },
+          { label: on ? 'Play USDC' : 'USDC', value: b.data ? usd(b.data.usdc) : '…', strong: true },
           { label: 'SOL, for network fees', value: b.data ? (Number(b.data.lamports) / 1e9).toFixed(4) : '…' },
         ]}
       />
@@ -116,9 +148,15 @@ function AccountSheet({ open, onClose }: { open: boolean; onClose: () => void })
         >
           {copied ? 'Copied' : 'Copy address'}
         </button>
-        <button type="button" className="btn-ghost" onClick={() => void w.disconnect().then(onClose)}>
-          Disconnect
-        </button>
+        {own ? (
+          <button type="button" className="btn-ghost" onClick={() => void w.disconnect().then(again)}>
+            Use my own wallet
+          </button>
+        ) : (
+          <button type="button" className="btn-ghost" onClick={() => void w.disconnect().then(onClose)}>
+            Disconnect
+          </button>
+        )}
       </div>
     </Sheet>
   );

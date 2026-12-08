@@ -7,14 +7,13 @@ import { flushSync } from 'react-dom';
 import { usd as usdUnits } from '../core/errors.ts';
 import type { ChangeReason, RangeIdx } from '../field/field.js';
 import type { Intent, Receipt } from '../core/trade.ts';
-import { useBalances } from '../hooks/index.ts';
 import { Field } from './Field.tsx';
 import { Roll } from './Roll.tsx';
 import { StakePicker, stakeText } from './StakePicker.tsx';
 import { type LiveMarket, useLiveMarket } from './live.ts';
 import { type Ticket, type UiMarket, art, fieldMarket, likeliestRange, rangePrice, rangeWithNoun, ticketFor } from './model.ts';
 import { cents, glue, percent, rangeText, timeLeft, times, usd, utc, volume } from './numbers.ts';
-import { TradeSheet, useTradeDesk } from './trade.tsx';
+import { TradeSheet } from './trade.tsx';
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const FLAT = (n: number): number[] => Array.from({ length: n }, (_, k) => (k === 0 ? 1_000_000 - Math.floor(1_000_000 / n) * (n - 1) : Math.floor(1_000_000 / n)));
@@ -260,13 +259,6 @@ function whyNot(live: LiveMarket, sold: boolean, ticket: Ticket | null): { label
 
 function BuySheet({ open, onClose, live, range, ticket, stake }: { open: boolean; onClose: () => void; live: LiveMarket; range: RangeIdx; ticket: Ticket | null; stake: bigint }) {
   const { market } = live;
-  const desk = useTradeDesk();
-  const balances = useBalances();
-  const { refresh } = balances;
-  const landed = desk.landed;
-  useEffect(() => {
-    if (landed) refresh();
-  }, [landed, refresh]);
   const [i, j] = range;
   const text = rangeText(market.ladder, i, j);
   const named = rangeWithNoun(market, i, j);

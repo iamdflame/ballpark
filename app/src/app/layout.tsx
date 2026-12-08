@@ -4,6 +4,7 @@ import '../styles/floodlight.css';
 import '../styles/app.css';
 import '../styles/pages.css';
 import { Footer } from '../ui/Footer.tsx';
+import { PlayProvider } from '../ui/PlayMoney.tsx';
 import { Nav } from '../ui/Shell.tsx';
 import { TradeProvider } from '../ui/trade.tsx';
 import { WalletUiProvider } from '../ui/wallet.tsx';
@@ -40,13 +41,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </picture>
         </div>
         <Providers>
-          <WalletUiProvider>
-            <TradeProvider>
-              <Nav />
-              <main id="top">{children}</main>
-              <Footer />
-            </TradeProvider>
-          </WalletUiProvider>
+          <PlayProvider>
+            <WalletUiProvider>
+              <TradeProvider>
+                <Nav />
+                <main id="top">{children}</main>
+                <Footer />
+              </TradeProvider>
+            </WalletUiProvider>
+          </PlayProvider>
         </Providers>
       </body>
     </html>

@@ -8,10 +8,10 @@ import { useWallet } from '@solana/wallet-adapter-react';
 import { explorerUrl } from '../core/env.ts';
 import { type TradeError, sol, usd } from '../core/errors.ts';
 import type { Intent, Receipt, Stage } from '../core/trade.ts';
-import { useAppConfig, useBalances, useTrade } from '../hooks/index.ts';
+import { refreshBalances, useAppConfig, useBalances, useTrade } from '../hooks/index.ts';
 import { Rows, Sheet } from './Sheet.tsx';
-import { PlayMoney } from './PlayMoney.tsx';
-import { WalletChoices, shortKey } from './wallet.tsx';
+import { PlayMoney, usePlay } from './PlayMoney.tsx';
+import { OwnWallet, WalletChoices, shortKey } from './wallet.tsx';
 
 type TradeApi = ReturnType<typeof useTrade> & {
   /** Counts up after every trade that landed, so screens re-read what the chain holds. */
@@ -32,7 +32,9 @@ export function TradeProvider({ children }: { children: ReactNode }) {
   const [sheets, setSheets] = useState(0);
   const sig = t.receipt?.signature ?? null;
   useEffect(() => {
-    if (sig) setLanded((n) => n + 1);
+    if (!sig) return;
+    setLanded((n) => n + 1);
+    refreshBalances();
   }, [sig]);
   const showing = useCallback((on: boolean) => setSheets((n) => Math.max(0, n + (on ? 1 : -1))), []);
   return (
@@ -53,7 +55,7 @@ const lampOf = (s: Stage | 'idle'): number => (s === 'confirmed' ? LAMPS.length 
 export const stageWords = (s: Stage | 'idle'): string => LAMPS[lampOf(s)]?.now[s as Stage] ?? '';
 
 /** The four lamps that come on as a trade moves: price, wallet, last look, Solana. */
-function Lamps({ stage }: { stage: Stage | 'idle' }) {
+function Lamps({ stage, words = stageWords(stage) }: { stage: Stage | 'idle'; words?: string }) {
   const at = lampOf(stage);
   return (
     <div className="lamps-wrap">
@@ -66,7 +68,7 @@ function Lamps({ stage }: { stage: Stage | 'idle' }) {
         ))}
       </ol>
       <p className="lamps-now" role="status">
-        {stageWords(stage)}
+        {words}
       </p>
     </div>
   );
@@ -135,6 +137,19 @@ export function TradeSheet({ open, onClose, title, lede, rows, intent, confirm, 
     if (immediate && connected && !t.busy) go();
   }, [open, immediate, connected, t.busy, go]);
 
+  // On the test network, someone with no wallet buys in one tap: a test wallet, $500 in it, and then this trade.
+  const play = usePlay();
+  const [opening, setOpening] = useState<'no' | 'paying' | 'paid'>('no');
+  const playThenGo = () => {
+    setOpening('paying');
+    void play.start().then((ok) => setOpening(ok ? 'paid' : 'no'));
+  };
+  useEffect(() => {
+    if (opening !== 'paid' || !connected || t.busy) return;
+    setOpening('no');
+    if (open) go();
+  }, [opening, connected, t.busy, open, go]);
+
   const close = useCallback(() => {
     if (!t.busy) reset();
     onClose();
@@ -173,12 +188,28 @@ export function TradeSheet({ open, onClose, title, lede, rows, intent, confirm, 
                 </p>
               )}
             </>
+          ) : opening !== 'no' ? (
+            <Lamps stage="idle" words="Putting $500 of play money in a test wallet" />
           ) : connected ? (
             <>
               <button type="button" className="buy" onClick={go} disabled={t.busy}>
                 {t.busy ? 'Your last trade is still on its way' : confirm}
               </button>
               {note && <p className="sheet-note">{note}</p>}
+            </>
+          ) : play.on ? (
+            <>
+              <button type="button" className="buy" onClick={playThenGo}>
+                {confirm} with play money
+              </button>
+              {play.state === 'no' ? (
+                <p className="sheet-note" role="status">
+                  {play.why}
+                </p>
+              ) : (
+                <p className="sheet-note">No wallet needed. You get $500 of play USDC in a test wallet made in this browser, and the trade goes to Solana&rsquo;s test network for real.</p>
+              )}
+              <OwnWallet />
             </>
           ) : (
             <>
