@@ -171,7 +171,10 @@ export function createApi(deps: ApiDeps) {
   async function health(q: URLSearchParams): Promise<ApiResponse> {
     if (q.get('refresh') === '1') await service.refreshAll();
     const h = service.health();
-    return json(h.ok ? 200 : 503, h);
+    // `ok` means every open market has a fresh price. One that pauses itself, because its source's prices stopped adding
+    // up, is the service working; 503 is for when nothing can be priced.
+    const open = h.markets.filter((m) => m.status !== 'closed');
+    return json(!open.length || open.some((m) => m.status === 'ok') ? 200 : 503, h);
   }
 
   async function handle(method: string, rawUrl: string, body?: unknown): Promise<ApiResponse> {

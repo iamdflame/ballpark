@@ -19,7 +19,14 @@ jobs:
       - name: Copy finished results and settle
         run: curl --fail-with-body -sS --max-time 90 --retry 3 --retry-delay 10 "$SITE/api/relay"
       - name: Prices are live
-        run: curl --fail-with-body -sS --max-time 60 --retry 3 --retry-delay 10 "$SITE/api/health"
+        run: |
+          curl --fail-with-body -sS --max-time 60 --retry 3 --retry-delay 10 "$SITE/api/health" | python3 -c '
+          import json, sys
+          m = [x for x in json.load(sys.stdin)["markets"] if x["status"] != "closed"]
+          for x in m: print(x["status"], x["lastQuoteAgeSec"], x["title"], x["error"] or "")
+          fresh = sum(x["status"] == "ok" for x in m)
+          print(fresh, "of", len(m), "markets have a fresh price")
+          sys.exit(bool(m) and fresh == 0)'
       - name: Pages answer
         run: |
           for p in / /portfolio /how-it-works; do

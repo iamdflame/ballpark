@@ -1,0 +1,33 @@
+# A stranger on the live site, twice a day and on demand: a clean browser with no wallet buys a range with play money,
+# finds it in the portfolio, sells half and buys again. The video and every transaction are on the run's page.
+name: A stranger buys a range
+on:
+  schedule:
+    - cron: '17 7,19 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  buy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - { browser: chromium, size: '' }
+          - { browser: chromium, size: '--phone' }
+          - { browser: webkit, size: '--phone' }
+          - { browser: firefox, size: '' }
+    steps:
+      - uses: actions/checkout@v5
+        with: { sparse-checkout: app/e2e, persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: cp app/e2e/stranger.mjs . && node stranger.mjs --browser ${{ matrix.browser }} ${{ matrix.size }} --out recording
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: recording-${{ matrix.browser }}${{ matrix.size }}
+          path: recording
