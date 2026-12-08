@@ -316,7 +316,7 @@ const out = {};
         var ground = sheet(function (q) {
           stripes(q, lit, S.base, S.ground);
           q.globalCompositeOperation = 'destination-in';
-          var f = q.createLinearGradient(0, S.base, 0, S.H), a = lit ? [0.7, 0.44, 0.14] : [0.86, 0.56, 0.2];
+          var f = q.createLinearGradient(0, S.base, 0, S.H), a = lit ? [0.6, 0.34, 0.12] : [0.86, 0.52, 0.18]; // dark enough for the axis to be read on it
           f.addColorStop(0, 'rgba(0,0,0,' + a[0] + ')'); f.addColorStop(0.35, 'rgba(0,0,0,' + a[1] + ')'); f.addColorStop(0.72, 'rgba(0,0,0,' + a[2] + ')'); f.addColorStop(1, 'rgba(0,0,0,0)');
           q.fillStyle = f; q.fillRect(0, 0, S.W, S.H);
         });
@@ -531,7 +531,15 @@ const out = {};
       if (pat.setTransform) pat.setTransform(new DOMMatrix().scale(1.8 / S.dpr));
       g.globalAlpha = 0.24; g.fillStyle = pat; g.fillRect(0, src.y, o.w, base - src.y);
       g.restore();
+      // it passes behind the page's text, and behind the multiple, and dims there, so every word stays readable wherever the beam points
+      for (var q = 0; q < S.avoid.length; q++) { var av = S.avoid[q]; if (av.t < S.base) shade(g, av.l + o.x, av.t + o.y, av.r - av.l, av.b - av.t, S.touch ? 0.1 : 0.13); }
+      if (S.placed) { var pw = S.pw * S.ps, ph = S.ph * S.ps; shade(g, S.px + (S.pw - pw) / 2 + o.x, S.py + S.ph - ph + o.y, pw, ph, 0.07 * (1 - S.dim)); }
       g.globalCompositeOperation = 'source-over';
+    }
+    /* take light away from a rectangle, softly */
+    function shade(g, x, y, w, h, a) {
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')';
+      for (var e = 0; e < 8; e++) { var r = 30 - e * 5; g.beginPath(); if (g.roundRect) g.roundRect(x - r, y - r, w + 2 * r, h + 2 * r, 20 + r); else g.rect(x - r, y - r, w + 2 * r, h + 2 * r); g.fill(); }
     }
 
     /* turf in the light between x0 and x1, with a little spill past the chalk */
@@ -598,7 +606,7 @@ const out = {};
       rx = bwid * 0.62 + 46; ry = S.ground * 0.62;
       g.translate(cx, S.base); g.scale(1, ry / rx);
       pool = g.createRadialGradient(0, 0, 0, 0, 0, rx);
-      pool.addColorStop(0, rgba(COL.warm, 0.2 * I)); pool.addColorStop(0.55, rgba(COL.warm, 0.07 * I)); pool.addColorStop(1, rgba(COL.warm, 0));
+      pool.addColorStop(0, rgba(COL.warm, 0.09 * I)); pool.addColorStop(0.55, rgba(COL.warm, 0.035 * I)); pool.addColorStop(1, rgba(COL.warm, 0));
       g.fillStyle = pool; g.beginPath(); g.arc(0, 0, rx, 0, Math.PI * 2); g.fill();
       g.restore();
 

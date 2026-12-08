@@ -28,6 +28,19 @@
   margin: 0 auto; padding: 8px var(--pad); font-size: 14.5px; color: var(--chalk);
 }
 
+/* ---------- play money, on the test network ---------- */
+.ribbon {
+  position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 6px 14px; flex-wrap: wrap;
+  width: fit-content; max-width: calc(100% - 2 * var(--pad)); margin: -6px auto 4px; padding: 6px 8px 6px 18px; border-radius: 999px;
+  font-size: 14.5px; line-height: 20px; color: var(--chalk-2); background: oklch(0.15 0.02 165 / .62); box-shadow: inset 0 0 0 1px oklch(0.97 0.02 95 / .14);
+}
+.ribbon:not(:has(button)) { padding-right: 18px; }
+.ribbon b { font-weight: 560; color: var(--flood); }
+.ribbon button { padding: 5px 14px; border: 0; border-radius: 999px; cursor: pointer; font: 560 14.5px/20px var(--ui); color: var(--ink-on-flood); background: var(--flood-2); }
+.ribbon button:hover { background: var(--flood); }
+.ribbon button:disabled { cursor: default; color: var(--chalk); background: oklch(0.97 0.01 100 / .1); }
+.play .sheet-lede { margin-top: 12px; }
+
 /* ---------- sheets ---------- */
 /* a sheet is never taller than the screen: it scrolls inside, with its title and close button in reach */
 .sheet { max-height: 100dvh; }
@@ -79,6 +92,9 @@
   .field-still svg { top: 112px; bottom: 78px; height: calc(100% - 190px); }
   .field-hint.is-blocked { opacity: 0; }
   .nav-bal { display: none; }
+  .ribbon { margin: 0 var(--pad) 4px; max-width: none; padding: 5px 6px 5px 14px; border-radius: 16px; justify-content: space-between; font-size: 14px; }
+  .ribbon span { flex: 1; min-width: 0; line-height: 18px; }
+  .ribbon button { min-height: 34px; }
   .status-line { bottom: calc(150px + env(safe-area-inset-bottom)); }
   .foot-links { padding-left: 0; flex-direction: column; }
   .foot { padding-bottom: calc(176px + env(safe-area-inset-bottom)); }

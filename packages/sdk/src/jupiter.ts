@@ -4,7 +4,13 @@
 import { type Connection, PublicKey } from '@solana/web3.js';
 import { RateLimiter, requestJson } from './http.ts';
 
-export const JUPITER_PREDICTION_PROGRAM_ID = new PublicKey('3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp');
+/** Jupiter Prediction on mainnet, whatever network this runs against. */
+export const JUPITER_MAINNET_PROGRAM_ID = new PublicKey('3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp');
+/**
+ * Whose result accounts settle a market. Mainnet: Jupiter Prediction's own program. On Solana's test network Jupiter does
+ * not exist, and NEXT_PUBLIC_RESULTS_PROGRAM names programs/results-relay, which holds copies of its results.
+ */
+export const JUPITER_PREDICTION_PROGRAM_ID = new PublicKey(process.env.NEXT_PUBLIC_RESULTS_PROGRAM || JUPITER_MAINNET_PROGRAM_ID);
 /** sha256("account:MarketResult")[0..8] */
 export const MARKET_RESULT_DISCRIMINATOR = Uint8Array.from(Buffer.from('e474c0ea7d36458e', 'hex'));
 export const MARKET_RESULT_SEED = 'market_result';
@@ -239,9 +245,9 @@ export class JupiterClient {
 }
 
 /** PDA(["market_result", marketIdHash], Jupiter Prediction): where Jupiter writes this bracket's result. */
-export function deriveMarketResultAddress(marketIdHash: string): PublicKey {
+export function deriveMarketResultAddress(marketIdHash: string, program: PublicKey = JUPITER_PREDICTION_PROGRAM_ID): PublicKey {
   if (!/^[0-9a-f]{32}$/.test(marketIdHash)) throw new Error(`marketIdHash must be 32 lowercase hex chars, got "${marketIdHash}"`);
-  return PublicKey.findProgramAddressSync([Buffer.from(MARKET_RESULT_SEED), Buffer.from(marketIdHash, 'ascii')], JUPITER_PREDICTION_PROGRAM_ID)[0];
+  return PublicKey.findProgramAddressSync([Buffer.from(MARKET_RESULT_SEED), Buffer.from(marketIdHash, 'ascii')], program)[0];
 }
 
 export const OUTCOME_NAMES = ['no', 'yes', 'split', 'refund'] as const;

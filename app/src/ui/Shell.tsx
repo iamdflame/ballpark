@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useNetStatus } from '../hooks/index.ts';
+import { PlayRibbon } from './PlayMoney.tsx';
 import { ConnectButton } from './wallet.tsx';
 
 export function Mark({ className = 'mark' }: { className?: string }) {
@@ -79,6 +80,7 @@ export function Nav() {
           </Link>
         ))}
       </nav>
+      <PlayRibbon />
       <NetLine />
     </>
   );

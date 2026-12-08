@@ -19,7 +19,7 @@ export interface ApiMarket {
   volumeUsd: number | null;
   polymarketUrl: string | null;
   curve: { ok: boolean; reason: string | null; coverage: number; rawSum: number; sourceFetchedAt: string; sourceAgeMs: number } | null;
-  buckets: { label: string; lower: number | null; upper: number | null; marketId: string; resultAccount: string | null; prob: number | null; mid: number | null }[];
+  buckets: { label: string; lower: number | null; upper: number | null; marketId: string; resultAccount: string | null; prob: number | null; mid: number | null; ask?: number | null }[];
 }
 
 export interface UiMarket extends Story {
@@ -32,6 +32,8 @@ export interface UiMarket extends Story {
   resultAccounts: (string | null)[];
   /** Each bracket's chance in parts per million (they add to 1,000,000), or null when the source has no readable price. */
   probs: number[] | null;
+  /** What one share of each bracket costs to buy at the source right now, in dollars; null where nobody is selling. */
+  asks: (number | null)[];
   closeTs: number;
   /** Traded on Jupiter Prediction, in dollars. */
   sourceVolumeUsd: number | null;
@@ -55,6 +57,7 @@ export function toUiMarket(m: ApiMarket): UiMarket {
     labels: m.buckets.map((b) => b.label),
     resultAccounts: m.buckets.map((b) => b.resultAccount),
     probs: m.curve?.ok && complete ? m.buckets.map((b) => b.prob!) : null,
+    asks: m.buckets.map((b) => b.ask ?? null),
     closeTs: m.closeTs,
     sourceVolumeUsd: m.volumeUsd,
     sourceUrl: m.polymarketUrl,

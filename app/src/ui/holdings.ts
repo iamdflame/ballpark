@@ -8,6 +8,7 @@ import type { ResultRead, SettlementPlan } from '@ballpark/sdk/settlement';
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import { type Connection, PublicKey } from '@solana/web3.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import '../core/bytes.ts';
 import { type OwnedPosition, fetchMarkets, fetchPositions } from '../core/chain.ts';
 import { fetchQuote } from '../core/quotes.ts';
 import { type Polled, useAppConfig, usePoll } from '../hooks/index.ts';

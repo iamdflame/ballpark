@@ -11,6 +11,8 @@ export interface AppConfig {
   usdcMint: PublicKey;
   /** Origin of /api/*; '' means the same origin as the page. */
   apiBase: string;
+  /** Not mainnet: the USDC is play money, and results are copies made by our relay. */
+  playMoney: boolean;
 }
 
 const USDC_MAINNET = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
@@ -57,6 +59,7 @@ export function readConfig(env: Record<string, string | undefined> = {
     programId: new PublicKey((env.NEXT_PUBLIC_PROGRAM_ID ?? DEFAULT_PROGRAM).trim()),
     usdcMint: new PublicKey((env.NEXT_PUBLIC_USDC_MINT ?? USDC_MAINNET).trim()),
     apiBase,
+    playMoney: cluster !== 'mainnet',
   };
 }
 
@@ -69,7 +72,7 @@ export function absoluteUrl(u: string, origin: string = typeof window === 'undef
 export function explorerUrl(cfg: Pick<AppConfig, 'cluster' | 'rpcUrls'>, id: string, kind: 'tx' | 'account'): string {
   if (cfg.cluster === 'mainnet') return `https://solscan.io/${kind === 'tx' ? 'tx' : 'account'}/${id}`;
   const path = kind === 'tx' ? 'tx' : 'address';
-  if (cfg.cluster === 'devnet') return `https://explorer.solana.com/${path}/${id}?cluster=devnet`;
+  if (cfg.cluster === 'devnet') return `https://solscan.io/${kind === 'tx' ? 'tx' : 'account'}/${id}?cluster=devnet`;
   const local = cfg.rpcUrls.find((u) => /127\.0\.0\.1|localhost/.test(u)) ?? PUBLIC_RPC.localnet;
   return `https://explorer.solana.com/${path}/${id}?cluster=custom&customUrl=${encodeURIComponent(local)}`;
 }

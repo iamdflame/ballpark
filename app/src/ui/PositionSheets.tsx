@@ -35,17 +35,21 @@ export function actionOf(h: Held): string | null {
   }
 }
 
-/** One set of sheets for a whole page. `open` is the position being acted on; `live` finds its latest reading. */
+/**
+ * One set of sheets for a whole page. `open` is the position being acted on, as it was when its button was pressed; that
+ * fixes which sheet this is. `live` finds its latest reading, which the sheet follows until the position is gone.
+ */
 export function PositionSheets({ open, live, onClose }: { open: HoldingItem | null; live: (id: string) => HoldingItem | undefined; onClose: () => void }) {
-  const kept = useRef<HoldingItem | null>(null);
-  const last = useRef<string | null>(null);
-  if (open && last.current !== open.held.id) last.current = open.held.id;
-  if (open) kept.current = live(open.held.id) ?? kept.current ?? open;
-  if (open && kept.current!.held.id !== open.held.id) kept.current = open;
-  const item = kept.current;
+  const shown = useRef<HoldingItem | null>(null);
+  if (open) {
+    const now = live(open.held.id);
+    const before = shown.current?.held.id === open.held.id && shown.current.held.state === open.held.state ? shown.current : open;
+    shown.current = now?.held.state === open.held.state ? now : before;
+  }
+  const item = shown.current;
   if (!item) return null;
-  // the kind is fixed when the sheet opens: a market that settles while its owner is selling does not swap the sheet
-  return item.held.state === 'open' ? <SellSheet key={`s-${item.held.id}`} open={open !== null} item={item} onClose={onClose} /> : <CollectSheet key={`c-${item.held.id}`} open={open !== null} item={item} onClose={onClose} />;
+  const Sheet = item.held.state === 'open' ? SellSheet : CollectSheet;
+  return <Sheet key={`${item.held.state}-${item.held.id}`} open={open !== null} item={item} onClose={onClose} />;
 }
 
 const PARTS = [
@@ -72,16 +76,18 @@ function SellSheet({ open, item, onClose }: { open: boolean; item: HoldingItem; 
   const least = price ? withSlippageDown(price.amount, DEFAULT_SLIPPAGE_BPS) : null;
   const range = heldRange(item);
   const expected = price?.amount ?? null;
+  // what was held when the sale started: once it lands, the position itself already shows what is left
+  const before = useRef(held.shares);
 
   const intent = useCallback((): Intent | null => {
     if (expected === null || shares <= 0n) return null;
+    before.current = held.shares;
     return { kind: 'sell', market: new PublicKey(held.market), lo: held.lo, hi: held.hi, shares, expectedProceeds: expected, label: range };
-  }, [expected, shares, held.market, held.lo, held.hi, range]);
+  }, [expected, shares, held, range]);
 
-  const before = held.shares;
   const done = useCallback(
     (r: Receipt): Outcome => {
-      const left = before > r.shares ? before - r.shares : 0n;
+      const left = before.current > r.shares ? before.current - r.shares : 0n;
       return {
         title: 'Sold.',
         lede: `${usd(r.amount)} is in your wallet.`,
@@ -93,7 +99,7 @@ function SellSheet({ open, item, onClose }: { open: boolean; item: HoldingItem; 
         ],
       };
     },
-    [before, range],
+    [range],
   );
 
   return (

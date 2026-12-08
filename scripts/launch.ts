@@ -176,12 +176,15 @@ async function main(): Promise<void> {
 
   const lamports = await connection.getBalance(admin.publicKey);
   const rentProgramData = deployedSame ? 0 : await connection.getMinimumBalanceForRentExemption(45 + so.length);
-  const rentBuffer = deployedSame ? 0 : await connection.getMinimumBalanceForRentExemption(37 + so.length);
+  // A first deploy writes a buffer and then moves its deposit into the program, so the deposit is needed once. Replacing
+  // a deployed program needs a second one for the buffer, which comes back when it is done.
+  const upgrade = !deployedSame && !!(await connection.getAccountInfo(BALLPARK_PROGRAM_ID));
+  const rentBuffer = upgrade ? await connection.getMinimumBalanceForRentExemption(37 + so.length) : 0;
   const rentProgram = deployedSame ? 0 : await connection.getMinimumBalanceForRentExemption(36);
   const perMarket = 0.03 * LAMPORTS_PER_SOL; // market account rent and the two creation transactions
   const seedSol = cluster === 'mainnet' && !args['skip-seed'] ? 0.2 * LAMPORTS_PER_SOL : 0;
   const needLamports = rentProgramData + rentBuffer + rentProgram + (deployedSame ? 0 : 0.05 * LAMPORTS_PER_SOL) + (config ? 0 : 0.01 * LAMPORTS_PER_SOL) + events.length * perMarket + seedSol;
-  console.log(`SOL: has ${sol(lamports)}, needs about ${sol(needLamports)} (program ${sol(rentProgramData + rentProgram)}, deploy buffer ${sol(rentBuffer)} returned after the deploy, ${events.length} markets, Jupiter seeding ${sol(seedSol)})`);
+  console.log(`SOL: has ${sol(lamports)}, needs about ${sol(needLamports)} (program ${sol(rentProgramData + rentProgram)}, ${rentBuffer ? `upgrade buffer ${sol(rentBuffer)} returned afterwards, ` : ''}${events.length} markets, Jupiter seeding ${sol(seedSol)})`);
 
   let walletUsdc = 0n;
   if (usdcMint) walletUsdc = await tokenBalance(associatedTokenAddress(admin.publicKey, usdcMint));

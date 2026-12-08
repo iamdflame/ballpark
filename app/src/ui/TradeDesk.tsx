@@ -110,7 +110,8 @@ export function TradeDesk({ market, head, questionAs = 'h2', arrive = false, chi
     return () => clearTimeout(t);
   }, [full]);
 
-  const buyLabel = trading && rp.sold ? `Buy ${text}` : why.label;
+  const fits = !!ticket && ticket.shares <= live.fees.maxTradeShares && ticket.shares >= live.fees.minTradeShares;
+  const buyLabel = trading && rp.sold && fits ? `Buy ${text}` : why.label;
   const closes = live.now / 1000 < market.closeTs;
 
   return (
@@ -204,11 +205,11 @@ export function TradeDesk({ market, head, questionAs = 'h2', arrive = false, chi
               <Roll text={ticket ? usd(ticket.payout) : '–'} />
             </p>
           </div>
-          <button type="button" className="buy" disabled={!trading || !ticket} onClick={() => setOpen(true)}>
+          <button type="button" className="buy" disabled={!trading || !fits} onClick={() => setOpen(true)}>
             <span className="buy-label">{buyLabel}</span>
-            <span className="buy-sub">{trading && ticket ? `${cents(price)} a share, pays ${times(ticket.multiple)}` : why.brief}</span>
+            <span className="buy-sub">{trading && fits ? `${cents(price)} a share, pays ${times(ticket.multiple)}` : why.brief}</span>
           </button>
-          <p className="trust">{trading && ticket ? glue(`Each share pays $1 if ${market.noun ? 'the count' : 'it'} lands in ${text}.`) : glue(why.text)}</p>
+          <p className="trust">{trading && fits ? glue(`Each share pays $1 if ${market.noun ? 'the count' : 'it'} lands in ${text}.`) : glue(why.text)}</p>
         </div>
       </aside>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
@@ -251,6 +252,8 @@ function whyNot(live: LiveMarket, sold: boolean, ticket: Ticket | null): { label
       if (!live.probs) return { label: 'Waiting for a price', brief: 'This clears by itself', text: "The source's prices aren't readable right now. This clears by itself." };
       if (!sold) return { label: 'Too likely to sell', brief: 'Narrow it a little', text: "That range is close to certain, and the pool doesn't sell above 99¢ a share. Narrow it a little." };
       if (!ticket) return { label: 'Pick an amount', brief: 'At least $1', text: 'Choose how much to put in.' };
+      if (ticket.shares > live.fees.maxTradeShares) return { label: 'Too much for one trade', brief: `It can pay ${usdUnits(live.fees.maxTradeShares)} at most`, text: `One trade here can pay ${usdUnits(live.fees.maxTradeShares)} at most. Put in about ${usd(Math.floor((Number(live.fees.maxTradeShares) / 1e6) * (Number(ticket.cost) / Number(ticket.shares))), 0)} or less, or pick a wider range.` };
+      if (ticket.shares < live.fees.minTradeShares) return { label: 'Too small to trade', brief: 'Put in a little more', text: `The smallest trade pays ${usdUnits(live.fees.minTradeShares)} or more. Put in a little more.` };
       return { label: '', brief: '', text: '' };
   }
 }

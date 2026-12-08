@@ -3,6 +3,7 @@
 //        [--settle-days 14] [--quote-age 30] [--dry-run] [--admin <keypair path>] [--program <id>] [--resume <market id>]
 //        [--rpc <url>]   (an RPC for the cluster, e.g. Helius; the registry still records the cluster name)
 // --quote-age is how many seconds a signed price stays valid on this market (5..60; the program allows up to 60).
+// --max-trade is the most one trade can pay, in USDC (the program's default is 100).
 //   30 leaves a wallet time to approve; the price service's last look still refuses a price that moved meanwhile.
 // The definition comes from data/catalogue.json (npm run discover). Bucket i on chain is bucket i of the definition
 // (ascending lower edge, at `decimals`) with the result account Jupiter will write for that bracket. An open-below
@@ -54,6 +55,7 @@ const { values: args } = parseArgs({
     cap: { type: 'string', default: '100' },
     'settle-days': { type: 'string', default: '14' },
     'quote-age': { type: 'string', default: '30' },
+    'max-trade': { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     admin: { type: 'string' },
     program: { type: 'string' },
@@ -76,7 +78,10 @@ async function main(): Promise<number> {
 
   // ---------------------------------------------------------------- definition -> program arguments
   const cat = JSON.parse(readFileSync(resolve(root, args.catalogue!), 'utf8')) as { generatedAt: string; markets: MarketDefinition[] };
-  const def = cat.markets.find((m) => m.eventId === args.event) ?? fail(`${args.event} is not in ${args.catalogue} (generated ${cat.generatedAt}); run npm run discover`);
+  const listed = cat.markets.find((m) => m.eventId === args.event) ?? fail(`${args.event} is not in ${args.catalogue} (generated ${cat.generatedAt}); run npm run discover`);
+  // The catalogue holds Jupiter's mainnet addresses. With NEXT_PUBLIC_RESULTS_PROGRAM set (devnet), each bracket points at
+  // the address its copied result will have.
+  const def: MarketDefinition = { ...listed, buckets: listed.buckets.map((b) => ({ ...b, resultAccount: b.marketIdHash ? deriveMarketResultAddress(b.marketIdHash).toBase58() : b.resultAccount })) };
   const now = Math.floor(Date.now() / 1000);
   const n = def.buckets.length;
   const bytes = (s: string) => Buffer.byteLength(s, 'utf8');
@@ -181,7 +186,7 @@ async function main(): Promise<number> {
         cap,
         closeTs: BigInt(def.closeTs),
         settleDeadline: BigInt(def.closeTs + settleWindow),
-        fees: { quoteMaxAgeSecs: quoteAge },
+        fees: { quoteMaxAgeSecs: quoteAge, ...(args['max-trade'] ? { maxTradeShares: BigInt(Math.round(Number(args['max-trade']) * 1e6)) } : {}) },
       },
     });
     names = txs.map((_, i) => (i === 0 ? 'create_market' : 'add_buckets'));

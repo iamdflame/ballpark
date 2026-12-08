@@ -6,7 +6,11 @@ import { BALLPARK_IDL } from './idl/idl.ts';
 export const BALLPARK_PROGRAM_ID = new PublicKey(BALLPARK_IDL.address);
 
 /** Jupiter Prediction Market program (mainnet). The program hard-codes it as the only owner it accepts for results. */
-export const JUPITER_PREDICTION_PROGRAM_ID = new PublicKey('3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp');
+/**
+ * Whose result accounts settle a market. Mainnet: Jupiter Prediction's own program. On Solana's test network Jupiter does
+ * not exist, and NEXT_PUBLIC_RESULTS_PROGRAM names programs/results-relay, which holds copies of its results.
+ */
+export const JUPITER_PREDICTION_PROGRAM_ID = new PublicKey(process.env.NEXT_PUBLIC_RESULTS_PROGRAM || '3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp');
 /** sha256("account:MarketResult")[0..8] */
 export const MARKET_RESULT_DISCRIMINATOR = Uint8Array.from([0xe4, 0x74, 0xc0, 0xea, 0x7d, 0x36, 0x45, 0x8e]);
 

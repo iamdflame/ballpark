@@ -24,3 +24,7 @@ node_modules
 
 # a local chain with markets in every state: needs tests/, which is not uploaded
 /app/scripts/local-stage.*
+
+# build folders of a second local server (NEXT_DIST_DIR)
+.next-*
+/app/scripts/rehearse-testnet.*

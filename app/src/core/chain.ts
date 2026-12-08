@@ -43,6 +43,8 @@ export async function fetchMarkets(conn: Connection, markets: readonly PublicKey
 export interface OwnedPosition {
   address: PublicKey;
   account: PositionAccount;
+  /** What its account holds in SOL: the deposit that comes back to the owner when the position closes. */
+  lamports: number;
 }
 
 /** Every open position a wallet holds in this program (positions close when sold out or redeemed). */
@@ -53,7 +55,7 @@ export async function fetchPositions(conn: Connection, owner: PublicKey, program
   ];
   if (market) filters.push({ memcmp: { offset: POSITION_MARKET_OFFSET, bytes: market.toBase58() } });
   const accounts = await conn.getProgramAccounts(programId, { commitment: 'confirmed', filters });
-  return accounts.map((a) => ({ address: a.pubkey, account: decodePosition(a.account.data) }));
+  return accounts.map((a) => ({ address: a.pubkey, account: decodePosition(a.account.data), lamports: a.account.lamports }));
 }
 
 /** Shares a wallet holds in one range (0 when the position account does not exist). */

@@ -9,8 +9,13 @@ pub const POSITION_SEED: &[u8] = b"position";
 // ---------------------------------------------------- Jupiter Prediction
 /// Jupiter Prediction Market program on mainnet. Hard-coded on purpose: no
 /// instruction can change which program's result accounts settle a market.
+#[cfg(not(feature = "devnet"))]
 pub const JUPITER_PREDICTION_PROGRAM_ID: Pubkey =
     pubkey!("3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp");
+/// The devnet build only: programs/results-relay, which holds copies of Jupiter's mainnet results.
+#[cfg(feature = "devnet")]
+pub const JUPITER_PREDICTION_PROGRAM_ID: Pubkey =
+    pubkey!("2jxZC6fPmVwQVWAD7FkRcx7xdFfNKaHkiSqPFQLbUrgX");
 /// sha256("account:MarketResult")[0..8]
 pub const MARKET_RESULT_DISCRIMINATOR: [u8; 8] = [0xe4, 0x74, 0xc0, 0xea, 0x7d, 0x36, 0x45, 0x8e];
 pub const MARKET_RESULT_SEED: &[u8] = b"market_result";

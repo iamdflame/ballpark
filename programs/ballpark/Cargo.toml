@@ -11,6 +11,9 @@ name = "ballpark"
 
 [features]
 default = []
+# Solana's public test network, where Jupiter Prediction does not exist: results are read from programs/results-relay,
+# which holds copies of Jupiter's. Never set for mainnet.
+devnet = []
 cpi = ["no-entrypoint"]
 no-entrypoint = []
 no-log-ix-name = []

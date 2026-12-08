@@ -159,6 +159,7 @@ export function marketFromChain(address: string, m: MarketAccount): UiMarket {
     labels: buckets.map((_, i) => rangeText(ladder, i, i)),
     resultAccounts: m.resultAccounts.map((r) => r.toBase58()),
     probs: null,
+    asks: [],
     closeTs: Number(m.closeTs),
     sourceVolumeUsd: null,
     sourceUrl: null,

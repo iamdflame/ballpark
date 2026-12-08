@@ -1,0 +1,16 @@
+{
+ "about": "Jupiter Prediction's result accounts for POLY-1501418 \"Elon Musk # tweets December 5 - December 7, 2026?\", read from Solana mainnet on 2026-12-07 at slot 478713658. Two of the nine brackets have one; data null means no account exists.",
+ "owner": "3ZZuTbwC6aJbvteyVxXUS7gtFYdf7AuXeitx6VyvjvUp",
+ "closeTs": 1796662800,
+ "brackets": [
+  { "label": "40-64", "lower": 40, "result": "3v3fCWibkMonssrzxm3bpB7znrY86y13o1621egfzkZ3", "data": null },
+  { "label": "65-89", "lower": 65, "result": "4u6iSsW88da7uZEPmASke1JuwrPqCrcJrvHf6B1U9wpz", "data": null },
+  { "label": "90-114", "lower": 90, "result": "3AQ6UEQwdmgeSkoK72j8wiFUVYUDbzF9iCxArKitYYUu", "data": "5HTA6n02RY4gAAAAM2IyZmE3ZjRmNWQ5NDc0YjQ4NjMyMDBmOWQ0ZmZiMGQAyIMWawAAAAABx4MWawAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" },
+  { "label": "115-139", "lower": 115, "result": "4BHgeWHn9Au5TrsjgvZPe9FvrEv2gG1ic7DLdKZECMes", "data": "5HTA6n02RY4gAAAAOWYzMmRkMWRlMDkyZDFkNTNmOGE0Njk0MTEzMGNmZDcBlAQXawAAAAABkwQXawAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" },
+  { "label": "140-164", "lower": 140, "result": "84A26AgzagReMarnmnPkfr2G4Ms5CF72rhoyToxhBB83", "data": null },
+  { "label": "165-189", "lower": 165, "result": "4g5NyxVST9cjBP5myDQCUCQtMnvy19w1UTzWDCac1NHQ", "data": null },
+  { "label": "190-214", "lower": 190, "result": "DdrsdRLFU7ADuVVTcj678nqHSSufemLTqWpAmi3j3Kpg", "data": null },
+  { "label": "215-239", "lower": 215, "result": "Cs2y6eskN1BmPHMvzEmd1uaV7BdVcfHJBCJ3XBDyHRW7", "data": null },
+  { "label": "240+", "lower": 240, "result": "3NqyoP9dmn3zegRgjNK5zWgDpaontuPBxKTF48XJFn44", "data": null }
+ ]
+}

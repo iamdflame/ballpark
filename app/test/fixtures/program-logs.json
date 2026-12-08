@@ -1,0 +1,115 @@
+{
+ "about": "Output of the built program (sha256 a89350a1…) run in LiteSVM: one market of six brackets, two buys and a sell, a settlement from a Jupiter-shaped YES result, and both redeems.",
+ "market": "76gbHeenKfhdKdFUAQTVDojvByYaT766yPrnFXSf2tyy",
+ "closeTs": 1786406400,
+ "priceSigner": "9EpNBo7U55497qZMzrjkFsswFQgWoia3KZeiT8LXxwej",
+ "transactions": [
+  {
+   "name": "buy",
+   "signature": "65jBor8G3b73U1XF26RwHLCJrNTQmMRhkWkmgorUm4kpPENdvGf24nj18QxzR8P4LA6p3edvbTQb55HYT7j6Vst3",
+   "slot": 100,
+   "blockTime": 1786320000,
+   "logs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 invoke [1]",
+    "Program log: Instruction: Buy",
+    "Program 11111111111111111111111111111111 invoke [2]",
+    "Program 11111111111111111111111111111111 success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 377912 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program data: wTjXGJxMKmhamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvHoUlXaUPgjym91ExbOUZ7VHWrcK8tLqkwbYRTOYr8wXAQOAlpgAAAAAAEzagwAAAAAAbi8NAAAAAACAFHlqAAAAAIAUeWoAAAAA",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 consumed 26245 of 399850 compute units",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 success"
+   ],
+   "transaction": "Av4pY9dUUnkjIA1q09Jy5UhP4Tk1bcYxAgdRcD9gTh3EojzGaF6HSmPqyAfnyktRO/Ydg6ky9TsJTvj+advorAh5zrqjo5j+fhajj3iDAvv3ke2QbFBaxwcgpQHdOddD/XQk+jX3QC0Tv76lQ5YU4LKmtumMsFQ2YUetUXEivukJgAIBBg16FJV2lD4I8pvdRMWzlGe1R1q3CvLS6pMG2EUzmK/MF3pnmh3wDGMgU6BZ0t43B+QK2HXgRSVNrTHhbgdNuOc87Xu71lFgG7AdzKCKzvuG/dAu2/rUHh4q/qkPx1pBB+JamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvGZ/cbeJYJtywYmMJ6pTodzo0nkXtdYsCkC2GUbxV9NUS6mKamC/IREksL/S7d8rLoC5uORiiIkFspQawATxOsZYFeQIoeJyk0quP4pD2vjcIPOUG7GpXNpnsAw82WGkewMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAA31G1nyT+74S+UKPg41A/wVwdEkn9Ipk/MpwRIAAAABZJTGNqi/gkvPzGzQPSNSIR33eG6/u0ldQqeiw1mTztAan1RcYe9FmNdrUBFX9wsDBJMaPIVZ1pdu6y18IAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAwcABQKAGgYACAC1AQEAMAD//xAA//9wAEUA//96Z5od8AxjIFOgWdLeNwfkCth14EUlTa0x4W4HTbjnPDUKEdDgjiCwHHgYl4kjYW5/CJAcVzV2tEMYPUnQ/wzeH/1qioXp5zx6mBlwb9KMhPkq9LeXzJzBb8hh4ZUgCwtCUFExWprKnYsc7bFd10Tr9JW7sC6uNR9V659BL2LeeLtgz7yAFHlqAAAAAAZQwwAAQA0DAIAaBgCQ0AMAgDgBACBOAAAJCgACAwQFBgoLDAEbZgY9EgHa6+oBA4CWmAAAAAAAgJaYAAAAAAABAA=="
+  },
+  {
+   "name": "sell",
+   "signature": "5ESP73SAsxsLmre3MDZmaFf4tGSfnRvvFuxqjBVM2TfeH1dBU1kLBhYVYbkpDV3em7hxKMqLrFmzTi1T6RXhQQ7L",
+   "slot": 101,
+   "blockTime": 1786320060,
+   "logs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 invoke [1]",
+    "Program log: Instruction: Sell",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 381514 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program data: zcvSymALwApamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvHoUlXaUPgjym91ExbOUZ7VHWrcK8tLqkwbYRTOYr8wXAQMACT0AAAAAAMgEMwAAAAAAMsEMAAAAAAC8FHlqAAAAALwUeWoAAAAA",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 consumed 22596 of 399850 compute units",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 success"
+   ],
+   "transaction": "AtOn9Ht4zrVGp6NZCScwyxSxTARAT0U3wBbJGoWTU/tm3vEPFit0Mvlzvr98RkQb2KpCr+Iw1feb09VlDbqOpQO46D0m1vt9Oytp2aeMceITMQUZ2aI/gkByZ43ejSXdMGAO2xo0Iv54zlRVNpWVtV2ud1W4cNGoczOlDJv+LiwPgAIBBQx6FJV2lD4I8pvdRMWzlGe1R1q3CvLS6pMG2EUzmK/MF3pnmh3wDGMgU6BZ0t43B+QK2HXgRSVNrTHhbgdNuOc87Xu71lFgG7AdzKCKzvuG/dAu2/rUHh4q/qkPx1pBB+JamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvGZ/cbeJYJtywYmMJ6pTodzo0nkXtdYsCkC2GUbxV9NUS6mKamC/IREksL/S7d8rLoC5uORiiIkFspQawATxOsZYFeQIoeJyk0quP4pD2vjcIPOUG7GpXNpnsAw82WGkewMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAA31G1nyT+74S+UKPg41A/wVwdEkn9Ipk/MpwRIAAAABZJTGNqi/gkvPzGzQPSNSIR33eG6/u0ldQqeiw1mTztAan1RcYe9FmNdrUBFX9wsDBJMaPIVZ1pdu6y18IAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwMHAAUCgBoGAAgAtQEBADAA//8QAP//cABFAP//emeaHfAMYyBToFnS3jcH5ArYdeBFJU2tMeFuB0245zynhDn2u2xAu67vB0J5QQ9zIUR0JerNeEYnRNfPG9e4xytPCB5H70/ci4KKjUmdJ3V7ax4HYqEdo7CJ+Bh8c58BQlBRMVqayp2LHO2xXddE6/SVu7AurjUfVeufQS9i3ni7YM+8vBR5agAAAAAGUMMAAEANAwCAGgYAkNADAIA4AQAgTgAACQkAAgMEBQYKCwEbM+aFpAF/g60BAwAJPQAAAAAAAAAAAAAAAAABAA=="
+  },
+  {
+   "name": "buy-loser",
+   "signature": "3DugyhSwmLHNwzkwMU3Jo5xhHTubwjFzdrp1kSg5H21jaqnffkqRp6Q1jChxpCsHzuj42RpkLDcEfAQEGphJbm1w",
+   "slot": 102,
+   "blockTime": 1786320120,
+   "logs": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 invoke [1]",
+    "Program log: Instruction: Buy",
+    "Program 11111111111111111111111111111111 invoke [2]",
+    "Program 11111111111111111111111111111111 success",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 376478 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program data: wTjXGJxMKmhamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvHoUlXaUPgjym91ExbOUZ7VHWrcK8tLqkwbYRTOYr8wXAABAS0wAAAAAALAkAwAAAAAA8KAAAAAAAAD4FHlqAAAAAPgUeWoAAAAA",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 consumed 27679 of 399850 compute units",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 success"
+   ],
+   "transaction": "Am8qbgwO/xCarAiWDLrQOyxQzooMP/8bzCgqJasBj4KOgSlGNWgbB/NlDfYezM/bXVVliM1Hh0f1/ceiaUPUZQYfBAPIV4rj5Z2R8gT6NsHTpIXVnCE3041zGtLhezrx20KgfuUeDETL6EqIlPBN93S2eX29/h6B8UuBXvJJBcEPgAIBBg16FJV2lD4I8pvdRMWzlGe1R1q3CvLS6pMG2EUzmK/MF3pnmh3wDGMgU6BZ0t43B+QK2HXgRSVNrTHhbgdNuOc87Xu71lFgG7AdzKCKzvuG/dAu2/rUHh4q/qkPx1pBB+JamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvNGDoVrPY0xHqEa6U/JaIs/h4ZVYEEoy8JMWVlNB+TFPS6mKamC/IREksL/S7d8rLoC5uORiiIkFspQawATxOsZYFeQIoeJyk0quP4pD2vjcIPOUG7GpXNpnsAw82WGkewMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAA31G1nyT+74S+UKPg41A/wVwdEkn9Ipk/MpwRIAAAABZJTGNqi/gkvPzGzQPSNSIR33eG6/u0ldQqeiw1mTztAan1RcYe9FmNdrUBFX9wsDBJMaPIVZ1pdu6y18IAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHAwcABQKAGgYACAC1AQEAMAD//xAA//9wAEUA//96Z5od8AxjIFOgWdLeNwfkCth14EUlTa0x4W4HTbjnPOTwDYn2FqZl5yr7sJqxVzmAq2r88oLA47FHv69EsRJesg0XS8DdLwETLepRNZ5ojClS02Ihcuwc07rPNonYmwBCUFExWprKnYsc7bFd10Tr9JW7sC6uNR9V659BL2LeeLtgz7z4FHlqAAAAAAZAnAAAIL8CAKBoBgCg9wMAgDgBACBOAAAJCgACAwQFBgoLDAEbZgY9EgHa6+oAAEBLTAAAAAAAgJaYAAAAAAABAA=="
+  },
+  {
+   "name": "settle",
+   "signature": "J11yKrDkiio8MDTkcuJP3mUwosXPFexUp2it4HZUQdoubstRpeEENPpPuf7E4KKnYNArR4MttqpQPkKroM4QvZH",
+   "slot": 103,
+   "blockTime": 1786414200,
+   "logs": [
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 invoke [1]",
+    "Program log: Instruction: Settle",
+    "Program data: 6NIoEY58ke5amsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvALaky8LpRekgFjRUhR5gJYJ1x6MxJuLKVpP+dixG8UuyoCNWwAAAAAAeIR6agAAAAA=",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 consumed 12783 of 200000 compute units",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 success"
+   ],
+   "transaction": "AQ6pEDabvSfPGLpPQTQOAZEZN2xcoh+NuEv5Lml/+Ciq/yx5cIjmJoCjzGMWqYfaIwpWyTHEAU0ZkgA7GEaTowyAAQACBTVnSZWQddCy5E65HkCN9IduKD+mfMV4ehqpE79p7HON7Xu71lFgG7AdzKCKzvuG/dAu2/rUHh4q/qkPx1pBB+JamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvFklMY2qL+CS8/MbNA9I1IhHfd4br+7SV1Cp6LDWZPO02pMvC6UXpIBY0VIUeYCWCdcejMSbiylaT/nYsRvFLsoHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwEDAwECBAmvKrlXkINm1AIA"
+  },
+  {
+   "name": "redeem",
+   "signature": "3qNm3SY2YRmXu2KR772c1zWo1kpJNYsvF5HkWYfWjBTZaaMMLEs5BFFbzzRdep4Dswj68hiYpipMbRVjxMftENMT",
+   "slot": 104,
+   "blockTime": 1786414260,
+   "logs": [
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 invoke [1]",
+    "Program log: Instruction: Redeem",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 184409 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+    "Program data: Dh23Rx+layZamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvHoUlXaUPgjym91ExbOUZ7VHWrcK8tLqkwbYRTOYr8wXAQOAjVsAAAAAAICNWwAAAAAAtIR6agAAAAA=",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 consumed 19680 of 200000 compute units",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 success"
+   ],
+   "transaction": "AY3AOvKJlk05wOHhzX7Kkil45elrOf+QXCWjTVCRb7a4JWgb6Qm+xe5+ZIvFv9n5U1dW+WbRg2VKs0SgkoJyrQ6AAQACCHoUlXaUPgjym91ExbOUZ7VHWrcK8tLqkwbYRTOYr8wX7Xu71lFgG7AdzKCKzvuG/dAu2/rUHh4q/qkPx1pBB+JamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvGZ/cbeJYJtywYmMJ6pTodzo0nkXtdYsCkC2GUbxV9NUS6mKamC/IREksL/S7d8rLoC5uORiiIkFspQawATxOsZYFeQIoeJyk0quP4pD2vjcIPOUG7GpXNpnsAw82WGke1klMY2qL+CS8/MbNA9I1IhHfd4br+7SV1Cp6LDWZPO0Bt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwEGBwABAgMEBQcIuAxWlUbEYeEA"
+  },
+  {
+   "name": "redeem-loser",
+   "signature": "4qcSoLVH2QRs5yHM5GgLg3ihF8ZJyiEvmwcJgJyf1xVwP6RUAyeDgBuNypqAVQAWKpCSpQ2YaGBqrCbCteTTszGt",
+   "slot": 105,
+   "blockTime": 1786414260,
+   "logs": [
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 invoke [1]",
+    "Program log: Instruction: Redeem",
+    "Program data: Dh23Rx+layZamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvHoUlXaUPgjym91ExbOUZ7VHWrcK8tLqkwbYRTOYr8wXAABAS0wAAAAAAAAAAAAAAAAAtIR6agAAAAA=",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 consumed 17881 of 200000 compute units",
+    "Program 6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3 success"
+   ],
+   "transaction": "Ab/4rDMvtG+xOa2/ivP0erE6AFtIEndRwkpVhZA0nNLhZzcsaJDQip4MljXd5bTbFA+3afTAyq/JXbNo+Qk+pA2AAQACCHoUlXaUPgjym91ExbOUZ7VHWrcK8tLqkwbYRTOYr8wX7Xu71lFgG7AdzKCKzvuG/dAu2/rUHh4q/qkPx1pBB+JamsqdixztsV3XROv0lbuwLq41H1Xrn0EvYt54u2DPvNGDoVrPY0xHqEa6U/JaIs/h4ZVYEEoy8JMWVlNB+TFPS6mKamC/IREksL/S7d8rLoC5uORiiIkFspQawATxOsZYFeQIoeJyk0quP4pD2vjcIPOUG7GpXNpnsAw82WGke1klMY2qL+CS8/MbNA9I1IhHfd4br+7SV1Cp6LDWZPO0Bt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwEGBwABAgMEBQcIuAxWlUbEYeEA"
+  }
+ ],
+ "marketAccount": "277VNwDjxpoAAAAAAAAAAAYAAQIA/wBmemoAAAAAANuMagAAAACAFHlqAAAAAPgUeWoAAAAAAMLrCwAAAAA0+lMAAAAAAERBUgAAAAAAAAAAAAAAAADEA7oAAAAAAAMAAAAAAAAAZADIADIAECcAAEBCDwAAAAAAAOH1BQAAAAAUAAAACwAAAFRlc3QgdHJhZGVzBQAAAHVuaXRzCwAAAFRFU1QtdHJhZGVzBgAAAAAAAAAAAAAACgAAAAAAAAAUAAAAAAAAAB4AAAAAAAAAKAAAAAAAAAAyAAAAAAAAAAYAAAC/k64JRAHkw8nHB+iVXyCkNqQpZF4FwgwAxBKD0DVvXBzcxvYj/XlKQ7iIK5/DQdeqq1QU7CjFzcUiLduoUQxU2pMvC6UXpIBY0VIUeYCWCdcejMSbiylaT/nYsRvFLsrP7tZD6aNi2tx4siudOZ3f3EEnP5tfSQRvyXTT/VCgZ31ytjG8qzt/k4mMTmwOAoU3bs9OKvT08XwB7sQW7ZGlTaZ6Ko8ZAGmvDUAbjIjUjunz/0qYAkLvVjGFf8reN6AGAAAAQEtMAAAAAACAjVsAAAAAAICNWwAAAAAAgI1bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}

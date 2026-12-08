@@ -10,6 +10,7 @@ import { type TradeError, sol, usd } from '../core/errors.ts';
 import type { Intent, Receipt, Stage } from '../core/trade.ts';
 import { useAppConfig, useBalances, useTrade } from '../hooks/index.ts';
 import { Rows, Sheet } from './Sheet.tsx';
+import { PlayMoney } from './PlayMoney.tsx';
 import { WalletChoices, shortKey } from './wallet.tsx';
 
 type TradeApi = ReturnType<typeof useTrade> & {
@@ -207,10 +208,13 @@ function Problem({ error, again, back, confirm }: { error: TradeError; again: ()
   const key = publicKey?.toBase58() ?? '';
   const [copied, setCopied] = useState(false);
   const short = error.code === 'InsufficientUsdc' || error.code === 'InsufficientSol';
+  const cfg = useAppConfig();
   return (
     <>
       {error.detail && <p className="sheet-lede">{error.detail}</p>}
-      {short && (
+      {short && cfg.playMoney ? (
+        <PlayMoney then={again} />
+      ) : short && (
         <Rows
           rows={[
             error.code === 'InsufficientUsdc' ? { label: 'USDC in this wallet', value: b.data ? usd(b.data.usdc) : '…', strong: true } : { label: 'SOL in this wallet', value: b.data ? sol(b.data.lamports) : '…', strong: true },
@@ -235,7 +239,7 @@ function Problem({ error, again, back, confirm }: { error: TradeError; again: ()
         />
       )}
       <div className="sheet-actions">
-        {(error.retryable || short) && (
+        {(error.retryable || (short && !cfg.playMoney)) && (
           <button type="button" className="buy" onClick={again}>
             {error.code === 'PriceMoved' ? `${confirm} at the new price` : 'Try again'}
           </button>

@@ -1,4 +1,4 @@
-// Examiner script for ACCEPTANCE T8 and T9. Sends, with skipPreflight, each transaction the Ballpark
+// Examiner script for  and T9. Sends, with skipPreflight, each transaction the Ballpark
 // program must refuse, then prints each signature with the program error it got.
 //
 //   node scripts/exam-refusals.ts --cluster mainnet|devnet|localnet --market <market pubkey>

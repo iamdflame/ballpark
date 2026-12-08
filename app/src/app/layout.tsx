@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '../styles/floodlight.css';
 import '../styles/app.css';
+import '../styles/pages.css';
 import { Footer } from '../ui/Footer.tsx';
 import { Nav } from '../ui/Shell.tsx';
 import { TradeProvider } from '../ui/trade.tsx';

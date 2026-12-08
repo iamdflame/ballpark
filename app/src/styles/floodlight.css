@@ -19,8 +19,8 @@
   --night-2: oklch(0.205 0.027 162);
   --night-3: oklch(0.25 0.03 160);
   --chalk: oklch(0.97 0.008 105);
-  --chalk-2: oklch(0.89 0.016 100);
-  --chalk-3: oklch(0.79 0.018 102); /* captions and labels: cream at about 70% */
+  --chalk-2: oklch(0.9 0.016 100);
+  --chalk-3: oklch(0.82 0.018 102); /* captions and labels: cream at about 75% */
   --hair: oklch(0.95 0.025 100 / 0.16);
   --flood: oklch(0.975 0.03 92);
   --flood-2: oklch(0.93 0.07 86);
@@ -100,7 +100,7 @@ body.intro .sky::after { animation: curtain 1.3s cubic-bezier(.45, .05, .3, 1) b
 .mark { display: block; width: 26px; height: 26px; color: var(--chalk); }
 .wordmark { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; font-stretch: 96%; }
 .nav-links { display: flex; gap: 30px; }
-.nav-links a { position: relative; font-size: 15px; font-weight: 500; color: var(--chalk-2); text-decoration: none; padding: 6px 0; transition: color .16s;
+.nav-links a { position: relative; font-size: 15px; font-weight: 500; color: oklch(0.94 0.012 102); text-decoration: none; padding: 6px 0; transition: color .16s;
   text-shadow: 0 0 10px oklch(0.13 0.02 165 / .95), 0 0 3px oklch(0.13 0.02 165 / .85); } /* stays legible where it crosses the lamps */
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--chalk); }
 .nav-links a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; border-radius: 2px; background: var(--chalk); }
@@ -144,11 +144,11 @@ body.intro .sky::after { animation: curtain 1.3s cubic-bezier(.45, .05, .3, 1) b
 .market-meta span:first-child { color: var(--chalk-2); }
 
 /* ---------- the ticket: the range, what it costs, what it returns, Buy, and the promise behind the price ---------- */
-.ticket-label { margin: 0; font-size: 15px; line-height: 20px; color: var(--chalk-3); }
-.ticket-range { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 0; white-space: nowrap; }
+.ticket-label { margin: 0; font-size: 15px; line-height: 20px; color: var(--chalk-2); }
+.ticket-range { display: flex; align-items: baseline; gap: 10px; height: 68px; margin: 4px 0 0; white-space: nowrap; } /* one height for every label, so nothing moves while you drag */
 .ticket-range .fig { font-size: 76px; font-weight: 560; line-height: .86; color: var(--flood); }
 .ticket-range.is-long .fig { font-size: 54px; line-height: 1.21; }
-.ticket-range .unit { font-size: 17px; color: var(--chalk-2); }
+.ticket-range .unit { font-size: 17px; line-height: 1; color: var(--chalk-2); }
 .ticket-stats { display: flex; gap: 0 34px; margin: 15px 0 0; padding: 12px 0 0; border-top: 1px solid var(--hair); }
 .ticket-stats div { display: flex; flex-direction: column; gap: 4px; }
 .ticket-stats dt { font-size: 14px; line-height: 20px; color: var(--chalk-3); white-space: nowrap; }
@@ -217,9 +217,9 @@ body.intro .sky::after { animation: curtain 1.3s cubic-bezier(.45, .05, .3, 1) b
   position: absolute; left: 0; top: 0; z-index: 1; display: flex; flex-direction: column; align-items: center;
   transform-origin: 50% 100%; pointer-events: none; white-space: nowrap; will-change: transform;
 }
-.fl-pays-k { font-size: 22px; font-weight: 500; line-height: 1.3; color: oklch(0.95 0.045 90 / .95); text-shadow: 0 0 12px oklch(0.15 0.02 165 / .8); }
+.fl-pays-k { font-size: 23px; font-weight: 520; line-height: 1.3; color: var(--flood); text-shadow: 0 0 12px oklch(0.15 0.02 165 / .8); }
 .fl-pays-v { font-size: 104px; font-weight: 540; line-height: .9; color: var(--flood); filter: drop-shadow(0 0 14px oklch(0.15 0.02 165 / .7)); }
-.fl-axis { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; font: 540 18px/20px var(--display); color: var(--chalk-2); }
+.fl-axis { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; font: 560 18px/20px var(--display); color: var(--chalk); }
 .fl-ax { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; transition: opacity .15s; text-shadow: 0 0 8px oklch(0.15 0.02 165 / .9); }
 .fl-ax.is-hidden { opacity: 0; }
 .fl-ax-unit { left: auto; right: 0; top: 29px; transform: none; font: 450 14px/18px var(--ui); color: var(--chalk-3); }
@@ -355,7 +355,8 @@ body.intro .sky::after { animation: curtain 1.3s cubic-bezier(.45, .05, .3, 1) b
    The question, the curve with thumb-sized grips, the range and its price on one line; the stake and the Buy are docked at the bottom. */
 @media (max-width: 699px) {
   .sky { --sky-fade: linear-gradient(180deg, #000 0%, #000 6%, rgb(0 0 0 / .66) 24%, rgb(0 0 0 / .4) 46%, transparent 86%); }
-  .sky img { aspect-ratio: 780 / 992; }
+  .sky img { aspect-ratio: 780 / 992; margin-top: -22px; }
+  .sky::before { content: ''; position: absolute; inset: 0 0 auto; height: 96px; z-index: 1; background: linear-gradient(180deg, oklch(0.165 0.022 165 / .62) 0%, oklch(0.165 0.022 165 / .5) 55%, transparent 100%); } /* the wordmark and Connect cross the lamps here */
   .nav { height: 56px; gap: 10px; }
   .mark { width: 24px; height: 24px; }
   .wordmark { font-size: 19px; }
@@ -370,7 +371,7 @@ body.intro .sky::after { animation: curtain 1.3s cubic-bezier(.45, .05, .3, 1) b
   .market { grid-template-columns: 68px minmax(0, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
   .market-art { aspect-ratio: 1; border-radius: 10px; }
   .market-q { font-size: 17.5px; line-height: 1.26; }
-  .market-meta { margin-top: 4px; font-size: 14px; }
+  .market-meta { margin-top: 4px; font-size: 14px; color: oklch(0.86 0.018 102); }
 
   .field-wrap { margin: 0; }
   .fl { --fl-headroom: 112px; margin: 0 2px; } /* 22px from each side of the screen: half a grip */
@@ -387,7 +388,7 @@ body.intro .sky::after { animation: curtain 1.3s cubic-bezier(.45, .05, .3, 1) b
   .ticket { margin-top: 9px; }
   .ticket-read { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-top: 9px; border-top: 1px solid var(--hair); }
   .ticket-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .ticket-range { margin: 0; }
+  .ticket-range { height: 44px; margin: 0; }
   .ticket-range .fig { font-size: 51px; line-height: .86; }
   .ticket-range.is-long .fig { font-size: 34px; line-height: 1.29; }
   .ticket-range .unit { display: none; }
