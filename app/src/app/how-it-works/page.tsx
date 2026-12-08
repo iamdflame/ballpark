@@ -161,7 +161,7 @@ export default async function HowItWorks() {
         <section className="hw-sec" aria-labelledby="hwTest">
           <h2 id="hwTest">This site runs on Solana&rsquo;s test network</h2>
           <p className="mk-prose">
-            The questions, the curves and the prices are real and live. The money is play money, free to anyone, so you can try every part of it. The program is the one built for mainnet, with one difference: Jupiter Prediction does not exist on the test network, so a small relay of ours copies its results there from mainnet, in the same layout, and the program settles from the copy. {code('programs/results-relay/src/lib.rs', 'The relay, in full')}. On mainnet nothing of ours touches a result.
+            The questions, the curves and the prices are real and live. The money is play money, free to anyone, so you can try every part of it. You need no wallet: the site can make a test wallet in your browser. Its key stays in this browser&rsquo;s storage, it signs when you press a button here, and it only ever holds play money. The program is the one built for mainnet, with one difference: Jupiter Prediction does not exist on the test network, so a small relay of ours copies its results there from mainnet, in the same layout, and the program settles from the copy. {code('programs/results-relay/src/lib.rs', 'The relay, in full')}. On mainnet nothing of ours touches a result.
           </p>
         </section>
       )}

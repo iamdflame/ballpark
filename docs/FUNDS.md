@@ -54,6 +54,8 @@ Settlement, voids and redeems ignore every pause ([`market.rs`](../programs/ball
 
 On Solana's devnet the money is play money: a token of ours, free to anyone from the site, worth nothing. Everything on this page holds there too, with one difference. Jupiter Prediction does not exist on devnet, so a relay key of ours copies its mainnet results there ([`programs/results-relay`](../programs/results-relay/src/lib.rs)), and markets settle from the copies. On mainnet nothing of ours touches a result.
 
+You can play there without a wallet. The site makes one in your browser ([`app/src/wallet/testWallet.ts`](../app/src/wallet/testWallet.ts)): its key is created in the page, kept in that browser's storage and never sent anywhere, and it signs when you press a button on the site. It holds play money only, and the site does not offer it on mainnet.
+
 ## Addresses
 
 | | |
