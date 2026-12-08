@@ -17,9 +17,8 @@
 
 | | |
 |---|---|
-| **The site**, with live prices on real questions | Live: https://ballpark-ecru.vercel.app |
-| **The program** (buy, sell, settle, refund, collect) | Built, tested and read by an independent reviewer. The whole path runs through the real pages against the real program on a local Solana validator, settling from Jupiter's own result accounts copied from mainnet. |
-| **Trading on the public site** | Not open yet. The markets there have no pool, and Buy says so. Opening them on Solana's test network is one command ([`scripts/launch-devnet.ts`](scripts/launch-devnet.ts)), rehearsed end to end. |
+| **Trading, on Solana's test network** | Live: https://ballpark-ecru.vercel.app. Real questions and live prices, play money. No wallet needed: press Buy, and one tap makes a test wallet with $500 in it and places the trade on devnet. Your own wallet works too, set to Devnet. |
+| **The program** (buy, sell, settle, refund, collect) | On devnet: [`6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3`](https://explorer.solana.com/address/6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3?cluster=devnet). It is the mainnet program with one constant changed: Jupiter Prediction does not exist on devnet, so markets there settle from copies of its mainnet results ([`programs/results-relay`](programs/results-relay/src/lib.rs)). |
 | **Real money on mainnet** | Not yet. Nothing here takes real money. |
 <!-- /status -->
 

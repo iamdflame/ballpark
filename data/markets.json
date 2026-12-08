@@ -1,132 +1,10 @@
 {
- "updatedAt": "2026-12-07T06:35:12.743Z",
+ "updatedAt": "2026-12-08T21:03:20.854Z",
  "markets": [
   {
    "market": "76gbHeenKfhdKdFUAQTVDojvByYaT766yPrnFXSf2tyy",
-   "eventId": "POLY-1471365",
-   "status": "planned",
-   "title": "Elon Musk # tweets December 1 - December 8, 2026?",
-   "numBuckets": 18,
-   "closeTs": 1796749200,
-   "buckets": [
-    {
-     "marketId": "POLY-7411773",
-     "label": "240-259",
-     "marketIdHash": "b01e34bdd600c62976ef237eff574bca",
-     "resultAccount": "GSKt4dE9Zz9Q9Fatabw9Xgrfwg75MHdgzCiJPTSm5Z65"
-    },
-    {
-     "marketId": "POLY-7411775",
-     "label": "260-279",
-     "marketIdHash": "798dd4fc29c16c2b6f1b1900ea4780ac",
-     "resultAccount": "59Ri9xQo2FWKLqwfjWDCAnGai37GtqHa4aXSSsv9gh8p"
-    },
-    {
-     "marketId": "POLY-7411776",
-     "label": "280-299",
-     "marketIdHash": "4be77c393e862b08a754198a066d2fef",
-     "resultAccount": "HqDoPWBy1iMHU2NHVK74nZwQGZ9J6485jFT1W1p6fjfB"
-    },
-    {
-     "marketId": "POLY-7411777",
-     "label": "300-319",
-     "marketIdHash": "e3a5d032f311071dcb4f41657e78f834",
-     "resultAccount": "2ZmGof7SLgW5rVVgNgiZXwyTzWjHeyh5BmRSfdxmd5UV"
-    },
-    {
-     "marketId": "POLY-7411778",
-     "label": "320-339",
-     "marketIdHash": "60f149f4c32b23ead0571705525eff3f",
-     "resultAccount": "DBBEeHBxDhtRszAgDZfuWQNa3neijfSEEEqtGn6svwG8"
-    },
-    {
-     "marketId": "POLY-7411779",
-     "label": "340-359",
-     "marketIdHash": "d465765d7c804050b4d680087bee41bd",
-     "resultAccount": "5nbeNWPrATQA2P4T9qNnKrznmhiBZwfkFHi1iTQ5MVRZ"
-    },
-    {
-     "marketId": "POLY-7411780",
-     "label": "360-379",
-     "marketIdHash": "0cb51cf24380bfa120bbd3a83b6ed33a",
-     "resultAccount": "9yWFxMqHqFfs1AQf42WijEM3Y2ErUaM18rA4YM7NkfHZ"
-    },
-    {
-     "marketId": "POLY-7411781",
-     "label": "380-399",
-     "marketIdHash": "c3662b452f6b997a481553d1172a4b5d",
-     "resultAccount": "72Uou3QoPMP8ZqnQS55Ac3x8PnvBzGet1aX2p4jK2bE2"
-    },
-    {
-     "marketId": "POLY-7411782",
-     "label": "400-419",
-     "marketIdHash": "4f3ebb65e0f50ea73b5f325da3460b09",
-     "resultAccount": "8iXs9hHXZYVx1ryPCxvVZFGoVomo1qNEAym4UE1vVua7"
-    },
-    {
-     "marketId": "POLY-7411783",
-     "label": "420-439",
-     "marketIdHash": "1eec47b77bbd25c8d513bdeb14009bd7",
-     "resultAccount": "WReL2uZHayqez1Cnx8R6iHh3A6tJ7bdzSsDUS52MkxS"
-    },
-    {
-     "marketId": "POLY-7411785",
-     "label": "440-459",
-     "marketIdHash": "68d2c99a95dfddd1734eb06561b33013",
-     "resultAccount": "MFU1hJC8rWtHH4RHnSUY9JSpovqXLUUrQ5469HxhCn6"
-    },
-    {
-     "marketId": "POLY-7411787",
-     "label": "460-479",
-     "marketIdHash": "49532bf4b4a22b56cf091ba31f70be16",
-     "resultAccount": "Az1DgCMEyvAegRAcJo5ZY6zqYRB8ePyJtBkGyb3RGhUP"
-    },
-    {
-     "marketId": "POLY-7411789",
-     "label": "480-499",
-     "marketIdHash": "c99851b5ae887832602fefa4fa1d52ae",
-     "resultAccount": "AybYHC11unTjCtz1H91aeHBycT9wXy51W51XPYtZAssu"
-    },
-    {
-     "marketId": "POLY-7411791",
-     "label": "500-519",
-     "marketIdHash": "72fc497b9f4539747141a72a1f50d0e1",
-     "resultAccount": "8zL4m6ELtWqdgh8ibb2dB23PbP1cpwzSDN38eRwauTRk"
-    },
-    {
-     "marketId": "POLY-7411793",
-     "label": "520-539",
-     "marketIdHash": "943fb698a5c39d2b71e7468fe988ef54",
-     "resultAccount": "EJji5gEebmYpf1mT9cvkoVr5bkv2C3sFL74V9T6VFHDa"
-    },
-    {
-     "marketId": "POLY-7411795",
-     "label": "540-559",
-     "marketIdHash": "339aaab29aa0820829dd7a8a8cff5f85",
-     "resultAccount": "6omoLGuTKYd9CznNmTRQfAufLoGU7TuEJSD3PxC1TUzU"
-    },
-    {
-     "marketId": "POLY-7411797",
-     "label": "560-579",
-     "marketIdHash": "d4f9f44b0e1f8a05f40e046e9d5c4250",
-     "resultAccount": "2Gfd6Ano7BerkGWKsu4HQE47fuFpFRxhPKpCYmjy8jNe"
-    },
-    {
-     "marketId": "POLY-7411798",
-     "label": "580+",
-     "marketIdHash": "03f6cfb4dafde3d1efee1caf95a503b7",
-     "resultAccount": "CpWYrPGhz8FayjeGx7jYp7pUqPUxtxcx1BbHVTpL7KBy"
-    }
-   ],
-   "id": 0,
-   "cluster": "devnet",
-   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
-   "createdAt": "2026-12-07T06:35:05.289Z"
-  },
-  {
-   "market": "AyQu9dpqpEByB1A3aRhM8ifgDS7WD7u4HZNz8tuqqDXB",
    "eventId": "POLY-1509647",
-   "status": "planned",
+   "status": "created",
    "title": "Elon Musk # tweets December 8 - December 15, 2026?",
    "numBuckets": 30,
    "closeTs": 1797354000,
@@ -135,187 +13,1296 @@
      "marketId": "POLY-7596086",
      "label": "<20",
      "marketIdHash": "59f1cd9c92c4a65b69aa58484e7dc107",
-     "resultAccount": "8KXN5JAmq8DqdUnYfzZAGochbAqLY4cxgMk83YB4sVC3"
+     "resultAccount": "DQro5uvkw25R7RZWwDKsgjRLCFga3fTBeWBLoinaSyZm",
+     "lower": null,
+     "upper": 20
     },
     {
      "marketId": "POLY-7596089",
      "label": "20-39",
      "marketIdHash": "7cca42825a882a1f671d28200996b0be",
-     "resultAccount": "HptEkdy4r8N2YSADmsVk1tC6usgJu3ajmZVHGjcw6fF2"
+     "resultAccount": "257QAxSAneZiZEh2BHJ96WnKZHuQBRTiRhRFhGeDTm89",
+     "lower": 20,
+     "upper": 40
     },
     {
      "marketId": "POLY-7596092",
      "label": "40-59",
      "marketIdHash": "bf79ef733d0d46e63d59421dfcbc48f4",
-     "resultAccount": "Ecforzx87ZFnvZT4Qb2Mxn2sVpj7pUSAjByznLL7Z3oJ"
+     "resultAccount": "BcMSbNVDAkS9sgkWRe86vGg8cRs8yueimRm9hQ8jnJDQ",
+     "lower": 40,
+     "upper": 60
     },
     {
      "marketId": "POLY-7596095",
      "label": "60-79",
      "marketIdHash": "b9fcc24dc85a07564852a7d1fbd5c7b1",
-     "resultAccount": "6ZxLqX7ZVZU95qGgxRCXj9WbxqVSXoLGY4CEQ26Gk7AU"
+     "resultAccount": "AH8rdQDDR34mp1gZ9mRAeMxCuB6ozeDsGGYCmqFdHcmt",
+     "lower": 60,
+     "upper": 80
     },
     {
      "marketId": "POLY-7596098",
      "label": "80-99",
      "marketIdHash": "b5dfcf60b798b27118efe2499ff1d627",
-     "resultAccount": "JBwSRSqS2kJcDmTu14rZ3PgkzRTduo1DgXoRRToMoVCn"
+     "resultAccount": "6uU8enQ5rDFDLTzSCNodemN9sMi3YLS5WiJmYQitnMKF",
+     "lower": 80,
+     "upper": 100
     },
     {
      "marketId": "POLY-7596102",
      "label": "100-119",
      "marketIdHash": "30984c276f567ce507b2f91be66999c6",
-     "resultAccount": "FExMqHWxUZ2UBnkxoW1NgC6BxDWFqutDVYt1yfxSHGsn"
+     "resultAccount": "Ai3S1SkaeP2LxxSFTpRVbEMydwzrfuzCBMhB7m1UvFjQ",
+     "lower": 100,
+     "upper": 120
     },
     {
      "marketId": "POLY-7596104",
      "label": "120-139",
      "marketIdHash": "d1eaf36b2cdf8944bd47c0d6fd58dbcf",
-     "resultAccount": "8wbCQZNxspu53bmTpDrrpgwKns7x2EuERWhuUcCxFzjo"
+     "resultAccount": "EDXoZA11pPsaVVzzKCfDm2opDGxADYqWYHifN9AkzzvD",
+     "lower": 120,
+     "upper": 140
     },
     {
      "marketId": "POLY-7596108",
      "label": "140-159",
      "marketIdHash": "bdd0fc834751c113ffc4a3538c1f6d6b",
-     "resultAccount": "ECkwZv3bjLurVoq31DZNVwhxT2tjALyc45ihSGxNkkiY"
+     "resultAccount": "H91dYfB1VJX2myDF6v4RmRBsVWqx1Gpuv6zGd3EZtTmR",
+     "lower": 140,
+     "upper": 160
     },
     {
      "marketId": "POLY-7596111",
      "label": "160-179",
      "marketIdHash": "6dd442b0568de437acc34b0409eed5c9",
-     "resultAccount": "Avzrsmg6Soa3UugrQKKxKBbMk66xLdCFSSgn39gbpYC6"
+     "resultAccount": "EMcnMmLK25iR48tvcnbMhJbufXSJj5jJuTDZYgkp5rrq",
+     "lower": 160,
+     "upper": 180
     },
     {
      "marketId": "POLY-7596113",
      "label": "180-199",
      "marketIdHash": "ad2709e6f5206a7d348a807262fe06af",
-     "resultAccount": "6YStfspP6ZBb2ySoAwmb1T4KtWEakm1h6ZRAQWcRCh8M"
+     "resultAccount": "4Li5qxZ1NmXygwzgTFaDPNqT9s71L3NFDoBwUx2wpbfg",
+     "lower": 180,
+     "upper": 200
     },
     {
      "marketId": "POLY-7596115",
      "label": "200-219",
      "marketIdHash": "0e1d5f2edf3985d6a1c417ccf6760dcb",
-     "resultAccount": "EkV8kpnq4HdyMUVzdvXJWUSw6VPLNMAWn2z2VvzybVJV"
+     "resultAccount": "99KqrEMbC8taG97ToXvevssCoz5Ffzfsdq3zbS5Wqi2z",
+     "lower": 200,
+     "upper": 220
     },
     {
      "marketId": "POLY-7596117",
      "label": "220-239",
      "marketIdHash": "3f216265590ef11a3ce7ecda43289a51",
-     "resultAccount": "8wkKp7375nobFhtB7o39dyfVdVdCz256q2ui3BkADKSi"
+     "resultAccount": "Gau8VzDRvnJdf7LNJRLyg11UnAH1LaUirLjgAMw1kwmw",
+     "lower": 220,
+     "upper": 240
     },
     {
      "marketId": "POLY-7596119",
      "label": "240-259",
      "marketIdHash": "be1b1081b64c0747cb1255184774244d",
-     "resultAccount": "DsNYktSJrWDUj8ttdkawEtXQ3cEcFXKccq3hffQJ5yKe"
+     "resultAccount": "7R24sg3fBiAG7RLUJaxTyWhvVHYHJRR3QeMGxaJmHxZo",
+     "lower": 240,
+     "upper": 260
     },
     {
      "marketId": "POLY-7596120",
      "label": "260-279",
      "marketIdHash": "231b1df5fec53e44ff0a9e1c34c417c9",
-     "resultAccount": "CoiaCLXMyTVRd29DAtsrydmf4LS9okPRdsKAWzCvzaUh"
+     "resultAccount": "8Vk1oVrKnPNGVsXuWpLT14fgv9VhDejgHDKkUViLjN2y",
+     "lower": 260,
+     "upper": 280
     },
     {
      "marketId": "POLY-7596121",
      "label": "280-299",
      "marketIdHash": "71f63f92579f267bfbe740cea73dc4d3",
-     "resultAccount": "DqEQcbjdooL8uMjPXYaih47wCd8Y5xxEpzetbw9iqCJA"
+     "resultAccount": "Ew5tuHix4AzcSWdBsZGgkR3wfHv4snUnGmnjp1wjXWuL",
+     "lower": 280,
+     "upper": 300
     },
     {
      "marketId": "POLY-7596122",
      "label": "300-319",
      "marketIdHash": "39a522638442c7e1f26906a2987dbf31",
-     "resultAccount": "B8xmthYBGvJipL9sAknfrx1U5wBMc6tdxKuV6mPcyZ3m"
+     "resultAccount": "DCASskPKnHDhnh87QmcUJAvBU1iyiwJstyTPnKp4BLHU",
+     "lower": 300,
+     "upper": 320
     },
     {
      "marketId": "POLY-7596123",
      "label": "320-339",
      "marketIdHash": "0fe4184b4dd0cbf2a47e35aed77b0d28",
-     "resultAccount": "56YvdnEawhjnGix1h8n3okq4X7mPAjuXStxKSavUTwM8"
+     "resultAccount": "GEeBXjBhSdQSz484drVeoiMFSXBmcEUHwb8GR7S86MgN",
+     "lower": 320,
+     "upper": 340
     },
     {
      "marketId": "POLY-7596124",
      "label": "340-359",
      "marketIdHash": "ed74482ade9ba23dc16eea1bd7fa7fca",
-     "resultAccount": "8WSY9dZ3DFMpacBAH678JRVxx9So5BYh4UUqpm8wSfgs"
+     "resultAccount": "4svBgQKVkTnz3PvQ8XEjMEUYmCuiqRsV1hX9wmfFL6ih",
+     "lower": 340,
+     "upper": 360
     },
     {
      "marketId": "POLY-7596125",
      "label": "360-379",
      "marketIdHash": "c4de8dcc533e051ef0705dd593e10140",
-     "resultAccount": "9P9DUTdqFbHbnLBZH1LQQMQYwN7kSkKKDW2qafobRKxK"
+     "resultAccount": "BqbfZFjzL6tP7xrtgrCB917P1HiJVjSm8y9swweqVdhJ",
+     "lower": 360,
+     "upper": 380
     },
     {
      "marketId": "POLY-7596126",
      "label": "380-399",
      "marketIdHash": "1812364d7dd09c69a4f32ffc8da48958",
-     "resultAccount": "CJ66NfdU1qpfTFHefxXmJm12sEXPch7qyp4nvkyYsbJi"
+     "resultAccount": "7W3cL5wU2KKkPsTvfb1EoqKC3M5oNDGGwXzJMHPmksfB",
+     "lower": 380,
+     "upper": 400
     },
     {
      "marketId": "POLY-7596127",
      "label": "400-419",
      "marketIdHash": "476383a3a07184781d84232236b36d08",
-     "resultAccount": "BAxUMcPDbVKuFh9RLGzrcDfnt7ypcqwxhQV84P9RLebV"
+     "resultAccount": "2GiFTxVuSt1t2HgHLQMrp9Mwh9aAciEtFH4AWdKoV7WG",
+     "lower": 400,
+     "upper": 420
     },
     {
      "marketId": "POLY-7596128",
      "label": "420-439",
      "marketIdHash": "f386a8ee2e3d5195f2238adf258058af",
-     "resultAccount": "6LpHhAFkKd1UTb4HeQGAJi49NQEafAtbQP79yARFHobT"
+     "resultAccount": "H7miXRiAfsBvvSr9Y2fKNJm95Ha9SL7dR9ptUH46fnCB",
+     "lower": 420,
+     "upper": 440
     },
     {
      "marketId": "POLY-7596129",
      "label": "440-459",
      "marketIdHash": "86395eab8bb98f19a7f33b42d26c13c3",
-     "resultAccount": "D1hGTQsCM9hUQPY5u7vDjta19biReYYdjokxFomTR9vb"
+     "resultAccount": "EuRnpfkvWkfxnc6XwTeufwEWCxD5b349k5CEyz7J3KjP",
+     "lower": 440,
+     "upper": 460
     },
     {
      "marketId": "POLY-7596130",
      "label": "460-479",
      "marketIdHash": "e5504bcab2fef7bba149a40f63164983",
-     "resultAccount": "GNRVDg2997qBmDizzXdHSqtrJbcyCg6yoMnVcQieSAx6"
+     "resultAccount": "BeyVgPcPmVstVNAX5zJA2JNQq66tsJHb1DbAugQLS1Rd",
+     "lower": 460,
+     "upper": 480
     },
     {
      "marketId": "POLY-7596131",
      "label": "480-499",
      "marketIdHash": "177cd2c2355aefe3600e18671372e365",
-     "resultAccount": "BK1PVvHzAKXaqkMJ2qqqGj5Xpx1YduiCtqxojNjdw2J9"
+     "resultAccount": "6MHwEe3va9ALmTrcEXm8MJgfErFk4a8bDMcKYMbN5YQX",
+     "lower": 480,
+     "upper": 500
     },
     {
      "marketId": "POLY-7596132",
      "label": "500-519",
      "marketIdHash": "145779730f0b41ecf640d1ffc15d19c5",
-     "resultAccount": "CDynJaXBavLLk37zV2f1dZYpGiUQAvz7x6JuNkp1ZzwX"
+     "resultAccount": "7ZWwgsJdyJGMtFqPSj9i2m3XoUVezKf58nY9KnujQNrh",
+     "lower": 500,
+     "upper": 520
     },
     {
      "marketId": "POLY-7596133",
      "label": "520-539",
      "marketIdHash": "8435c8d6e6d365a7c0524443c3578c47",
-     "resultAccount": "AYrDaCCkmUHJRA8WkEBLFv9MkX8BaCuiKMpvhGkKSQjP"
+     "resultAccount": "7BtdQ8Q9qoh2MfvQno44Gxg3bqs1iJTHyXgfZ7DrNM3a",
+     "lower": 520,
+     "upper": 540
     },
     {
      "marketId": "POLY-7596135",
      "label": "540-559",
      "marketIdHash": "88980131f77ad893f881371aaf2dbf36",
-     "resultAccount": "42aVv1DGS8TFKDHXKP124J1L296zLyDJS5d9HHdZ7MGD"
+     "resultAccount": "CATNYy8hk1RakFYjB7BnFp8q2KpnwtDh8x237GghFPGd",
+     "lower": 540,
+     "upper": 560
     },
     {
      "marketId": "POLY-7596137",
      "label": "560-579",
      "marketIdHash": "dbb908ca2f7092258854af0991dfff2d",
-     "resultAccount": "ATGJijpbZpc8ctohryvFtbkCG6U9534UxwQHZrrhew4A"
+     "resultAccount": "5d4mq2G1bVo9bj2T5Y3PAiaVttE9mPdjTYJF9Pb1n7X",
+     "lower": 560,
+     "upper": 580
     },
     {
      "marketId": "POLY-7596139",
      "label": "580+",
      "marketIdHash": "6c7c6492224cb49224df1d3c973a2d34",
-     "resultAccount": "2RjQAkgJ68oJjgVUYnJjsvUSC8Txkm2aAL6gs4Z46e4t"
+     "resultAccount": "HKeHCg2gnLdCk3uifYgVGyXdNrVYdPeJNksm5wBjmSCo",
+     "lower": 580,
+     "upper": null
     }
    ],
+   "kind": "posts",
+   "unit": "posts",
+   "decimals": 0,
+   "ladderMode": "ranges-discrete",
+   "polymarketUrl": "https://polymarket.com/event/elon-musk-of-tweets-december-8-december-15-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1509647",
+   "id": 0,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:01:16.964Z",
+   "signature": "31NyBRsV7WukpyXqcZGfkfkGmfzHa4UPZ3qgQBh4qcPLkUgnsxGdjt7BxmzWeuG8vyPAjgE1udjWntTi64kn952D"
+  },
+  {
+   "market": "AyQu9dpqpEByB1A3aRhM8ifgDS7WD7u4HZNz8tuqqDXB",
+   "eventId": "POLY-1512237",
+   "status": "created",
+   "title": "Bitcoin price on December 12?",
+   "numBuckets": 11,
+   "closeTs": 1797094800,
+   "buckets": [
+    {
+     "marketId": "POLY-7611417",
+     "label": "<34,000",
+     "marketIdHash": "e88c444303fcd1f1b430d2c3812188f2",
+     "resultAccount": "3AX86v5ap3fhgUuEdfnPmTcoBcbX59VkXswiyztZH1Fu",
+     "lower": null,
+     "upper": 34000
+    },
+    {
+     "marketId": "POLY-7611419",
+     "label": "34,000-36,000",
+     "marketIdHash": "3284c90214d55fefe606dc69d3a1ea06",
+     "resultAccount": "FLFHmCmo4yUAWavK6YND4rB45GX9MP5wkAXbr6HgQGC5",
+     "lower": 34000,
+     "upper": 36000
+    },
+    {
+     "marketId": "POLY-7611421",
+     "label": "36,000-38,000",
+     "marketIdHash": "212a9759564b571b29f480db964bae28",
+     "resultAccount": "7xgUzfd3un6tqyMK1W26VpoSZ1Li4WbNf8Xvv3zSDq6X",
+     "lower": 36000,
+     "upper": 38000
+    },
+    {
+     "marketId": "POLY-7611423",
+     "label": "38,000-40,000",
+     "marketIdHash": "1a52cf4d8ae00df58953dc43ab71a80e",
+     "resultAccount": "AApX6ExXjbdzc1HGcq1WAjdzK8ju37hqJpPbcjhBffB6",
+     "lower": 38000,
+     "upper": 40000
+    },
+    {
+     "marketId": "POLY-7611425",
+     "label": "40,000-42,000",
+     "marketIdHash": "9dae5969cbb91e71dcf729a1ccfdf8b0",
+     "resultAccount": "3duYByjDyYiiCAXH6ARTVWqse3KKJL8rGMUCyxGjvwQi",
+     "lower": 40000,
+     "upper": 42000
+    },
+    {
+     "marketId": "POLY-7611427",
+     "label": "42,000-44,000",
+     "marketIdHash": "0934d23f37ab4e655be3dd6da722bc94",
+     "resultAccount": "9MJV5SuZnMEZVyd1yG8fhkbG3ge5EpxnVdep3ALjM5ES",
+     "lower": 42000,
+     "upper": 44000
+    },
+    {
+     "marketId": "POLY-7611430",
+     "label": "44,000-46,000",
+     "marketIdHash": "8001baafbc6a2865d1a5244055f63212",
+     "resultAccount": "B8qAtn18FfbDtsvzHzfvRqD5PmCfZN4kPEiooRSw5QQb",
+     "lower": 44000,
+     "upper": 46000
+    },
+    {
+     "marketId": "POLY-7611431",
+     "label": "46,000-48,000",
+     "marketIdHash": "1270157a86ca623a0edbc6e6bdb2a36e",
+     "resultAccount": "HiotLfUcpQyc56RLXUUMBExkLvY5B9L2qzGcR8t14PQt",
+     "lower": 46000,
+     "upper": 48000
+    },
+    {
+     "marketId": "POLY-7611434",
+     "label": "48,000-50,000",
+     "marketIdHash": "6595665b10eec6eb8218b94d1321ed08",
+     "resultAccount": "CzdnjxWixLiLn9smysT555kMVwnUDs1TAAN55FonpPYr",
+     "lower": 48000,
+     "upper": 50000
+    },
+    {
+     "marketId": "POLY-7611436",
+     "label": "50,000-52,000",
+     "marketIdHash": "bb515fde1740d6552ea7a831beb90719",
+     "resultAccount": "GMcfrneWSvBmUTacE7XcoqAbcmAnYnyZZSntRa1vz2iZ",
+     "lower": 50000,
+     "upper": 52000
+    },
+    {
+     "marketId": "POLY-7611438",
+     "label": ">52,000",
+     "marketIdHash": "8635b66031d1abcf116f794e4eec9c2a",
+     "resultAccount": "GokjgUFguoCqHgGFHcvFktyVm1ooJGv33ejaU7RT32ac",
+     "lower": 52000,
+     "upper": null
+    }
+   ],
+   "kind": "crypto_price",
+   "unit": "USD",
+   "decimals": 0,
+   "ladderMode": "ranges-continuous",
+   "polymarketUrl": "https://polymarket.com/event/bitcoin-price-on-december-12-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1512237",
    "id": 1,
    "cluster": "devnet",
    "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
-   "createdAt": "2026-12-07T06:35:12.742Z"
+   "createdAt": "2026-12-08T21:01:21.352Z",
+   "signature": "5obBG5TFo96QxmX4VDjdhZY4hunbDe4F4E8BHUxnEtMMdaYjmWVEssxSV1PSrjzTPiSicn5euhz35Q2Spqox2WhC"
+  },
+  {
+   "market": "DfbEVvy7yJ7gzJDhbPGnoB11j61275PG67EneZyDaUeU",
+   "eventId": "POLY-1285841",
+   "status": "created",
+   "title": "\"Avengers: Doomsday\" Opening Weekend Box Office",
+   "numBuckets": 6,
+   "closeTs": 1797768000,
+   "buckets": [
+    {
+     "marketId": "POLY-6439059",
+     "label": "<260m",
+     "marketIdHash": "0a0bf9a282970d421ea6361cde008a43",
+     "resultAccount": "9aHHiZ1SfHci3vvXsvweo7WsKSctXNR3dypqnvWpTt2w",
+     "lower": null,
+     "upper": 260000000
+    },
+    {
+     "marketId": "POLY-6439060",
+     "label": "260m-300m",
+     "marketIdHash": "d89c1b7dc4ced879022d6ea9d0f40618",
+     "resultAccount": "N6XD8PS4Qv2qNhxAqpvgskvfNBNgSnFdRC5eoriiCxC",
+     "lower": 260000000,
+     "upper": 300000000
+    },
+    {
+     "marketId": "POLY-6439061",
+     "label": "300m-340m",
+     "marketIdHash": "926870cf1f590d16f0a563846b9db88c",
+     "resultAccount": "2vC9N3xRS6rdpV26Ao4mVizDQtLZcEkdJaoGgY7oJ6Pb",
+     "lower": 300000000,
+     "upper": 340000000
+    },
+    {
+     "marketId": "POLY-6439062",
+     "label": "340m-360m",
+     "marketIdHash": "9b9ebb367b28785cb0808c7e1440fd23",
+     "resultAccount": "EhnMTSpwMRrheAxtuhx4smczqZUVPnHyhdrLLBhbVFsB",
+     "lower": 340000000,
+     "upper": 360000000
+    },
+    {
+     "marketId": "POLY-6439063",
+     "label": "360m-400m",
+     "marketIdHash": "2097e3e60de9f8e9d456d89c9d851ead",
+     "resultAccount": "6mxeTzPHKYpjdzy27E3siEHYxqHNnoVzft5wiP3hJgwD",
+     "lower": 360000000,
+     "upper": 400000000
+    },
+    {
+     "marketId": "POLY-6439064",
+     "label": "400m+",
+     "marketIdHash": "6ffa3bc5e7a3bfe0a1e6ae213f4d79cc",
+     "resultAccount": "H8FDR3zfsLsRV2aEeY2EG9AVMUGQDCYt3f6Htgs9ZuJ9",
+     "lower": 400000000,
+     "upper": null
+    }
+   ],
+   "kind": "box_office",
+   "unit": "USD",
+   "decimals": 0,
+   "ladderMode": "ranges-continuous",
+   "polymarketUrl": "https://polymarket.com/event/avengers-doomsday-opening-weekend-box-office",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1285841",
+   "id": 2,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:01:41.158Z",
+   "signature": "4SxtqVenYMdSgxX78mb72itPGfaBSC1HFZreAQfmajUyRLkMrmPSuDfzjQ3DArs7D3Whiw9eJ4o14fxfMLoYNNLB"
+  },
+  {
+   "market": "3MwD5gSs5gJtH8DnkXJgGK4ATT9Hg1VhCpCVSvY7YYUC",
+   "eventId": "POLY-1460891",
+   "status": "created",
+   "title": "University of Michigan Consumer Sentiment - December 2026",
+   "numBuckets": 7,
+   "closeTs": 1797573600,
+   "buckets": [
+    {
+     "marketId": "POLY-7359726",
+     "label": "<44.0",
+     "marketIdHash": "03cd3a833f19f825d4c30b65f1460152",
+     "resultAccount": "FCP7mi2EKk9HkgfmgNJtMgjVieoFrCwgmEoBQNdwW5dA",
+     "lower": null,
+     "upper": 440
+    },
+    {
+     "marketId": "POLY-7359727",
+     "label": "44.0 to 46.9",
+     "marketIdHash": "2c29a951fed059901cd857330410491c",
+     "resultAccount": "CaJw5ouWjv7Fxb7Rum6qEdxbfLVFrxensMkG3eNSQL8q",
+     "lower": 440,
+     "upper": 470
+    },
+    {
+     "marketId": "POLY-7359728",
+     "label": "47.0 to 49.9",
+     "marketIdHash": "b58dcf5849849cf998384c18eeb5d10a",
+     "resultAccount": "3CGyHiB8fyCiGV1N3E7no1PbtMZ75W1ZQkc5fYUfXfbs",
+     "lower": 470,
+     "upper": 500
+    },
+    {
+     "marketId": "POLY-7359729",
+     "label": "50.0 to 52.9",
+     "marketIdHash": "55e3469c09a5b7da25d56ddb9dfe4161",
+     "resultAccount": "CVNgLB326QFT2fKnbcjoqQyXjcigJMJs1gEczACKBrGJ",
+     "lower": 500,
+     "upper": 530
+    },
+    {
+     "marketId": "POLY-7359730",
+     "label": "53.0 to 55.9",
+     "marketIdHash": "daa95a3a6e002b405df2f38c8f06eabf",
+     "resultAccount": "87NShZwDabzUguoh2k1d31LZ5AfZQiqweomsoEpDNG13",
+     "lower": 530,
+     "upper": 560
+    },
+    {
+     "marketId": "POLY-7359731",
+     "label": "56.0 to 58.9",
+     "marketIdHash": "8513783bb93f6dea0405b0c374a646b4",
+     "resultAccount": "BgYRCxiLQY3JXy4JnZdxXR1qmcxfhGpMnrFihSBZ7zie",
+     "lower": 560,
+     "upper": 590
+    },
+    {
+     "marketId": "POLY-7359732",
+     "label": "59.0+",
+     "marketIdHash": "ba1b4456f5ed808d0ed92b736b3e4cde",
+     "resultAccount": "A9yh7LjhZzCaAHTmvjACnwokUsF1eEvvQX6A3E3VZZqd",
+     "lower": 590,
+     "upper": null
+    }
+   ],
+   "kind": "macro",
+   "unit": "",
+   "decimals": 1,
+   "ladderMode": "ranges-discrete",
+   "polymarketUrl": "https://polymarket.com/event/university-of-michigan-consumer-sentiment-december-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1460891",
+   "id": 3,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:01:52.008Z",
+   "signature": "2GB4kzQMqczjJ1iH9xXSRE4g4tseihhLQ1SHbhs2KossxXQqwL2Qhjf6kvS1fgD73dbSfkWNNrp8825hip37oM63"
+  },
+  {
+   "market": "3HuwGxZxioJen2NhFvGzi34CcvbXmBwNudZcwmWCQhvB",
+   "eventId": "POLY-1509645",
+   "status": "created",
+   "title": "Donald Trump # Truth Social posts December 8 - December 15, 2026?",
+   "numBuckets": 11,
+   "closeTs": 1797354000,
+   "buckets": [
+    {
+     "marketId": "POLY-7596081",
+     "label": "<20",
+     "marketIdHash": "d0589a7e020fdf09b81d69e096c1197f",
+     "resultAccount": "HNj71k9rRrY8FvR8z7ZkmtWpq4w4A5tE8VpG2TPP5EgU",
+     "lower": null,
+     "upper": 20
+    },
+    {
+     "marketId": "POLY-7596082",
+     "label": "20-39",
+     "marketIdHash": "cf33df919e15a7ed216e182a93235435",
+     "resultAccount": "Bg11ZFxSZV3F7taFJvXfydor6eboHzvhUA2rNFwDxpZN",
+     "lower": 20,
+     "upper": 40
+    },
+    {
+     "marketId": "POLY-7596084",
+     "label": "40-59",
+     "marketIdHash": "e401ba2c15d89e34b7d8b425bdc3b169",
+     "resultAccount": "9gjiaq9KQNzSGKBpiu76PqmGwPfVTBH252nteh1TmgmX",
+     "lower": 40,
+     "upper": 60
+    },
+    {
+     "marketId": "POLY-7596087",
+     "label": "60-79",
+     "marketIdHash": "cb611e634a2a0f62a164994c518d64ac",
+     "resultAccount": "3Z4VdEKZrvSkPettnBaRytJWQV8xsb9GXEAdMApGmjua",
+     "lower": 60,
+     "upper": 80
+    },
+    {
+     "marketId": "POLY-7596090",
+     "label": "80-99",
+     "marketIdHash": "d6bcf15153b10db2174b0769c31df7e7",
+     "resultAccount": "D7arRouXRtKkabVMgzwBYq5Lh6w4cbocqhKLBUe4LgAn",
+     "lower": 80,
+     "upper": 100
+    },
+    {
+     "marketId": "POLY-7596093",
+     "label": "100-119",
+     "marketIdHash": "aaf5388ad26e2ffb64f4c75cf38a4059",
+     "resultAccount": "BAz5V6dVAtUfSgixM5Lna9jj4BHfeY5Ttkw1cBp1EcQn",
+     "lower": 100,
+     "upper": 120
+    },
+    {
+     "marketId": "POLY-7596096",
+     "label": "120-139",
+     "marketIdHash": "897f6310b0923431437b419c83c40932",
+     "resultAccount": "6QPJoJVePy7oNMAoVyANAFxnT8njhMq9FTzJuMGPR52K",
+     "lower": 120,
+     "upper": 140
+    },
+    {
+     "marketId": "POLY-7596100",
+     "label": "140-159",
+     "marketIdHash": "339373eba6b50a832c75a4bfd8b6be86",
+     "resultAccount": "FEkvKiUqEQcPSVSWwXj5rDTAnpuqim7onnSvmFPAK9Ar",
+     "lower": 140,
+     "upper": 160
+    },
+    {
+     "marketId": "POLY-7596103",
+     "label": "160-179",
+     "marketIdHash": "7426137a16ac25e28862e1526051c6b2",
+     "resultAccount": "A7VHErogDxBqNv97T2987mFq7QMEe3jhmRxxyj9sQstF",
+     "lower": 160,
+     "upper": 180
+    },
+    {
+     "marketId": "POLY-7596106",
+     "label": "180-199",
+     "marketIdHash": "8171776ebcc9c6d850c536e76e84d264",
+     "resultAccount": "6gRPUECE7MrqwgSQRzmXa3iBnwhbjzY6GUWUPw11d6CA",
+     "lower": 180,
+     "upper": 200
+    },
+    {
+     "marketId": "POLY-7596109",
+     "label": "200+",
+     "marketIdHash": "5c7147377cde2abb28e610def8bf3b7d",
+     "resultAccount": "9rStxJbGWokXGckyLnvtDdyDf9UN25dgcgrnWGxjdDwT",
+     "lower": 200,
+     "upper": null
+    }
+   ],
+   "kind": "posts",
+   "unit": "posts",
+   "decimals": 0,
+   "ladderMode": "ranges-discrete",
+   "polymarketUrl": "https://polymarket.com/event/donald-trump-of-truth-social-posts-december-8-december-15-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1509645",
+   "id": 4,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:02:02.785Z",
+   "signature": "2J1hmgVjUg18ZmmV1ATbkrnxEtQCkbsGmYtBxo6vNNJccvLBUN5jdva9gU38Abc6fzxhuLcfzncSEFKmuCxECZXM"
+  },
+  {
+   "market": "DgjvNfAxxXmuBa623HeVDhpYbhjCFE9qsP5oxPskNR25",
+   "eventId": "POLY-1506513",
+   "status": "created",
+   "title": "How many 5.5 or above earthquakes worldwide December 7 - December 13?",
+   "numBuckets": 9,
+   "closeTs": 1797206340,
+   "buckets": [
+    {
+     "marketId": "POLY-7578117",
+     "label": "≤6",
+     "marketIdHash": "8d2e24f2874676fed51c6962ca1eeb46",
+     "resultAccount": "8zSDftmyQMh7wJwHBK2vc4dH83u44WCYJbYzZpEV5B5Q",
+     "lower": null,
+     "upper": 7
+    },
+    {
+     "marketId": "POLY-7578118",
+     "label": "7",
+     "marketIdHash": "d23d0826c54bbcf63b24c557cdce4266",
+     "resultAccount": "4px8YEmUsbA5Uv1JkWpDphAB4KEMtkX6D9KVk3LFyx7F",
+     "lower": 7,
+     "upper": 8
+    },
+    {
+     "marketId": "POLY-7578119",
+     "label": "8",
+     "marketIdHash": "4a3aaf88e33f99a5df412b7934ebe9de",
+     "resultAccount": "9XekTaXgXuKKC6E8m4V7DgAxdMJ2mwLnCz7DJ8YMrJP8",
+     "lower": 8,
+     "upper": 9
+    },
+    {
+     "marketId": "POLY-7578120",
+     "label": "9",
+     "marketIdHash": "bd2a882656015647908c637d21870411",
+     "resultAccount": "Ej16oCMXaMF6maL7tZUe3Qhv9GdyRE2Ba3yidGwZyP6M",
+     "lower": 9,
+     "upper": 10
+    },
+    {
+     "marketId": "POLY-7578121",
+     "label": "10",
+     "marketIdHash": "51e2175892fad8fc413745e2381e7718",
+     "resultAccount": "5SnM5GiEi6E5Mu4nwr1pBe7Aeoj82gen52oNAghRthwj",
+     "lower": 10,
+     "upper": 11
+    },
+    {
+     "marketId": "POLY-7578122",
+     "label": "11",
+     "marketIdHash": "23769d7ee897424ed02debec8a37a79b",
+     "resultAccount": "HxHUyk62gsKi7w28rDwAp1rpV7ZrM1aSYeiWoe1DDs55",
+     "lower": 11,
+     "upper": 12
+    },
+    {
+     "marketId": "POLY-7578123",
+     "label": "12",
+     "marketIdHash": "65522046546a8824228e6dacfdb3ae48",
+     "resultAccount": "zi7DhXJN4kmmxZKf2oLrpXtVJockWt8M3KoGXM9Aiop",
+     "lower": 12,
+     "upper": 13
+    },
+    {
+     "marketId": "POLY-7578124",
+     "label": "13",
+     "marketIdHash": "8e5ead4ad6a178b59a4e3ebfbcaf5d99",
+     "resultAccount": "GSNp8tPgvfUQDxex7YW8iNKMy2m6TK13ub2bZkmTiE7n",
+     "lower": 13,
+     "upper": 14
+    },
+    {
+     "marketId": "POLY-7578125",
+     "label": "more than 13",
+     "marketIdHash": "47dddb1425df9452db4e89205a51f51f",
+     "resultAccount": "GyjZXSQsFup6CE6AJdA7VJTaS73yLRxEoEc8vu2QmWPF",
+     "lower": 14,
+     "upper": null
+    }
+   ],
+   "kind": "weather",
+   "unit": "",
+   "decimals": 0,
+   "ladderMode": "points",
+   "polymarketUrl": "https://polymarket.com/event/how-many-5pt5-or-above-earthquakes-worldwide-december-7-december-13",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1506513",
+   "id": 5,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:02:06.365Z",
+   "signature": "31X58PiCz8ic5QX9o7P6wZ36TNXsueRhmZcJPiJVFnRbBgiQpxownnfLtz9v8VbxMrYvx3LHZrgM7m3mEN4tVmtU"
+  },
+  {
+   "market": "4bQTK2rC7qjDoLqBgVPkVJo6MWYZ9Fd5M1efahPWN3AH",
+   "eventId": "POLY-1487974",
+   "status": "created",
+   "title": "Elon Musk # tweets December 4 - December 11, 2026?",
+   "numBuckets": 24,
+   "closeTs": 1797008400,
+   "buckets": [
+    {
+     "marketId": "POLY-7494384",
+     "label": "120-139",
+     "marketIdHash": "58f0b7be8ab9b77e67157fb6e87e9c06",
+     "resultAccount": "BAj8S6TGiS5nzk5nAY1vVdQnBEM3irGiRQ6KpkG8kLAW",
+     "lower": 120,
+     "upper": 140
+    },
+    {
+     "marketId": "POLY-7494387",
+     "label": "140-159",
+     "marketIdHash": "2c70d069732dbe440c943670bdd7e026",
+     "resultAccount": "6j54sSM4gdNtZ1HDSigavw2gx3ZFEgeKKRNL9XiG951p",
+     "lower": 140,
+     "upper": 160
+    },
+    {
+     "marketId": "POLY-7494389",
+     "label": "160-179",
+     "marketIdHash": "a7d4d1e643f06e8f87ca15d42a3600bd",
+     "resultAccount": "9bxbozjSw1oB4igyyhAo1yyjhKbDvsvRMMUbMn3TdSVg",
+     "lower": 160,
+     "upper": 180
+    },
+    {
+     "marketId": "POLY-7494391",
+     "label": "180-199",
+     "marketIdHash": "88d633d5fc5f1421a4ce85fba3fafe4a",
+     "resultAccount": "DGusud74RhmTJcYF9Az4qVXpv3cBxQsKmEpQyg9mqhJz",
+     "lower": 180,
+     "upper": 200
+    },
+    {
+     "marketId": "POLY-7494392",
+     "label": "200-219",
+     "marketIdHash": "f1b2b32e483d31b353d85b70c4dea628",
+     "resultAccount": "G2vLuvA1TRpuV8gS2RZ3Z76sXk3vrxtrtQ5CXEMe7cHc",
+     "lower": 200,
+     "upper": 220
+    },
+    {
+     "marketId": "POLY-7494394",
+     "label": "220-239",
+     "marketIdHash": "75a6378e5ca2b4f5cdda74e421b1886c",
+     "resultAccount": "ERrDHqMCiksyD7U5L7PF7ncActdqmZWGcon84FHMHLKX",
+     "lower": 220,
+     "upper": 240
+    },
+    {
+     "marketId": "POLY-7494396",
+     "label": "240-259",
+     "marketIdHash": "34899ee1a2cd5f6bae2b94cf5147bf30",
+     "resultAccount": "CVtBgtn66Q8x7zWt4T8pZ9sz1aBTj91PModXKh7eu2im",
+     "lower": 240,
+     "upper": 260
+    },
+    {
+     "marketId": "POLY-7494398",
+     "label": "260-279",
+     "marketIdHash": "c6eb93b4c0a6b7a86e4de61c5a3796a3",
+     "resultAccount": "7LxPabjdxcwTcWgGGAQkzmKnaExLNG4asXAqJrWcRXpW",
+     "lower": 260,
+     "upper": 280
+    },
+    {
+     "marketId": "POLY-7494399",
+     "label": "280-299",
+     "marketIdHash": "f6f456a000bf55661c194bc4d79f7296",
+     "resultAccount": "Hhjom4nWLMXiJ68e19TkfK1xJqucEC8zjNXVcsqAC5BT",
+     "lower": 280,
+     "upper": 300
+    },
+    {
+     "marketId": "POLY-7494400",
+     "label": "300-319",
+     "marketIdHash": "8d96e10616c1cb71ec9da9a07b528fb3",
+     "resultAccount": "6gR1tWtaLJSwjnh6sfDvdhedjCAzMDAjM6xSZnTndKyU",
+     "lower": 300,
+     "upper": 320
+    },
+    {
+     "marketId": "POLY-7494401",
+     "label": "320-339",
+     "marketIdHash": "e814aaddf066fab375e76de19a34d1c8",
+     "resultAccount": "5bAz3uYCZhTgvJE2QTW7ddUEzCZNGbK76tUSj3nrRqJ7",
+     "lower": 320,
+     "upper": 340
+    },
+    {
+     "marketId": "POLY-7494402",
+     "label": "340-359",
+     "marketIdHash": "9e50811f3248607f981d5ac99a642130",
+     "resultAccount": "FutdmB3AxhcwzkD1DkC5U6rseHgucHUwS5u4jyoUr5U1",
+     "lower": 340,
+     "upper": 360
+    },
+    {
+     "marketId": "POLY-7494403",
+     "label": "360-379",
+     "marketIdHash": "52173e1684e5b77d8ae63cc8828f4e06",
+     "resultAccount": "9KVRKfAzL5HrZrApahZtVND2MihdepDFM3Ai62V3u8fs",
+     "lower": 360,
+     "upper": 380
+    },
+    {
+     "marketId": "POLY-7494404",
+     "label": "380-399",
+     "marketIdHash": "abec16138db549acf1885d68cbe9585a",
+     "resultAccount": "AtgiqcyEG5CABimKiWG1RG5gqQotGvTpfCtdJVL1ntYW",
+     "lower": 380,
+     "upper": 400
+    },
+    {
+     "marketId": "POLY-7494405",
+     "label": "400-419",
+     "marketIdHash": "31f582d79f10c2779c4e85973c7561ec",
+     "resultAccount": "62DXXcpq2RSQxh6nhov9VYnaQRjx8J6TaHjELPPP6REK",
+     "lower": 400,
+     "upper": 420
+    },
+    {
+     "marketId": "POLY-7494406",
+     "label": "420-439",
+     "marketIdHash": "e7ec817a5c28189ebdac67ad5bbea81f",
+     "resultAccount": "7ynGdjLjsgXh5awHwMYNXJ8PNbD7Q2mTAbEqwKVEZD61",
+     "lower": 420,
+     "upper": 440
+    },
+    {
+     "marketId": "POLY-7494407",
+     "label": "440-459",
+     "marketIdHash": "4ed2b1d6c03a0a42c62adca45a30e9f8",
+     "resultAccount": "91MdN5eEB3qavompDkX5uWAwVwJmKW9i4ry2gHJzV4vG",
+     "lower": 440,
+     "upper": 460
+    },
+    {
+     "marketId": "POLY-7494408",
+     "label": "460-479",
+     "marketIdHash": "bb31ad494428743922f9ab8a62d676e3",
+     "resultAccount": "6oTTMoixD5UgNho83QW1ytGoAHgRoY3m3MnxxyKcCRPo",
+     "lower": 460,
+     "upper": 480
+    },
+    {
+     "marketId": "POLY-7494409",
+     "label": "480-499",
+     "marketIdHash": "4527dd00382fba7cd06d2367c75a5e2e",
+     "resultAccount": "EAkicbWwySS7ax9yowqYwupgeEXWAi61eLBPzcVARD2z",
+     "lower": 480,
+     "upper": 500
+    },
+    {
+     "marketId": "POLY-7494410",
+     "label": "500-519",
+     "marketIdHash": "eebb4090d31ac9ff5fe13b9772133de4",
+     "resultAccount": "4gTF9pJRMjWkbyZPjVKEuwMe9NEHBJ1y2kPhhSeaCy7W",
+     "lower": 500,
+     "upper": 520
+    },
+    {
+     "marketId": "POLY-7494411",
+     "label": "520-539",
+     "marketIdHash": "e449535c491560cfb0435d772ba0186d",
+     "resultAccount": "6Uzef1jt85VaFxnDYKFTZW6jwr2LTKx6iaidmtHDGsRk",
+     "lower": 520,
+     "upper": 540
+    },
+    {
+     "marketId": "POLY-7494412",
+     "label": "540-559",
+     "marketIdHash": "71996bb4f96a8a5e403da9db765474af",
+     "resultAccount": "88k5kFCds46iszDsF9dN2QeW852D3Kyi2d2sew54wtzX",
+     "lower": 540,
+     "upper": 560
+    },
+    {
+     "marketId": "POLY-7494413",
+     "label": "560-579",
+     "marketIdHash": "b9309d012dcc7017b25e0b1c7f0102c0",
+     "resultAccount": "D3d8oD7C1Nsg1cE3FF5yEJMJVWy3jGDiEZvt6BJxhkoV",
+     "lower": 560,
+     "upper": 580
+    },
+    {
+     "marketId": "POLY-7494415",
+     "label": "580+",
+     "marketIdHash": "d891bec4d8ddc0f731821ec0029bd386",
+     "resultAccount": "1ZEiYmUUWQzEx78Qjyx2NmemxmKXxbzE9hgpRUEDVAP",
+     "lower": 580,
+     "upper": null
+    }
+   ],
+   "kind": "posts",
+   "unit": "posts",
+   "decimals": 0,
+   "ladderMode": "ranges-discrete",
+   "polymarketUrl": "https://polymarket.com/event/elon-musk-of-tweets-december-4-december-11-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1487974",
+   "id": 6,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:02:40.501Z",
+   "signature": "tN8GQWxt1RJeachCVCSNVnA5x577d1Edarvy2xHZ4KszEUevmCA3NfvdL3Er9xXefKqTKu7WJJjcx75ckv8e6fX"
+  },
+  {
+   "market": "BQzRfWXwGrK5WcECCdVX6jFx2rZQhnRP9Sdff7Fj8Aby",
+   "eventId": "POLY-1460858",
+   "status": "created",
+   "title": "Core PCE YoY - November 2026",
+   "numBuckets": 7,
+   "closeTs": 1798032600,
+   "buckets": [
+    {
+     "marketId": "POLY-7359666",
+     "label": "≤3.0%",
+     "marketIdHash": "f7f4f36851613ec3e51369825c992ee1",
+     "resultAccount": "8ZBDCvCj8qYScCwcdQFr1JFVAFVFkWT5HQpy1QgT2x4z",
+     "lower": null,
+     "upper": 31
+    },
+    {
+     "marketId": "POLY-7359667",
+     "label": "3.1%",
+     "marketIdHash": "4bf80d860c731b2e341c4c7b5cabd421",
+     "resultAccount": "HCWvKmraDCsZ3s4Kx3ZpzfcVeNGvozh1SYWeGd5Q6CeK",
+     "lower": 31,
+     "upper": 32
+    },
+    {
+     "marketId": "POLY-7359668",
+     "label": "3.2%",
+     "marketIdHash": "6222598bdeab54d62cd09c71e152c474",
+     "resultAccount": "4rg9ChyvkHoyDPwjwkFJXC6tyN3BwjYBZLBT7qqghKb2",
+     "lower": 32,
+     "upper": 33
+    },
+    {
+     "marketId": "POLY-7359669",
+     "label": "3.3%",
+     "marketIdHash": "00cc7853ab8f497a6234fe684a1421a8",
+     "resultAccount": "BDj8c5SRhPQwya1YasRGLYxKkBPTX9Puqvi6HtQnNT3x",
+     "lower": 33,
+     "upper": 34
+    },
+    {
+     "marketId": "POLY-7359670",
+     "label": "3.4%",
+     "marketIdHash": "3976b7a99e1d3419de1d2b88b9ba883d",
+     "resultAccount": "3qJCkhdPL3t4iLeM41u5xGCc82AYZYHyHiH47K1i4uGR",
+     "lower": 34,
+     "upper": 35
+    },
+    {
+     "marketId": "POLY-7359671",
+     "label": "3.5%",
+     "marketIdHash": "99c02ef5c14431c73e39fff691e9d09f",
+     "resultAccount": "AXG5ii9jUcHMwT9e9Sa9oC4LsJcrr1rnApdcBe7t2nFG",
+     "lower": 35,
+     "upper": 36
+    },
+    {
+     "marketId": "POLY-7359672",
+     "label": "3.6%+",
+     "marketIdHash": "a60635961509775fba05009c2373bd1a",
+     "resultAccount": "GEGmUMwniv9z47ou56KoTz2EoV7N3jovNkhuqq3qksrc",
+     "lower": 36,
+     "upper": null
+    }
+   ],
+   "kind": "macro",
+   "unit": "%",
+   "decimals": 1,
+   "ladderMode": "points",
+   "polymarketUrl": "https://polymarket.com/event/core-pce-yoy-november-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1460858",
+   "id": 7,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:02:44.788Z",
+   "signature": "23tEnFS8Ng96HC1b7PtLQcSyFwBBgzmWSXZ8rvTKkptFiBh5xJiEkd1tj2gsnt6Virhu3i3QHJ6k3ThhELhP343w"
+  },
+  {
+   "market": "8iytHS5ah7GmjJ1K6QGBgBWbsYFiT5hiVMQuGnjrgg2p",
+   "eventId": "POLY-1194192",
+   "status": "created",
+   "title": "Micron Q1 adjusted gross margin?",
+   "numBuckets": 6,
+   "closeTs": 1798066800,
+   "buckets": [
+    {
+     "marketId": "POLY-5730962",
+     "label": "<82.5%",
+     "marketIdHash": "edb35050f1d4d751da2936410798ed5c",
+     "resultAccount": "Gs6tB7TkKboSmTf9EMb38PTogQdr9DGZ8Xh3XtNTQRpz",
+     "lower": null,
+     "upper": 825
+    },
+    {
+     "marketId": "POLY-5730963",
+     "label": "82.5% to 85%",
+     "marketIdHash": "b6d65cc7c4005d9b64b6beb7ce735b0f",
+     "resultAccount": "C8ZjW38wcteUNDF6x9brWtMEfau45oVzv1S6nPaBgidC",
+     "lower": 825,
+     "upper": 850
+    },
+    {
+     "marketId": "POLY-5730964",
+     "label": "85% to 87.5%",
+     "marketIdHash": "847f5719b9457997dc5eb9a3cd9c3cd7",
+     "resultAccount": "2ZggGPhgzANeB1KvgqEu7TQfjBAzzWbbc6u3ZuaswrJ5",
+     "lower": 850,
+     "upper": 875
+    },
+    {
+     "marketId": "POLY-5730965",
+     "label": "87.5% to 90%",
+     "marketIdHash": "6cedc88ad0ea628ff269d5ec2b109116",
+     "resultAccount": "3RY3cCNdFCw2ZSRTuZFV6FGX2zaA46FQPMcCuhe1JBsU",
+     "lower": 875,
+     "upper": 900
+    },
+    {
+     "marketId": "POLY-5730966",
+     "label": "90% to 92.5%",
+     "marketIdHash": "b04e87731ed967e15d2b46bfe9b73462",
+     "resultAccount": "AXXnWH5pXu5usKnsm6zQL9QBcPS5PuqJLWRje7p84tP9",
+     "lower": 900,
+     "upper": 925
+    },
+    {
+     "marketId": "POLY-5730967",
+     "label": "92.5%+",
+     "marketIdHash": "09e0fdc27f240b858b5a1eb55a97dfe8",
+     "resultAccount": "HyPfoW5a5YkTkun1Qa3GAQ2qiShEbJ7cVrWp2B646app",
+     "lower": 925,
+     "upper": null
+    }
+   ],
+   "kind": "other",
+   "unit": "%",
+   "decimals": 1,
+   "ladderMode": "ranges-continuous",
+   "polymarketUrl": "https://polymarket.com/event/micron-q1-adjusted-gross-margin",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1194192",
+   "id": 8,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:02:49.444Z",
+   "signature": "4wK9LfDhkcKRfvjBVqPfJcQoCyfZSNR7Q4wz7RBqiQyNy3Z3GP69VGGyNT1mE9LrHVjecp4wW9jECifgPrGbs4zh"
+  },
+  {
+   "market": "DbMVhb8ea4DKxK3MPPZEya2ahKxsKNnXzGCvW3SHnxQD",
+   "eventId": "POLY-1506980",
+   "status": "created",
+   "title": "Bitcoin price on December 11?",
+   "numBuckets": 11,
+   "closeTs": 1797008400,
+   "buckets": [
+    {
+     "marketId": "POLY-7580389",
+     "label": "<42,000",
+     "marketIdHash": "211cb2a1eadc87e2e2284d959d727342",
+     "resultAccount": "6kf49UtKg13zvu419aNAybv3zUtaG1uTtupq1YYWfbsV",
+     "lower": null,
+     "upper": 42000
+    },
+    {
+     "marketId": "POLY-7580392",
+     "label": "42,000-44,000",
+     "marketIdHash": "2baac6dd58b0726dcc5548b256ee8eb6",
+     "resultAccount": "i8e1nq8rvP71Y7hwAT1J66VAR6fq55cMUnfgyAiARgu",
+     "lower": 42000,
+     "upper": 44000
+    },
+    {
+     "marketId": "POLY-7580395",
+     "label": "44,000-46,000",
+     "marketIdHash": "ecdc7565e0bd1a09a8de22cc510f2674",
+     "resultAccount": "AqrJ1zsSqEpLGdRVJQMdLF7yULyz5kRCj6CqERnFDz7",
+     "lower": 44000,
+     "upper": 46000
+    },
+    {
+     "marketId": "POLY-7580398",
+     "label": "46,000-48,000",
+     "marketIdHash": "513ba04d4444974ce469fa5a4aeea4d6",
+     "resultAccount": "AJ4JEruSohzxGsHsKgqn1KwXBhgDkKSKpubuxoHcscyN",
+     "lower": 46000,
+     "upper": 48000
+    },
+    {
+     "marketId": "POLY-7580401",
+     "label": "48,000-50,000",
+     "marketIdHash": "8034014e64e7e11ed950ad467cf08aa4",
+     "resultAccount": "6rX38vhYu9dsdxCTDnZVDuHaVRT87LBisXm1xMceLKuK",
+     "lower": 48000,
+     "upper": 50000
+    },
+    {
+     "marketId": "POLY-7580405",
+     "label": "50,000-52,000",
+     "marketIdHash": "c6ffaff0450e7e809399d6a8af8f2670",
+     "resultAccount": "5wcmBAXN98fHUvttAB4a63mGiigsHSUKCbcFQeQso8wR",
+     "lower": 50000,
+     "upper": 52000
+    },
+    {
+     "marketId": "POLY-7580407",
+     "label": "52,000-54,000",
+     "marketIdHash": "7fbefc65f4ae9d6dce971121d1ea0350",
+     "resultAccount": "7CFpDiUW9w8ovL4xeAiKpPnFNJmpmWZypDubLnV9SALu",
+     "lower": 52000,
+     "upper": 54000
+    },
+    {
+     "marketId": "POLY-7580410",
+     "label": "54,000-56,000",
+     "marketIdHash": "0468e43f26019ee460081a75dd70ad16",
+     "resultAccount": "3FmWYGvkVAEn7qgP45PDxz4HjZyUGcYmLLA5phqXunk5",
+     "lower": 54000,
+     "upper": 56000
+    },
+    {
+     "marketId": "POLY-7580413",
+     "label": "56,000-58,000",
+     "marketIdHash": "8cf3b5f1348b916f1a01b53cf60b7b62",
+     "resultAccount": "6aZVXzPHawZpMrgaFxzL6Q4xUt2ASqhahMC6cW4sfKgM",
+     "lower": 56000,
+     "upper": 58000
+    },
+    {
+     "marketId": "POLY-7580415",
+     "label": "58,000-60,000",
+     "marketIdHash": "8eaffee4c8c45661555c6b9fe4863cb6",
+     "resultAccount": "HjxvpLkSW5g2VZcG5g8gbtMEk2GbARF1FtDV8jxcvimb",
+     "lower": 58000,
+     "upper": 60000
+    },
+    {
+     "marketId": "POLY-7580417",
+     "label": ">60,000",
+     "marketIdHash": "3931cdf70638f7851b47a3d19edd6c5c",
+     "resultAccount": "y9ic64y1GptHueEQww5axQ4QnVsamVC8n5reh42qCq9",
+     "lower": 60000,
+     "upper": null
+    }
+   ],
+   "kind": "crypto_price",
+   "unit": "USD",
+   "decimals": 0,
+   "ladderMode": "ranges-continuous",
+   "polymarketUrl": "https://polymarket.com/event/bitcoin-price-on-december-11-2026",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1506980",
+   "id": 9,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:02:54.390Z",
+   "signature": "4rhogTE8eqsGxQBfSDJQCv2NvP3Cgdo7CcpZ26fN7ZP9FB7i17tPmj1TKDszZBz6cs8HBWAxt3jCri7g4RrtqPPY"
+  },
+  {
+   "market": "GxnYSgJhAu9X3VgykAH69i2zVYBHRCfXEwPAmoKdgDpu",
+   "eventId": "POLY-1376034",
+   "status": "created",
+   "title": "November Inflation US - Annual",
+   "numBuckets": 12,
+   "closeTs": 1796909400,
+   "buckets": [
+    {
+     "marketId": "POLY-7004029",
+     "label": "≤3.3%",
+     "marketIdHash": "b925c2180894bfd993ed19d8051d338e",
+     "resultAccount": "6tENJK2weGGrMqDo6RfA9cQryJe8Nc6dhNg4g2FJTYQD",
+     "lower": null,
+     "upper": 34
+    },
+    {
+     "marketId": "POLY-7004030",
+     "label": "3.4%",
+     "marketIdHash": "9998ae0908aa2234feba98d87bdd1aa3",
+     "resultAccount": "8apZz5dbvMvGgxa78ZJ7mKyHPJhDYj38in6bKXcyQWJk",
+     "lower": 34,
+     "upper": 35
+    },
+    {
+     "marketId": "POLY-7004031",
+     "label": "3.5%",
+     "marketIdHash": "feb46f0a034bf508b024878d1c338c77",
+     "resultAccount": "3DBLRcThfNXvu9tBam4hUjN1JF4wyk7ocHsqVUs5e2YL",
+     "lower": 35,
+     "upper": 36
+    },
+    {
+     "marketId": "POLY-7004032",
+     "label": "3.6%",
+     "marketIdHash": "ae441b621f534ba41801ef7b67b00dbc",
+     "resultAccount": "93AuL9MJ6ncitGgVt11c7R951b3i2FghoZNJCxZuTxBF",
+     "lower": 36,
+     "upper": 37
+    },
+    {
+     "marketId": "POLY-7004033",
+     "label": "3.7%",
+     "marketIdHash": "692598af22cdb31a0c9d0b979fc24e74",
+     "resultAccount": "Ad8LoayPg4r1dP3cRAi9qtihbsCZZAACsNrBxA9MZFDf",
+     "lower": 37,
+     "upper": 38
+    },
+    {
+     "marketId": "POLY-7004034",
+     "label": "3.8%",
+     "marketIdHash": "cc2f60e3255cb8f2667e7c79424b6e47",
+     "resultAccount": "7i2zstKfsxZBXbocx2z6x3QjoKg4vfquuxrW4tzziEYA",
+     "lower": 38,
+     "upper": 39
+    },
+    {
+     "marketId": "POLY-7004035",
+     "label": "3.9%",
+     "marketIdHash": "7c707174497ab58106a200220ce5fa8e",
+     "resultAccount": "FNi7pSyzHvr1inHn4SRN1S6zh1Dp6dqYEde8abnZbQ6N",
+     "lower": 39,
+     "upper": 40
+    },
+    {
+     "marketId": "POLY-7004036",
+     "label": "4.0%",
+     "marketIdHash": "21c9c78b9d0e78e05cf9e42c5f020709",
+     "resultAccount": "ePAB9gjsLHqx1CBg2XjX6T5UBUJakfLzjJ2vwtJH1e9",
+     "lower": 40,
+     "upper": 41
+    },
+    {
+     "marketId": "POLY-7004037",
+     "label": "4.1%",
+     "marketIdHash": "19b3a1c32427e480a6db8214824d2830",
+     "resultAccount": "G9dG2oFpzQVRuySYQGzFDgrDHJrrMN5gWQom35azzzvZ",
+     "lower": 41,
+     "upper": 42
+    },
+    {
+     "marketId": "POLY-7004038",
+     "label": "4.2%",
+     "marketIdHash": "e48bfb3f9ac95d7112057c10c20c8785",
+     "resultAccount": "3Fq5WTMLMTfAiZ5Tv6g3m7BDzy35ZfNsm1EWrbrPyUD7",
+     "lower": 42,
+     "upper": 43
+    },
+    {
+     "marketId": "POLY-7004039",
+     "label": "4.3%",
+     "marketIdHash": "410493f81577bcf172c2e0ff3955dcf4",
+     "resultAccount": "G7vBiN52CvCxkQhdoNR2xkyuoDfE6DRexQnLhhXH8pke",
+     "lower": 43,
+     "upper": 44
+    },
+    {
+     "marketId": "POLY-7004040",
+     "label": "≥4.4%",
+     "marketIdHash": "4e8ab308f5423dda210561cef716098e",
+     "resultAccount": "E4JLXgBFwLXto34CwoW4JQgUcUDAusqHn7qdVf7rHV28",
+     "lower": 44,
+     "upper": null
+    }
+   ],
+   "kind": "macro",
+   "unit": "%",
+   "decimals": 1,
+   "ladderMode": "points",
+   "polymarketUrl": "https://polymarket.com/event/november-inflation-us-annual",
+   "jupiterApiUrl": "https://lite-api.jup.ag/prediction/v1/events/POLY-1376034",
+   "id": 10,
+   "cluster": "devnet",
+   "programId": "6zzBQ6pizm1kEPXsvHUFALbLNAFQWnGRPfufCAgbbcQ3",
+   "createdAt": "2026-12-08T21:03:20.851Z",
+   "signature": "4xnyNj2Z2n5EaPkEYhxa8Lx9kz7vK3LFrnA9dahj586YbUn8SHtfXfYZXegGv34AmjtHfZqz3MPosaFU4ZEPP9iv"
   }
  ]
 }

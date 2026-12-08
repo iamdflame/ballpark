@@ -93,7 +93,8 @@ async function main(): Promise<void> {
   for (const p of missing) {
     console.log(`deploying ${p.name} ${p.id.toBase58()}`);
     key(`${p.key}-buffer`); // a buffer key of our own, so a deploy that is cut off resumes where it stopped
-    const r = spawnSync(cli, ['program', 'deploy', p.path, '--program-id', join(KEYS_DIR, `${p.key}.json`), '--buffer', join(KEYS_DIR, `${p.key}-buffer.json`), '--keypair', join(KEYS_DIR, 'deployer.json'), '--upgrade-authority', join(KEYS_DIR, 'deployer.json'), '--url', url, '--use-rpc', '--max-sign-attempts', '60'], { stdio: 'inherit' });
+    // straight to the validators: devnet's public server refuses most of a program's 450 writes
+    const r = spawnSync(cli, ['program', 'deploy', p.path, '--program-id', join(KEYS_DIR, `${p.key}.json`), '--buffer', join(KEYS_DIR, `${p.key}-buffer.json`), '--keypair', join(KEYS_DIR, 'deployer.json'), '--upgrade-authority', join(KEYS_DIR, 'deployer.json'), '--url', url, ...(cluster === 'localnet' ? ['--use-rpc'] : []), '--max-sign-attempts', '60'], { stdio: 'inherit' });
     if (r.status !== 0) throw new Error(`deploying ${p.name} failed; run this again to resume on the same buffer`);
   }
 
