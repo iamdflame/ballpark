@@ -12,7 +12,7 @@ import { LitField, type LitState, TurfGrain } from './LitField.tsx';
 import { usePlay } from './PlayMoney.tsx';
 import { PositionSheets, actionOf, heldRange, landedText, sharesText } from './PositionSheets.tsx';
 import { closeDay } from './TradeDesk.tsx';
-import { artFor } from './editorial.ts';
+import { MarketPicture } from './MarketPicture.tsx';
 import { type HoldingItem, type Holdings, useComingBack, useHoldings } from './holdings.ts';
 import { type FieldMarket, type UiMarket, fieldMarket } from './model.ts';
 import { glue, timeLeft, times, utc } from './numbers.ts';
@@ -202,7 +202,6 @@ function Spot({ item, slug, now, head, act }: { item: HoldingItem; slug: string 
     return f && { ...f, priceRange: (i: number, j: number) => ({ ...f.priceRange(i, j), multiple }) };
   }, [item.curve, item.ui, item.account?.fees, held.shares, held.paid]); // eslint-disable-line react-hooks/exhaustive-deps
   const range = heldRange(item);
-  const a = artFor(ui?.art ?? 'runway');
   const bright = held.state === 'won' || held.state === 'void';
   const label = actionOf(held);
   const [i, j] = [held.lo, held.hi];
@@ -212,7 +211,7 @@ function Spot({ item, slug, now, head, act }: { item: HoldingItem; slug: string 
         {head}
         <div className="market">
           <figure className="market-art">
-            <img src={a.hero ?? a.src} alt={a.alt} width={320} height={240} decoding="async" />
+            <MarketPicture market={ui} at="spot" hero width={320} height={240} />
           </figure>
           <div className="market-text">
             <h2 className="market-q">{slug ? <Link href={`/m/${slug}`}>{ui!.title}</Link> : (ui?.title ?? 'A market that has closed')}</h2>
@@ -308,7 +307,6 @@ function Group({ need, all, items, totals, now, act, slugOf }: { need: Need; all
 export function PositionCard({ item, slug, now, act, bare = false }: { item: HoldingItem; slug: string | null; now: number; act: (i: HoldingItem) => void; bare?: boolean }) {
   const { held, ui } = item;
   const field = fieldOf(item);
-  const a = artFor(ui?.art ?? 'runway');
   const range = heldRange(item);
   const label = actionOf(held);
   const title = ui?.title ?? 'A market that has closed';
@@ -320,7 +318,7 @@ export function PositionCard({ item, slug, now, act, bare = false }: { item: Hol
         </p>
       ) : (
         <div className="pc-head">
-          <img src={a.src} alt="" width={144} height={108} loading="lazy" decoding="async" />
+          <MarketPicture market={ui} at={`pc-${held.lo}-${held.hi}`} width={168} height={126} />
           <div>
             <h3 className="pc-q">{slug ? <Link href={`/m/${slug}`}>{title}</Link> : title}</h3>
             <p className="pc-line" suppressHydrationWarning>

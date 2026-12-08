@@ -33,17 +33,17 @@ export const ART: Partial<Record<ArtId, { src: string; hero?: string; alt: strin
 export type Art = { src: string; hero?: string; alt: string };
 export const artFor = (id: ArtId): Art => ART[id] ?? ART.runway!;
 
-/** Pictures for a page of markets: each its own when it has one, and never the same picture twice. */
-export function artForPage(ids: readonly ArtId[], used: readonly string[] = []): Art[] {
-  const taken = new Set(used);
-  const own = ids.map((id) => ART[id]);
-  for (const a of own) if (a) taken.add(a.src);
-  const spare = (['board', 'stands', 'runway', 'dune', 'launch'] as const).map((id) => ART[id]!);
+/**
+ * Pictures for a page of markets: a question's own picture the first time it appears, and null otherwise. Null means the
+ * scoreboard (Scoreboard.tsx), which spells the crowd's number, so no picture is ever repeated or beside the point.
+ */
+export function artForPage(ids: readonly ArtId[], used: readonly string[] = []): (Art | null)[] {
   const seen = new Set(used);
-  return own.map((a) => {
-    const pick = a && !seen.has(a.src) ? a : (spare.find((s) => !taken.has(s.src) && !seen.has(s.src)) ?? a ?? ART.runway!);
-    seen.add(pick.src);
-    return pick;
+  return ids.map((id) => {
+    const a = ART[id];
+    if (!a || seen.has(a.src)) return null;
+    seen.add(a.src);
+    return a;
   });
 }
 

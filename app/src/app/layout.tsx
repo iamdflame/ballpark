@@ -24,10 +24,14 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0b1612', colorScheme: 'dark' };
 
+/** Remembers a press on Buy that comes before the page's own code does, so a slow phone never swallows one. */
+const EARLY = "addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-early]');if(b&&window.bpEarly!==null){window.bpEarly=b.getAttribute('data-early')}},true)";
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: EARLY }} />
         <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans-latin.woff2" crossOrigin="anonymous" />
         <link rel="preload" as="font" type="font/woff2" href="/fonts/big-shoulders-display-latin.woff2" crossOrigin="anonymous" />
       </head>

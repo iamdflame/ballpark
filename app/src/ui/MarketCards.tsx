@@ -1,6 +1,7 @@
 // The other markets as cards: the picture, the question, the crowd's curve and where the crowd is. Server-rendered.
 import Link from 'next/link';
 import { MiniField } from './MiniField.tsx';
+import { Scoreboard } from './Scoreboard.tsx';
 import { artForPage } from './editorial.ts';
 import { type UiMarket, crowdSays, fieldMarket, likeliestRange } from './model.ts';
 import { timeLeft, volume } from './numbers.ts';
@@ -11,14 +12,14 @@ export function MarketCards({ markets, now, used = [] }: { markets: UiMarket[]; 
   return (
     <ul className="cards">
       {markets.map((m, k) => {
-        const a = pictures[k]!;
+        const a = pictures[k];
         const c = crowdSays(m);
         const probs = m.probs;
         return (
           <li key={m.eventId} className="card">
             <Link className="card-hit" href={`/m/${m.slug}`}>
               <span className="card-art">
-                <img src={a.src} alt={a.alt} width={840} height={472} loading="lazy" decoding="async" />
+                {a ? <img src={a.src} alt={a.alt} width={840} height={472} loading="lazy" decoding="async" /> : <Scoreboard text={c.value} id={`sb-${m.slug}`} />}
               </span>
               <span className="card-q">{m.title}</span>
             </Link>

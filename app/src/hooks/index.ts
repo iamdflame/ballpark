@@ -223,6 +223,8 @@ export function useTrade() {
   const wallet = useWallet();
   const [state, setState] = useState<TradeState>(IDLE);
   const lock = useRef(false);
+  /** Looking for a trade a reload interrupted, which happens once when a wallet connects. */
+  const looking = useRef<Promise<void> | null>(null);
 
   const signer = useMemo<TradeSigner>(
     () => ({
@@ -239,9 +241,14 @@ export function useTrade() {
 
   const run = useCallback(
     async (intent: Intent): Promise<Receipt | null> => {
+      if (looking.current) {
+        // a tap in that moment waits for it instead of being lost
+        setState((s) => ({ ...IDLE, resumed: s.resumed, stage: 'checking', busy: true }));
+        await looking.current;
+      }
       if (lock.current) return null;
       lock.current = true;
-      setState({ ...IDLE, stage: 'checking', busy: true });
+      setState((s) => ({ ...IDLE, resumed: s.resumed, stage: 'checking', busy: true }));
       try {
         const receipt = await engine.execute(intent, signer, onStage);
         setState((s) => ({ ...s, stage: 'confirmed', busy: false, receipt, error: null }));
@@ -266,7 +273,7 @@ export function useTrade() {
     if (!key || lock.current) return;
     let cancelled = false;
     lock.current = true;
-    engine
+    looking.current = engine
       .resume(signer, onStage)
       .then((r) => {
         if (cancelled || !r) return;
@@ -281,6 +288,7 @@ export function useTrade() {
       .catch(() => {})
       .finally(() => {
         lock.current = false;
+        looking.current = null;
         if (!cancelled) setState((s) => ({ ...s, busy: false, stage: s.stage === 'confirming' ? 'idle' : s.stage }));
       });
     return () => {

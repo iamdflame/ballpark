@@ -209,7 +209,10 @@ export function Rig({ market }: { market: UiMarket }) {
       <div ref={box} className="rig-stage" onPointerMove={move} onPointerDown={move}>
         <canvas ref={canvas} aria-hidden="true" onClick={(e) => { if (matchMedia('(hover: hover)').matches && point(e)) router.push(href); }} />
       </div>
-      <p className="rig-note">Point at a lamp. It lights its range on the field.</p>
+      <p className="rig-note">
+        <span className="hover-only">Point at a lamp.</span>
+        <span className="touch-only">Touch a lamp, and slide.</span> It lights its range on the field.
+      </p>
     </section>
   );
 }

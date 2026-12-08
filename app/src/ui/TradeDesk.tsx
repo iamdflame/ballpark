@@ -11,7 +11,8 @@ import { Field } from './Field.tsx';
 import { Roll } from './Roll.tsx';
 import { StakePicker, stakeText } from './StakePicker.tsx';
 import { type LiveMarket, useLiveMarket } from './live.ts';
-import { type Ticket, type UiMarket, art, fieldMarket, likeliestRange, rangePrice, rangeWithNoun, ticketFor } from './model.ts';
+import { MarketPicture } from './MarketPicture.tsx';
+import { type Ticket, type UiMarket, fieldMarket, likeliestRange, rangePrice, rangeWithNoun, ticketFor } from './model.ts';
 import { cents, glue, percent, rangeText, timeLeft, times, usd, utc, volume } from './numbers.ts';
 import { TradeSheet } from './trade.tsx';
 
@@ -52,6 +53,13 @@ export function TradeDesk({ market, head, questionAs = 'h2', arrive = false, chi
   const [dragged, setDragged] = useState(false);
   const [docked, setDocked] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
+
+  // Buy pressed before this page's code had arrived (see EARLY in layout.tsx): the press counts
+  useEffect(() => {
+    const w = window as { bpEarly?: string | null };
+    if (w.bpEarly === 'buy') setOpen(true);
+    w.bpEarly = null;
+  }, []);
 
   // a range in the address opens on that range, without the arrival; decided before the first paint
   useIsoLayout(() => {
@@ -98,7 +106,6 @@ export function TradeDesk({ market, head, questionAs = 'h2', arrive = false, chi
   const price = ticket ? Number(ticket.pricePpm) / 1e6 : rp.price;
   const trading = live.phase === 'open' && live.probs !== null;
   const why = whyNot(live, rp.sold, ticket);
-  const a = art(market);
   const Question = questionAs;
 
   // what a screen reader hears, once the hand has stopped
@@ -119,7 +126,7 @@ export function TradeDesk({ market, head, questionAs = 'h2', arrive = false, chi
         {head}
         <div className="market">
           <figure className="market-art">
-            <img src={a.hero ?? a.src} alt={a.alt} width={320} height={240} decoding="async" />
+            <MarketPicture market={market} at="desk" hero width={320} height={240} />
           </figure>
           <div className="market-text">
             <Question className="market-q">{glue(market.title)}</Question>
@@ -204,7 +211,7 @@ export function TradeDesk({ market, head, questionAs = 'h2', arrive = false, chi
               <Roll text={ticket ? usd(ticket.payout) : '–'} />
             </p>
           </div>
-          <button type="button" className="buy" disabled={!trading || !fits} onClick={() => setOpen(true)}>
+          <button type="button" className="buy" data-early="buy" disabled={!trading || !fits} onClick={() => setOpen(true)}>
             <span className="buy-label">{buyLabel}</span>
             <span className="buy-sub">{trading && fits ? `${cents(price)} a share, pays ${times(ticket.multiple)}` : why.brief}</span>
           </button>

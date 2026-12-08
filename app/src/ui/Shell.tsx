@@ -29,6 +29,8 @@ const LINKS = [
   { href: '/markets', label: 'Markets', on: (p: string) => p === '/markets' || p.startsWith('/m/') },
   { href: '/portfolio', label: 'Portfolio', on: (p: string) => p.startsWith('/portfolio') },
   { href: '/how-it-works', label: 'How it works', on: (p: string) => p.startsWith('/how-it-works') },
+];
+const MORE = [
   { href: '/research', label: 'Research', on: (p: string) => p.startsWith('/research') },
   { href: '/developers', label: 'Developers', on: (p: string) => p.startsWith('/developers') },
 ];
@@ -68,6 +70,13 @@ export function Nav() {
             </Link>
           ))}
         </nav>
+        <div className="nav-more">
+          {MORE.map((l) => (
+            <Link key={l.href} href={l.href} aria-current={l.on(path) ? 'page' : undefined}>
+              {l.label}
+            </Link>
+          ))}
+        </div>
         <ConnectButton />
         <button ref={button} type="button" className="nav-menu" aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -76,7 +85,7 @@ export function Nav() {
         </button>
       </header>
       <nav ref={menu} className="menu" id="menu" aria-label="Menu" hidden={!open}>
-        {LINKS.map((l) => (
+        {[...LINKS, ...MORE].map((l) => (
           <Link key={l.href} href={l.href} aria-current={l.on(path) ? 'page' : undefined}>
             {l.label}
           </Link>

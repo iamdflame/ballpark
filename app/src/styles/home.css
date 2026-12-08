@@ -229,3 +229,50 @@
   .dev-block pre { margin: 0 calc(-1 * var(--pad)); border-radius: 0; padding: 20px var(--pad); font-size: 13.5px; }
   .qa-group summary { font-size: 18px; }
 }
+
+/* ---------- the scoreboard: a picture for any question, spelling the crowd's number ---------- */
+.sb { display: block; width: 100%; height: 100%; }
+.sb-night { fill: oklch(0.155 0.02 160); }
+.sb-panel { fill: oklch(0.125 0.012 150); }
+.sb-rail { fill: oklch(0.62 0.05 88 / .55); }
+.sb-post { fill: oklch(0.1 0.012 150); }
+.sb-off { fill: oklch(0.255 0.018 110); }
+.sb-glint { fill: oklch(0.62 0.04 95 / .5); }
+.sb-halo { fill: oklch(0.85 0.115 78 / .95); }
+.sb-ring { fill: oklch(0.83 0.12 76 / .42); }
+.sb-on { fill: oklch(0.93 0.085 86); }
+.sb-core { fill: oklch(0.995 0.02 95); }
+.sb-air { mix-blend-mode: screen; }
+.sb-haze-0 { stop-color: oklch(0.8 0.1 80); stop-opacity: .2; }
+.sb-haze-1 { stop-color: oklch(0.6 0.07 100); stop-opacity: .07; }
+.sb-haze-2 { stop-color: oklch(0.2 0.02 160); stop-opacity: 0; }
+.sb-dusk-0 { stop-color: oklch(0.1 0.018 165); stop-opacity: .62; }
+.sb-dusk-1 { stop-color: oklch(0.1 0.018 165); stop-opacity: 0; }
+.sb-tilt { transform-origin: 320px 180px; transform: rotate(-3.2deg) skewX(-3deg) scale(1.1); }
+.card-hit .sb { transition: transform .6s var(--ease), filter .3s; }
+.card-hit:hover .sb { transform: scale(1.035); filter: brightness(1.08); }
+.market-art .sb, .pc-head .sb { position: absolute; inset: 0; }
+.pc-head .sb { position: static; width: 84px; height: auto; aspect-ratio: 4 / 3; border-radius: 10px; box-shadow: 0 10px 24px -12px oklch(0.06 0.02 165 / .9); outline: 1px solid oklch(1 0 0 / .1); outline-offset: -1px; }
+
+/* two more places to go, on the far side of the lamps */
+.nav-more { display: flex; gap: 26px; margin-left: auto; }
+.nav-more + .nav-connect { margin-left: 6px; }
+.nav-more a { padding: 6px 0; font-size: 15px; font-weight: 500; color: oklch(0.94 0.012 102); text-decoration: none; }
+.nav-more a:hover, .nav-more a[aria-current] { color: var(--chalk); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+@media (max-width: 1099px) { .nav-more { display: none; } .nav-more + .nav-connect { margin-left: auto; } }
+.touch-only { display: none; }
+@media (hover: none) { .touch-only { display: inline; } .hover-only { display: none; } }
+
+/* a fieldset refuses to be narrower than its contents unless told otherwise, and took the whole page with it on a phone */
+.board-pick { min-width: 0; }
+/* the smallest phones: the range and its three figures still share one line */
+@media (max-width: 389px) {
+  .ticket-read { gap: 8px; }
+  .ticket-range .fig { font-size: 43px; }
+  .ticket-range.is-long .fig { font-size: 28px; line-height: 1.5; }
+  .ticket-stats { gap: 0 9px; }
+  .ticket-stats dt { font-size: 14px; letter-spacing: -0.02em; }
+  .ticket-stats dd { font-size: 23px; }
+}
+/* nothing inside the page may widen it: a handle at the very edge of the field used to, by five pixels */
+@media (max-width: 699px) { main { overflow-x: clip; } }

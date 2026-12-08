@@ -109,6 +109,9 @@
 @media (max-width: 699px) {
   .pf-spot { display: contents; }
   .pf .ticket { margin-top: 16px; }
+  /* four figures under the range: beside it they ran off the screen */
+  .pf .ticket-read { display: block; }
+  .pf .ticket-stats { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin: 14px 0 0; }
   .pf .ticket .buy { display: flex; }
   .pf .ticket-label { display: block; margin-bottom: 4px; }
   .pf .promise-sub { display: block; margin-top: 10px; font-size: 16px; }

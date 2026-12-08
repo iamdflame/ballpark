@@ -78,9 +78,8 @@ describe('the API market as a screen sees it', () => {
 
 describe('pictures', () => {
   it('never repeats one on a page, and keeps each market its own when it has one', () => {
-    const p = artForPage(['posts', 'bitcoin', 'boxoffice', 'prices', 'stands', 'quakes'], [artFor('posts').src]).map((a) => a.src);
-    expect(new Set([...p, artFor('posts').src]).size).toBeGreaterThanOrEqual(6);
-    expect(p[2]).toBe(artFor('boxoffice').src);
-    expect(p[4]).toBe(artFor('stands').src);
+    // null is the scoreboard, which spells the question's own number
+    const p = artForPage(['posts', 'bitcoin', 'boxoffice', 'prices', 'stands', 'boxoffice'], [artFor('posts').src]).map((a) => a?.src ?? null);
+    expect(p).toEqual([null, null, artFor('boxoffice').src, null, artFor('stands').src, null]);
   });
 });
